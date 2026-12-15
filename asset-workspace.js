@@ -53,7 +53,7 @@ function reparentBone(boneId,newParentId){
  selectedBoneId=boneId;markChanged();renderAll();toast('已调整父子层级，并保持现有骨骼世界位置');return true
 }
 function resetRigHierarchy(){if(!rigEdits[activeRigId])return toast('当前骨架没有本地层级修改');delete rigEdits[activeRigId];for(const character of getCharacters(activeRigId)){const base=characterBindPoseBase[character.data.id];if(base)character.data.bindPose=clone(base)}markChanged();renderAll();toast('已恢复服务器原始骨架层级')}
-function clearCharacterAdjustments(){const character=getCharacter();if(!character)return toast('请先选择角色');character.data.boneOverrides={};character.data.partOverrides={};markChanged();syncLegacyCharacter();renderAll();toast('已清除该角色全部关节及 SVG 部件微调')}
+function clearCharacterAdjustments(){const character=getCharacter();if(!character)return toast('请先选择角色');pushHistory();character.data.boneOverrides={};character.data.partOverrides={};markChanged();renderAll();toast('已清除该角色全部关节及 SVG 部件微调')}
 
 function wrapServerMotion(record){const data=clone(record.data),meta=record.serverAsset||{};data._meta={state:'approved',scope:meta.target_type==='character'?'character':'rig',source:'asset_server',version:meta.version||1,characterId:meta.character_id||null,rigId:meta.rig_id||data.rig?.id};return data}
 function makeMotion(rig,id,name,duration,loop,values,scope,character){
@@ -93,7 +93,7 @@ function meta(m){return m?m._meta||{state:'local_preview',scope:'rig'}:{}}
 function stateLabel(m){const s=meta(m).state;return s==='approved'?'已批准':s==='local_draft'?'本地草稿':'本地预览'}
 function isCharacterMotionMode(){return activeTab==='characters'&&characterSubtab==='motions'}
 function isMotionMode(){return activeTab==='rigMotions'||isCharacterMotionMode()}
-function getSelectedMotion(){const list=isCharacterMotionMode()?getCharacterMotions(getCharacter()):getRigMotions(getRig());return list.find(m=>m.id===selectedMotionId)||list[0]||null}
+function getSelectedMotion(){const list=isCharacterMotionMode()?getCharacterMotions(getCharacter()).filter(m=>!selectedWeaponId||!m.weaponId||m.weaponId===selectedWeaponId):getRigMotions(getRig());return list.find(m=>m.id===selectedMotionId)||list[0]||null}
 function previewMotion(){if(isCharacterMotionMode())return getSelectedMotion();if(activeTab==='characters'){const list=getCharacterMotions(getCharacter()).filter(m=>!selectedWeaponId||!m.weaponId||m.weaponId===selectedWeaponId);return list.find(m=>m.motionRole==='idle')||list[0]||null}const list=getRigMotions(getRig());return list.find(m=>m.id===selectedMotionId)||list[0]||null}
 function addRow(parent,title,detail,badge,active,onClick){
  const b=document.createElement('button');b.type='button';b.className='asset-row'+(active?' active':'');
@@ -149,13 +149,14 @@ function selectMotion(id){
 }
 function renderTabs(){for(const b of els.tabs)b.classList.toggle('active',b.dataset.assetTab===activeTab)}
 function renderCharacterSubtabs(){
- els.characterSubtabs.hidden=activeTab!=='characters';
+ els.characterSubtabs.hidden=activeTab!=='characters'||!getCharacter();
  for(const b of els.characterSubtabButtons)b.classList.toggle('active',b.dataset.characterSubtab===characterSubtab)
 }
 function renderCharacterMotionPicker(){
  const visible=isCharacterMotionMode(),character=getCharacter();els.characterMotionBar.hidden=!visible;els.motionTools.hidden=!visible;
  if(!visible)return;
  const list=getCharacterMotions(character).filter(m=>!selectedWeaponId||!m.weaponId||m.weaponId===selectedWeaponId);
+ if(!list.some(m=>m.id===selectedMotionId))selectedMotionId=list.find(m=>m.motionRole==='idle')?.id||list[0]?.id||null;
  els.characterMotionList.replaceChildren();
  for(const motion of list){
   const b=document.createElement('button');b.type='button';b.className='asset-motion-card'+(motion.id===selectedMotionId?' active':'');
@@ -354,7 +355,7 @@ function renderAll(){
  els.status.textContent='同步自资产服务器 · '+rigRecords.length+' 套骨架 · '+allCharacters().length+' 个已载入角色'+(hasUnsavedChanges?' · 本次会话有未导出修改（刷新会丢失）':'');
  window.__rpgCharacterRepaint=()=>{cameraCache=null;renderAll()}
 }
-function getCurrentList(){return isCharacterMotionMode()?getCharacterMotions(getCharacter()):getRigMotions(getRig())}
+function getCurrentList(){return isCharacterMotionMode()?getCharacterMotions(getCharacter()).filter(m=>!selectedWeaponId||!m.weaponId||m.weaponId===selectedWeaponId):getRigMotions(getRig())}
 function ensureEditableMotion(){
  let motion=getCurrentList().find(m=>m.id===selectedMotionId)||getCurrentList()[0];if(!motion)return null;
  if(meta(motion).state==='local_draft')return motion;
@@ -462,8 +463,8 @@ function navigateKeyframe(direction){
 function resetCurrentMotion(){
  const motion=getSelectedMotion();if(!motion)return;
  if(meta(motion).state==='local_draft'){
-  pushHistory();const source=motion._meta?.sourceMotionId||null;localDrafts=localDrafts.filter(m=>m.id!==motion.id);
-  selectedMotionId=source||getCurrentList()[0]?.id||null;currentTime=0;playing=false;markChanged();renderAll();toast('已移除当前本地动作副本')
+  pushHistory();localDrafts=localDrafts.filter(m=>m.id!==motion.id);
+  selectedMotionId=null;currentTime=0;playing=false;markChanged();renderAll();toast('已移除当前本地动作副本')
  }else toast('当前动作尚未创建本地副本，无需重置')
 }
 function captureEditorState(){
@@ -555,7 +556,7 @@ function importCharacter(file){
 function stripMeta(m){const data=clone(m);delete data._meta;return data}
 function downloadJSON(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportCharacterBundle(){
- const character=getCharacter();if(!character)return toast('没有选中的角色');
+ const character=getCharacter();if(!character)return toast('没有选中的角色');const rig=getRig();
  downloadJSON(character.data.id+'_character_bundle.json',{format:'rpg-character-bundle-v1',serverAsset:character.serverAsset,rig,data:character.data,files:character.files,weaponMotions:character.weaponMotions||[]})
 }
 function exportCurrent(){
