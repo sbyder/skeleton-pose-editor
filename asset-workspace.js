@@ -81,7 +81,7 @@ function renderOverview(){
  els.rigTitle.textContent=rig.name;els.rigSubtitle.textContent=rig.id+' · '+rig.view.id+' · '+rig.boneSpace;els.rigMeta.replaceChildren();
  for(const [label,value] of [['正式版本','v'+rig.version],['骨骼',rig.bones.length],['通用动作',motions.length],['关联角色',chars.length]]){const p=document.createElement('span');p.className='meta-pill';p.textContent=label+' '+value;els.rigMeta.appendChild(p)}
 }
-function selectRig(id){if(!rigMap.has(id))return;activeRigId=id;const rig=getRig(),chars=getCharacters(id);selectedCharacterId=chars[0]?.data.id||null;selectedBoneId=rig.bones.find(b=>b.id!=='root')?.id||'root';selectedMotionId=getRigMotions(rig)[0]?.id||null;activeTab='rig';currentTime=0;playing=false;renderAll()}
+function selectRig(id){if(!rigMap.has(id))return;activeRigId=id;const rig=getRig(),chars=getCharacters(id);selectedCharacterId=chars.find(c=>c.data.id==='hunched_goblin_bentback')?.data.id||chars[0]?.data.id||null;selectedWeaponId=getWeapons(getCharacter())[0]?.id||null;selectedBoneId=rig.bones.find(b=>b.id!=='root')?.id||'root';selectedMotionId=getRigMotions(rig)[0]?.id||null;activeTab='rig';currentTime=0;playing=false;renderAll()}
 function setTab(tab){activeTab=tab;playing=false;currentTime=0;const rig=getRig(),chars=getCharacters(activeRigId);if((tab==='characters'||tab==='characterMotions')&&!getCharacter())selectedCharacterId=chars[0]?.data.id||null;if(tab==='characters'||tab==='characterMotions'){const ws=getWeapons(getCharacter());if(!ws.some(w=>w.id===selectedWeaponId))selectedWeaponId=ws[0]?.id||null}if(tab==='rigMotions')selectedMotionId=getRigMotions(rig)[0]?.id||null;if(tab==='characterMotions'){const list=getCharacterMotions(getCharacter());const idle=list.find(m=>m.weaponId===selectedWeaponId&&m.motionRole==='idle')||list.find(m=>m.weaponId===selectedWeaponId)||list[0];selectedMotionId=idle?.id||null}if(tab==='characters'||tab==='characterMotions')syncLegacyCharacter();renderAll()}
 function syncLegacyCharacter(){const char=getCharacter();if(char&&window.LegacyPoseEditor)window.LegacyPoseEditor.setCharacter(char)}
 function selectCharacter(id){if(!getCharacters(activeRigId).some(c=>c.data.id===id))return;selectedCharacterId=id;selectedWeaponId=getWeapons(getCharacter())[0]?.id||null;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';syncLegacyCharacter();renderAll()}
@@ -302,7 +302,7 @@ function importCharacter(file){
    if(!data?.rig||data.rig.id!==rig.id||major(data.rig.version)!==major(rig.version))throw Error('角色 Rig 与当前选择的骨架不匹配');
    if(data.coordinateSpace!=='bone_local'||!Array.isArray(data.parts)||!files)throw Error('角色包结构不完整');
    const ids=new Set(rig.bones.map(b=>b.id));for(const part of data.parts)if(!ids.has(part.boneId)||typeof files[part.asset]!=='string')throw Error('部件绑定或 SVG 文件缺失：'+part.id);
-   const bundle={format:'rpg-character-bundle-v1',serverAsset:x.serverAsset||{id:data.id,version:1,state:'local_import',name:data.name,rig_id:rig.id,rig_version:rig.version},rig:x.rig||rig,data,files};
+   const bundle={format:'rpg-character-bundle-v1',serverAsset:x.serverAsset||{id:data.id,version:1,state:'local_import',name:data.name,rig_id:rig.id,rig_version:rig.version},rig:x.rig||rig,data,files,weaponMotions:Array.isArray(x.weaponMotions)?x.weaponMotions:[]};
    if(allCharacters().some(b=>b.data.id===data.id))throw Error('角色 ID 已存在');importedBundles.push(bundle);cameraCache=null;selectedCharacterId=data.id;activeTab='characters';syncLegacyCharacter();renderAll();toast('角色包导入成功')
   }catch(err){toast('导入失败：'+err.message)}
  };reader.readAsText(file)
@@ -334,7 +334,7 @@ els.canvas.addEventListener('pointermove',e=>{if(!dragging)return;const target=s
 function stopDrag(){if(!dragging)return;dragging=null;renderAll()}
 els.canvas.addEventListener('pointerup',stopDrag);els.canvas.addEventListener('pointercancel',stopDrag);
 activeRigId=rigRecords.find(r=>r.data.id==='humanoid_biped_3q_right')?.data.id||rigRecords[0].data.id;
-selectedCharacterId=getCharacters(activeRigId)[0]?.data.id||null;selectedWeaponId=getWeapons(getCharacter())[0]?.id||null;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';selectedMotionId=getRigMotions(getRig())[0]?.id||null;
+selectedCharacterId=getCharacters(activeRigId).find(c=>c.data.id==='hunched_goblin_bentback')?.data.id||getCharacters(activeRigId)[0]?.data.id||null;selectedWeaponId=getWeapons(getCharacter())[0]?.id||null;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';selectedMotionId=getRigMotions(getRig())[0]?.id||null;
 if(selectedCharacterId)syncLegacyCharacter();renderAll();
 window.AssetWorkspace={selectRig,selectCharacter,refresh:renderAll,getActiveCharacter:getCharacter,getWeapons,getActiveWeapon:()=>getWeapons(getCharacter()).find(w=>w.id===selectedWeaponId)||null,getCharacterMotions};
 })();
