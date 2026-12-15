@@ -1,38 +1,53 @@
-# Skeleton Pose Editor V10
+# Skeleton Pose Editor V12
 
-A standalone, offline-capable keyframe editor with multi-character SVG skin preview.
+A local-first asset workspace mirroring the RPG asset server hierarchy.
+
+## Asset hierarchy
+
+`Rig` is the root resource. Each Rig owns generic motions and linked characters. Each Character is bound to one Rig, stores its own bone overrides/body profile, and may own character-specific motions.
+
+- **Rig**: approved reusable skeleton template; read-only in this editor.
+- **Rig Motion**: reusable motion clip bound to a Rig.
+- **Character**: character skin bound to a Rig; SVG parts and bind pose are preserved.
+- **Character Motion**: a character-specific motion clip that uses the same Rig.
+
+## Server-synced catalog
+
+The editor loads four approved Rig templates from the RPG asset server:
+- `humanoid_biped_3q_right` v2
+- `quadruped_side` v1
+- `avian_winged_3q` v1
+- `serpentine_side` v1
+
+The only approved character currently bundled is `ghost_moss_vine_mask_imp` v1, bound to the human Rig. The two approved generic motions are `human_combat_idle_v1` v2 and `human_walk_cycle_v1` v2.
+
+The human Rig also shows the existing eight local preview clips from the original editor. Quadruped, avian and serpentine have clearly marked local procedural preview motions so their skeleton structures can be inspected and tested. These are **not** approved server assets. Character-specific motion lists are empty until one is created locally or approved on the server.
+
+## Character-specific skeleton adjustments
+
+The public Rig is never mutated. Character edits are stored separately under `character.data.boneOverrides`:
+- `rotationDeg`: additive local rest rotation
+- `offsetX` / `offsetY`: local pivot adjustment
+- `lengthScale`: scales the bone's parent-to-pivot bind offset
+- `partScaleX` / `partScaleY`: scales the SVG part around its bone pivot
+
+The editor includes hunched-goblin, lanky and squat-brute presets for the human Rig. The original server `bindPose` remains intact. Overrides persist in browser local storage and are included when exporting the character bundle. The renderer applies the same overrides in both the asset workspace and legacy human editor.
+
+## Motion editing
+
+- Server-approved motions are read-only snapshots. Editing one creates a local draft copy.
+- Local preview clips can be cloned into editable drafts.
+- New generic motion drafts can be created for any Rig.
+- Character motions can be derived from a Rig motion and then edited independently.
+- Motion tracks use `rotationDeg`, `offsetX` and `offsetY` channels with millisecond keyframes.
+- Exported motion JSON follows the server `motion_clip` shape, but remains a local draft until explicitly submitted and approved.
+
+Local drafts and character overrides are saved in browser local storage. Export buttons produce standalone Rig, Motion or Character bundle JSON. No server assets are changed by this editor.
+
+## Advanced editor
+
+The original human IK/keyframe editor remains available in the collapsed **人形高级动作编辑器** section. It is intentionally scoped to the human Rig; the new asset workspace is the multi-Rig browser and generic editor.
 
 ## Run
 
-Open `index.html` in a modern browser. Keep the directory tree intact. No external runtime dependencies or build step are required.
-
-- `index.html` — editor UI
-- `rigs/humanoid_biped_3q_right_v2.js` — canonical server Rig snapshot
-- `editor-data.js` — motion clips and editor metadata, bound to the canonical Rig
-- `character-assets.js` — approved character bundle snapshot from the RPG asset server
-- `character-renderer.js` — bone-local SVG skin renderer
-- `editor.js` — pose, IK, keyframe, multi-character import/export
-
-## Canonical asset alignment
-
-The canonical rig is **`humanoid_biped_3q_right` v2.0.0**, read from the RPG asset server. Its 24 bone IDs, parent relationships, bind offsets, lengths, default rotations and rotation limits were checked against the previous editor rig before replacing the local preview variant. The editor now exposes the server rig ID/version directly; there is no local `wrist_preview` rig identity.
-
-The bundled character is **`ghost_moss_vine_mask_imp` v1**, state `approved`, bound to `humanoid_biped_3q_right` v2. Its character data and SVG files are embedded as a portable snapshot from the asset server. The editor does not modify or republish server assets.
-
-The two approved motions bundled from the server are `human_combat_idle_v1` v2 and `human_walk_cycle_v1` v2. The other eight existing clips remain local previews and are explicitly marked `local_preview`; they are not represented as server-approved assets.
-
-## Multiple character skins
-
-- Choose a loaded character from **当前角色**.
-- Use **导入角色包 JSON** to add another character.
-- Use **导出当前角色包** to export a portable JSON containing `serverAsset`, the canonical `rig` snapshot, `data` and every SVG in `files`.
-- The importer accepts this editor bundle and the direct structured character payload returned by the RPG `get_rig_character` operation.
-- A character is accepted only when its Rig ID/version, bone-local coordinate space, view, part bindings and referenced SVG files are compatible. Incompatible skeletons are rejected instead of being squeezed or silently remapped.
-
-The renderer places each SVG at its bone's world pivot, applies the accumulated parent-to-child rotation, and scales its local bounds with the same viewport transform as the skeleton. Per-motion right-arm depth metadata is respected. Enable **显示骨骼连线** to inspect the rig over the rendered skin.
-
-## Editor viewport\n\nThe main pose stage uses the same portrait reference frame as the character assembly preview: `viewBox=-235 -520 470 610`. This keeps the character's on-screen occupancy consistent with the approved preview instead of placing the same figure in an unnecessarily wide landscape canvas. Mini motion cards retain their compact landscape framing.\n\n## Editing and export
-
-IK drag, free node offsets, numeric joint editing, root translation, keyframe add/remove, undo/redo and independent clip playback remain available. Motion-patch/full-project exports are editor exchange formats, not approved server Motion assets. `offsetX` and `offsetY` still require conversion to an engine-supported representation before production upload.
-
-Character bundle export is separate from motion patch export. Browser edits remain local until explicitly exported; the editor does not write to the RPG asset server.
+Open `index.html` in a modern browser. Keep the directory tree intact. No external runtime dependencies or build step are required. GitHub Pages deploys the repository root through `.github/workflows/deploy-pages.yml`.

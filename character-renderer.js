@@ -56,6 +56,8 @@ function makeDrawSteps(bundle,motionId){
  const leftArm=parts.filter(p=>/^(shoulder|upper_arm|forearm|wrist|hand)_l$/.test(p.boneId));
  const known=new Set([...upper,...forearm,...legs,...torso,...leftArm].map(p=>p.id));
  const extras=parts.filter(p=>!known.has(p.id));
+ const rigId=bundle.data.rig?.id||bundle.rig?.id;
+ if(rigId&&rigId!=="humanoid_biped_3q_right")return[{items:parts,weaponAfter:false}];
  const layers=motionLayers(motionId),steps=[];
  const add=(items,weaponAfter=false)=>{if(items.length)steps.push({items,weaponAfter})};
  if(layers.upperArm==='rear')add(upper);
@@ -81,6 +83,10 @@ function draw(ctx,pose,canvas,bundle,motionId,scale,worldToScreen,drawWeapon){
    ctx.save();
    ctx.translate(screen.x,screen.y);
    ctx.rotate((pose.r[part.boneId]||0)*Math.PI/180);
+   const override=bundle.data.boneOverrides?.[part.boneId]||{};
+   const partScaleX=Number.isFinite(Number(override.partScaleX))?Number(override.partScaleX):1;
+   const partScaleY=Number.isFinite(Number(override.partScaleY))?Number(override.partScaleY):1;
+   ctx.scale(partScaleX,partScaleY);
    ctx.drawImage(img,bounds.x*scale,bounds.y*scale,bounds.width*scale,bounds.height*scale);
    ctx.restore();
   }

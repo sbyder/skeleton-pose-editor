@@ -1,11 +1,41 @@
 {
-  "schema": "rpg-asset-alignment-manifest-v1",
-  "source": "RPG asset server snapshot",
-  "rig": {
-    "id": "humanoid_biped_3q_right",
-    "version": "2.0.0",
-    "boneCount": 24
-  },
+  "schema": "rpg-asset-editor-catalog-v1",
+  "source": "RPG asset server",
+  "syncedAt": "2026-12-15",
+  "rigs": [
+    {
+      "id": "humanoid_biped_3q_right",
+      "version": "2.0.0",
+      "state": "approved",
+      "name": "通用双足人形 / 右前3/4（腕关节版）",
+      "boneCount": 24,
+      "view": "three_quarter_right"
+    },
+    {
+      "id": "quadruped_side",
+      "version": "1.0.0",
+      "state": "approved",
+      "name": "通用四足兽形 / 侧视",
+      "boneCount": 22,
+      "view": "side"
+    },
+    {
+      "id": "avian_winged_3q",
+      "version": "1.0.0",
+      "state": "approved",
+      "name": "通用双翼鸟形 / 3/4",
+      "boneCount": 21,
+      "view": "three_quarter"
+    },
+    {
+      "id": "serpentine_side",
+      "version": "1.0.0",
+      "state": "approved",
+      "name": "通用蛇形 / 侧视",
+      "boneCount": 12,
+      "view": "side"
+    }
+  ],
   "characters": [
     {
       "id": "ghost_moss_vine_mask_imp",
@@ -22,15 +52,20 @@
       "id": "human_combat_idle_v1",
       "version": 2,
       "state": "approved",
+      "target_type": "rig",
       "rig_id": "humanoid_biped_3q_right",
-      "rig_version": 2
+      "rig_version": 2,
+      "trackCount": 14
     },
     {
       "id": "human_walk_cycle_v1",
       "version": 2,
       "state": "approved",
+      "target_type": "rig",
       "rig_id": "humanoid_biped_3q_right",
-      "rig_version": 2
+      "rig_version": 2,
+      "trackCount": 14
     }
-  ]
+  ],
+  "note": "Only approved server assets are marked approved. Local procedural motion previews and editor drafts are browser-local, not server assets."
 }

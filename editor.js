@@ -81,7 +81,7 @@ function populateCharacterSelect(){
 }
 function exportActiveCharacterBundle(){
  const b=getActiveCharacter();if(!b){toast('没有可导出的角色');return}
- const payload={format:'rpg-character-bundle-v1',serverAsset:b.serverAsset,rig:DATA.rig,data:b.data,files:b.files};
+ const payload={format:'rpg-character-bundle-v1',serverAsset:b.serverAsset,rig:b.rig||DATA.rig,data:b.data,files:b.files};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=(b.data.id||'character')+'_v'+(b.serverAsset?.version||1)+'_bundle.json';a.click();
@@ -127,13 +127,18 @@ function sample(mid,boneId,channel,t){
 function angleVector(dx,dy,deg){const r=deg*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return {x:dx*c-dy*s,y:dx*s+dy*c}}
 function normalizeAngle(a){return ((a+180)%360+360)%360-180}
 function getPose(mid,t,applyGroundLock=true){
- const positions={},rotations={};
+ const positions={},rotations={},character=getActiveCharacter(),bindPose=character?.data?.bindPose||{},overrides=character?.data?.boneOverrides||{};
  function calc(id){
    if(positions[id])return;
-   const b=boneMap[id],r=(b.defaultRotationDeg||0)+sample(mid,id,'rotationDeg',t),dx=sample(mid,id,'offsetX',t),dy=sample(mid,id,'offsetY',t);
+   const b=boneMap[id],bind=bindPose[id]||{},override=overrides[id]||{};
+   const rest=Array.isArray(bind.restOffset)?{x:Number(bind.restOffset[0])||0,y:Number(bind.restOffset[1])||0}:(b.bindOffset||{x:0,y:0});
+   const lengthScale=Number.isFinite(Number(override.lengthScale))?Number(override.lengthScale):1;
+   const r=(b.defaultRotationDeg||0)+(Number(bind.rotationDeg)||0)+(Number(override.rotationDeg)||0)+sample(mid,id,'rotationDeg',t);
+   const dx=rest.x*lengthScale+(Number(override.offsetX)||0)+sample(mid,id,'offsetX',t);
+   const dy=rest.y*lengthScale+(Number(override.offsetY)||0)+sample(mid,id,'offsetY',t);
    if(!b.parentId){positions[id]={x:dx,y:dy};rotations[id]=r;return;}
    calc(b.parentId);
-   const parent=positions[b.parentId],v=angleVector((b.bindOffset?.x||0)+dx,(b.bindOffset?.y||0)+dy,rotations[b.parentId]);
+   const parent=positions[b.parentId],v=angleVector(dx,dy,rotations[b.parentId]);
    positions[id]={x:parent.x+v.x,y:parent.y+v.y};rotations[id]=rotations[b.parentId]+r;
  }
  for(const b of rig.bones)calc(b.id);
@@ -478,3 +483,7 @@ try{
 populateCharacterSelect();
 window.__rpgCharacterRepaint=rePaint;
 initCards();pickMotion(motions[0].id);paint();
+window.LegacyPoseEditor={
+ openMotion:function(id){if(!motionMap[id])return false;const detail=document.getElementById('legacyEditor');if(detail)detail.open=true;pickMotion(id);if(detail)detail.scrollIntoView({behavior:'smooth',block:'start'});return true;},
+ setCharacter:function(bundle){try{if(!bundle||bundle.data?.rig?.id!==rig.id||Number(bundle.data?.rig?.version)!==Number(rig.version))return false;const normalized=normalizeCharacterBundle(bundle);characterRegistry.set(normalized.data.id,normalized);activeCharacterId=normalized.data.id;populateCharacterSelect();rePaint();return true;}catch(err){console.warn('Legacy character sync skipped:',err);return false;}}
+};

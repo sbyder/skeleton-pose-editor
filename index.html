@@ -72,10 +72,55 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
 .character-toolbar .file-picker input{max-width:185px;font-size:11px}
 #characterStatus{max-width:420px}
 @media(max-width:740px){.character-toolbar{margin:10px 12px 0}.character-toolbar-title{width:100%}}
+
+.asset-workspace{max-width:1640px;margin:18px auto;padding:0 clamp(12px,2vw,28px);display:grid;gap:12px}
+.asset-workspace-heading{display:flex;justify-content:space-between;align-items:end;gap:12px}.asset-workspace-heading h2{font-size:19px;margin:0 0 3px}.asset-workspace-heading p{margin:0;color:var(--muted);font-size:12px}.asset-workspace-status{font-size:11px;color:#64748b;text-align:right}
+.asset-workspace-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;align-items:start}.asset-sidebar,.asset-main{background:#fff;border:1px solid var(--border);border-radius:13px;overflow:hidden}.asset-sidebar{padding:12px;display:grid;gap:9px}.asset-sidebar-title{font-weight:750;font-size:13px;display:flex;justify-content:space-between;align-items:center;padding:2px 2px 7px}.asset-sidebar-title span{font-size:10px;color:#71829a;letter-spacing:1px}
+.rig-card{display:grid;gap:5px;text-align:left;width:100%;padding:10px;border:1px solid var(--border);border-radius:9px;background:#fff}.rig-card.active{border-color:#6b9ae4;background:#f4f8ff;box-shadow:0 0 0 1px #d3e2fb inset}.rig-card-top{display:flex;align-items:start;justify-content:space-between;gap:8px}.rig-card strong{font-size:12px;line-height:1.45}.rig-card em,.asset-row em{font-style:normal;font-size:10px;color:#526984;background:#eef3f9;padding:2px 6px;border-radius:10px;white-space:nowrap}.rig-card small{font-size:10px;color:#77859a}.asset-sidebar-note{font-size:11px;color:#728096;line-height:1.55;padding:8px 2px 0;border-top:1px solid #edf1f5}
+.asset-main{padding:14px;display:grid;gap:12px}.asset-rig-overview{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.asset-rig-overview h3{margin:0;font-size:17px}.asset-rig-overview p{margin:2px 0 0;color:#728096;font-size:11px}.asset-rig-meta{display:flex;gap:6px;flex-wrap:wrap}.meta-pill{border:1px solid #e4eaf1;border-radius:20px;padding:4px 8px;font-size:10px;color:#5f7087;background:#fafcff}
+.asset-tabs{display:flex;gap:5px;border-bottom:1px solid var(--border);overflow:auto}.asset-tabs button{border:0;border-radius:8px 8px 0 0;background:transparent;color:#64748b;font-size:12px;white-space:nowrap}.asset-tabs button.active{background:#edf4ff;color:#1d56a6;box-shadow:inset 0 -2px #3977d3}
+.asset-work-area{display:grid;grid-template-columns:235px minmax(0,1fr);gap:12px;align-items:start}.asset-list-panel{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fcfdff;min-height:450px;display:flex;flex-direction:column}.asset-list-heading{font-size:12px;font-weight:700;padding:11px;border-bottom:1px solid #e8edf3;background:#f7f9fc}.asset-items{padding:8px;display:grid;gap:6px;align-content:start;overflow:auto;max-height:560px}.asset-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:8px;border:1px solid transparent;background:#fff;border-radius:8px}.asset-row:hover{background:#f3f7fc}.asset-row.active{background:#edf4ff;border-color:#a9c6ee}.asset-row-main{display:grid;gap:2px;min-width:0}.asset-row-main strong{font-size:11px;overflow-wrap:anywhere}.asset-row-main small{font-size:10px;color:#77859a;overflow-wrap:anywhere}.asset-list-actions{margin-top:auto;padding:9px;border-top:1px solid #e8edf3;display:grid;gap:7px}.asset-list-actions button{width:100%;font-size:11px}.asset-empty,.asset-empty-note{font-size:11px;line-height:1.6;color:#7a8799;margin:8px}
+.asset-preview-panel{min-width:0;display:grid;gap:9px}.asset-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.asset-preview-heading strong{font-size:13px}.asset-preview-badge{font-size:10px;color:#728096;margin-top:2px}.asset-preview-toggles{display:flex;gap:10px;flex-wrap:wrap}.asset-preview-toggles label{font-size:11px;color:#66758a;display:flex;align-items:center;gap:4px}.asset-canvas-wrap{border:1px solid var(--border);border-radius:10px;background:#f9fbfe;overflow:hidden}#assetCanvas{display:block;width:100%;height:auto;max-height:560px;touch-action:none;cursor:crosshair}
+.asset-timeline{border:1px solid var(--border);border-radius:9px;padding:9px 11px;display:grid;gap:7px}.asset-timeline[hidden]{display:none}.asset-timeline-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.asset-timeline-head strong{font-size:12px}.asset-timeline-head span{font-size:11px;color:#718096}.asset-timeline-spacer{flex:1}.asset-timeline input{width:100%}
+.asset-inspector{border:1px solid var(--border);border-radius:10px;padding:11px;display:grid;gap:9px;background:#fcfdff}.asset-inspector-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.asset-inspector-head strong{font-size:12px}.asset-inspector-head p{font-size:10px;color:#728096;margin:3px 0 0}.asset-inspector-head select{min-width:185px;font-size:11px}.asset-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.asset-fields label{display:grid;gap:4px;font-size:10px;color:#68778d}.asset-fields input{width:100%;min-width:0;font-size:12px}.asset-inspector-actions,.asset-bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.asset-preset{display:flex;gap:6px;align-items:center}.asset-preset select{font-size:11px;max-width:180px}.asset-bottom-actions{justify-content:flex-end}
+.legacy-editor{max-width:1640px;margin:16px auto 28px;padding:0 clamp(12px,2vw,28px)}.legacy-editor>summary{cursor:pointer;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;font-weight:700;font-size:12px;color:#53657d}.legacy-editor[open]>summary{border-radius:10px 10px 0 0}.legacy-editor .layout{padding:12px 0}.legacy-editor .character-toolbar{margin:10px 0;max-width:none}
+@media(max-width:1050px){.asset-workspace-layout{grid-template-columns:230px minmax(0,1fr)}.asset-work-area{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:760px){.asset-workspace-layout,.asset-work-area{grid-template-columns:1fr}.asset-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.asset-sidebar-title,.asset-sidebar-note{grid-column:1/-1}.asset-list-panel{min-height:unset}.asset-items{max-height:220px}.asset-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.asset-inspector-head{align-items:start;flex-direction:column}.asset-inspector-head select{width:100%}}
+@media(max-width:460px){.asset-sidebar{grid-template-columns:1fr}.asset-preset{width:100%}.asset-preset select{flex:1;max-width:none}.asset-workspace-heading{align-items:start;flex-direction:column}.asset-workspace-status{text-align:left}}
+
 </style>
 </head>
 <body>
-<header><div><h1>角色骨骼动作编辑器 <span style="color:#7c8aa0;font-size:13px">V11</span></h1><div class="subtitle">多角色皮肤 · 24 关节 · 服务器 Rig v2 · 动作级绘制层级 · 本地编辑与角色包导入导出</div></div><div class="sticker">正式骨架：humanoid_biped_3q_right · v2.0.0</div></header>
+<header><div><h1>通用骨架 · 角色 · 动作资产编辑器 <span style="color:#7c8aa0;font-size:13px">V12</span></h1><div class="subtitle">以资产服务器为准：Rig → 通用动作 / 关联角色 → 角色体型微调 / 角色专属动作</div></div><div class="sticker">服务器同步目录 · 4 套通用骨架</div></header>
+<section id="assetWorkspace" class="asset-workspace">
+ <div class="asset-workspace-heading"><div><h2>资产工作台</h2><p>通用骨架是资源根节点；通用动作挂在骨架下，角色绑定骨架，角色动作挂在角色下。</p></div><div id="assetWorkspaceStatus" class="asset-workspace-status"></div></div>
+ <div class="asset-workspace-layout">
+  <aside class="asset-sidebar"><div class="asset-sidebar-title">通用骨架 <span>RIG</span></div><div id="assetRigList"></div><div class="asset-sidebar-note">骨架来自服务器正式资产；本地预览动作和角色微调会明确标记，不会冒充已批准资源。</div></aside>
+  <main class="asset-main">
+   <div class="asset-rig-overview"><div><h3 id="assetRigTitle">—</h3><p id="assetRigSubtitle">—</p></div><div id="assetRigMeta" class="asset-rig-meta"></div></div>
+   <nav class="asset-tabs"><button data-asset-tab="rig" class="active">骨架结构</button><button data-asset-tab="rigMotions">通用动作</button><button data-asset-tab="characters">关联角色</button><button data-asset-tab="characterMotions">角色动作</button></nav>
+   <div class="asset-work-area">
+    <aside class="asset-list-panel"><div id="assetListHeading" class="asset-list-heading"></div><div id="assetItems" class="asset-items"></div><div id="assetListActions" class="asset-list-actions"></div></aside>
+    <section class="asset-preview-panel">
+     <div class="asset-preview-heading"><div><strong id="assetPreviewName">骨架预览</strong><div id="assetPreviewBadge" class="asset-preview-badge"></div></div><div class="asset-preview-toggles"><label><input id="assetShowBones" type="checkbox" checked> 骨架连线</label><label><input id="assetShowLabels" type="checkbox"> 关节名称</label></div></div>
+     <div class="asset-canvas-wrap"><canvas id="assetCanvas" width="720" height="560"></canvas></div>
+     <div id="assetTimeline" class="asset-timeline" hidden><div class="asset-timeline-head"><strong>动作时间轴</strong><span id="assetTimeLabel">0 / 0 ms</span><div class="asset-timeline-spacer"></div><button id="assetPlay" class="sm">▶ 播放</button><button id="assetAddKey" class="sm">＋ 当前关节关键帧</button></div><input id="assetTime" type="range" min="0" max="1000" value="0" step="1"></div>
+     <div class="asset-inspector">
+      <div class="asset-inspector-head"><div><strong id="assetInspectorTitle">骨骼信息</strong><p id="assetBoneInfo">选择一个骨骼查看详细信息。</p></div><select id="assetBoneSelect" aria-label="选择骨骼"></select></div>
+      <div class="asset-fields">
+       <label>基础旋转 / 角度<input id="assetBoneRotation" type="number" step="1"></label><label>局部偏移 X<input id="assetBoneOffsetX" type="number" step="1"></label><label>局部偏移 Y<input id="assetBoneOffsetY" type="number" step="1"></label>
+       <label>骨段位置比例<input id="assetBoneLengthScale" type="number" min="0.2" max="3" step="0.01"></label><label>部件横向缩放<input id="assetPartScaleX" type="number" min="0.2" max="3" step="0.01"></label><label>部件纵向缩放<input id="assetPartScaleY" type="number" min="0.2" max="3" step="0.01"></label>
+      </div>
+      <div class="asset-inspector-actions"><button id="assetResetBone" class="sm">重置此骨骼</button><div class="asset-preset"><select id="assetBodyPreset"><option value="hunched_goblin">佝偻小型（哥布林）</option><option value="lanky">瘦高体型</option><option value="squat_brute">矮壮体型</option></select><button id="assetApplyPreset" class="sm">应用体型预设</button></div></div>
+     </div>
+     <div class="asset-bottom-actions"><button id="assetExport" class="primary">导出当前资产 JSON</button><button id="assetOpenLegacy" class="sm" hidden>在人形高级编辑器中打开</button></div>
+    </section>
+   </div>
+   <input id="assetCharacterImport" type="file" accept=".json,application/json" hidden>
+  </main>
+ </div>
+</section>
+<details id="legacyEditor" class="legacy-editor"><summary>人形高级动作编辑器（原有逐帧关键帧 / IK 工具，保留）</summary>
 <div class="character-toolbar">
  <div class="character-toolbar-title"><strong>角色资源</strong><span id="characterStatus" class="smalltxt">正在载入角色资源…</span></div>
  <label>当前角色 <select id="characterSelect"></select></label>
@@ -104,12 +149,16 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
     <section class="output"><div class="bar"><strong>把修改反馈给 ChatGPT</strong><div style="flex:1"></div><button id="generateBtn" class="primary">生成修改 JSON</button><button id="copyBtn">复制 JSON</button><button id="saveBtn">下载 JSON</button></div><p class="help" style="margin:0">默认仅导出你动过的关键帧（包含动作 ID / 骨骼 ID / 时间 / 数值）。也能选择完整姿态工程；这是编辑器交换格式，不是直接上传服务器的已审核 Motion。导出中包含固定握持偏移与 weapon_tip_r 刀尖挂点定义；可导入旧 V7 动作补丁。</p><div class="bar"><label class="smalltxt">导出内容 <select id="exportMode"><option value="patch">修改补丁（推荐粘贴）</option><option value="full">完整工程（可导入继续编辑）</option></select></label><span class="smalltxt">建议分几次编辑、分几次复制，避免输出过长</span></div><textarea id="jsonOutput" spellcheck="false" placeholder="点击「生成修改 JSON」，然后复制内容发给 ChatGPT；也可以在这里粘贴之前保存的 JSON 再导入。"></textarea><div class="bar"><button id="importBtn">导入上面的 JSON</button><button id="clearOutput">清空文本框</button><span class="smalltxt" id="importHint">刷新页面前记得复制或下载，当前编辑不会自动上传。</span></div></section>
   </section>
 </div>
+</details>
+
 <div id="toast" role="status"></div>
 
 <script src="./rigs/humanoid_biped_3q_right_v2.js"></script>
+<script src="./asset-catalog.js"></script>
 <script src="./editor-data.js"></script>
 <script src="./character-assets.js"></script>
 <script src="./character-renderer.js"></script>
 <script src="./editor.js"></script>
+<script src="./asset-workspace.js"></script>
 </body>
 </html>
