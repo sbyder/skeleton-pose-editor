@@ -148,7 +148,7 @@ function getPose(mid,t,applyGroundLock=true){
  }
  return {p:positions,r:rotations,groundOffsetY};
 }
-function geometry(canvas){const w=canvas.width,h=canvas.height;return {cx:w/2,cy:h*.905,scale:Math.min(w/850,h/690)};}
+function geometry(canvas){const w=canvas.width,h=canvas.height;if(canvas===els.stage)return {cx:w/2,cy:h*(520/610),scale:Math.min(w/470,h/610)};return {cx:w/2,cy:h*.905,scale:Math.min(w/850,h/690)};}
 function worldToScreen(world,canvas){const g=geometry(canvas);return{x:g.cx+world.x*g.scale,y:g.cy+world.y*g.scale}}
 function screenToWorld(screen,canvas){const g=geometry(canvas);return{x:(screen.x-g.cx)/g.scale,y:(screen.y-g.cy)/g.scale}}
 function line(ctx,a,b,width,color){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}

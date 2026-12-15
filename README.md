@@ -31,7 +31,7 @@ The two approved motions bundled from the server are `human_combat_idle_v1` v2 a
 
 The renderer places each SVG at its bone's world pivot, applies the accumulated parent-to-child rotation, and scales its local bounds with the same viewport transform as the skeleton. Per-motion right-arm depth metadata is respected. Enable **显示骨骼连线** to inspect the rig over the rendered skin.
 
-## Editing and export
+## Editor viewport\n\nThe main pose stage uses the same portrait reference frame as the character assembly preview: `viewBox=-235 -520 470 610`. This keeps the character's on-screen occupancy consistent with the approved preview instead of placing the same figure in an unnecessarily wide landscape canvas. Mini motion cards retain their compact landscape framing.\n\n## Editing and export
 
 IK drag, free node offsets, numeric joint editing, root translation, keyframe add/remove, undo/redo and independent clip playback remain available. Motion-patch/full-project exports are editor exchange formats, not approved server Motion assets. `offsetX` and `offsetY` still require conversion to an engine-supported representation before production upload.
 

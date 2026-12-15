@@ -38,8 +38,8 @@ select,input[type=number]{border:1px solid var(--border);border-radius:8px;paddi
 .editor-head h2{font-size:18px;margin:0}
 .hint{background:#f7f9fc;border:1px solid var(--border);padding:10px 12px;border-radius:9px;font-size:12px;color:#56647c}
 .viewer-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:start}
-.stage-wrap{min-width:0;border:1px solid var(--border);background:#fafcfe;border-radius:10px;position:relative;overflow:hidden}
-#stage{display:block;width:100%;height:auto;aspect-ratio:760 / 580;touch-action:none;cursor:grab}
+.stage-wrap{min-width:0;border:1px solid var(--border);background:#fafcfe;border-radius:10px;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+#stage{display:block;width:auto;height:min(72vh,760px);max-width:100%;aspect-ratio:470 / 610;touch-action:none;cursor:grab;margin:0 auto}
 #stage.grabbing{cursor:grabbing}
 .legend{position:absolute;bottom:8px;left:9px;font-size:11px;color:#52637c;background:#ffffffeb;border-radius:6px;padding:5px 7px;pointer-events:none}
 .inspect{border:1px solid var(--border);border-radius:10px;padding:12px;display:grid;gap:9px;background:#fcfdff;min-height:250px}
@@ -75,7 +75,7 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
 </style>
 </head>
 <body>
-<header><div><h1>角色骨骼动作编辑器 <span style="color:#7c8aa0;font-size:13px">V10</span></h1><div class="subtitle">多角色皮肤 · 24 关节 · 服务器 Rig v2 · 动作级绘制层级 · 本地编辑与角色包导入导出</div></div><div class="sticker">正式骨架：humanoid_biped_3q_right · v2.0.0</div></header>
+<header><div><h1>角色骨骼动作编辑器 <span style="color:#7c8aa0;font-size:13px">V11</span></h1><div class="subtitle">多角色皮肤 · 24 关节 · 服务器 Rig v2 · 动作级绘制层级 · 本地编辑与角色包导入导出</div></div><div class="sticker">正式骨架：humanoid_biped_3q_right · v2.0.0</div></header>
 <div class="character-toolbar">
  <div class="character-toolbar-title"><strong>角色资源</strong><span id="characterStatus" class="smalltxt">正在载入角色资源…</span></div>
  <label>当前角色 <select id="characterSelect"></select></label>
@@ -90,7 +90,7 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
     <div class="hint"><strong>怎么调：</strong>左侧每个动作都有独立进度条。拖右侧画布的黄色关节点可编辑姿态；蓝色十字点可整体拖动小人。右臂绘制层级按动作数据配置：格挡时小臂与小刀置前，挥击时右臂置于最底层。可勾选「脚底贴地锁定」自动调整整个人物的高度，使最低脚点贴住地板线。<strong>拖动前会在当前时间创建编辑关键帧</strong>，最后点「生成修改 JSON」复制给我。</div>
     <div class="settings"><label>拖拽模式 <select id="dragMode"><option value="ik">IK（保持骨长）</option><option value="offset">自由移动节点</option></select></label><label><input id="showBones" type="checkbox"> 显示骨骼连线</label><label><input id="showWeapon" type="checkbox" checked> 显示右手武器</label><label><input id="showLabels" type="checkbox"> 显示节点 ID</label><label><input id="showWeaponSockets" type="checkbox" checked> 显示刀柄/刀尖挂点</label><label><input id="groundLock" type="checkbox"> 脚底贴地锁定</label></div>
     <div class="viewer-grid">
-      <div class="stage-wrap"><canvas id="stage" width="760" height="580" aria-label="可拖动关节的骨骼编辑器"></canvas><span class="legend">黄圈为关节 · 蓝圈为选中 · 刀尖黄点 · 固定角度绑定，无自动翻向</span></div>
+      <div class="stage-wrap"><canvas id="stage" width="470" height="610" aria-label="可拖动关节的骨骼编辑器"></canvas><span class="legend">黄圈为关节 · 蓝圈为选中 · 刀尖黄点 · 固定角度绑定，无自动翻向</span></div>
       <aside class="inspect"><h3>当前节点 <span id="selectedBone" style="color:#2860b9">未选择</span></h3>
         <div class="field"><label>关节旋转 / 度</label><input id="rotInput" type="number" step="1" disabled></div>
         <div class="fieldpair"><div class="field"><label>局部偏移 X</label><input id="offxInput" type="number" step="1" disabled></div><div class="field"><label>局部偏移 Y</label><input id="offyInput" type="number" step="1" disabled></div></div>
