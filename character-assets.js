@@ -7523,7 +7523,7 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "assetType": "motion_clip",
         "schemaVersion": "1.0.0",
         "id": "goblin_spear_attack_v1",
-        "name": "裂杆短矛 · 短矛突刺",
+        "name": "裂杆短矛 · 投掷攻击",
         "target": {
           "type": "character",
           "id": "hunched_goblin_bentback"
@@ -7532,7 +7532,7 @@ window.EDITOR_CHARACTER_BUNDLES = [
           "id": "humanoid_biped_3q_right",
           "version": 2
         },
-        "durationMs": 700,
+        "durationMs": 900,
         "loop": false,
         "layer": "primary",
         "blendMode": "override",
@@ -7556,23 +7556,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": 0
               },
               {
-                "timeMs": 140,
-                "value": -4
-              },
-              {
-                "timeMs": 280,
-                "value": -8
-              },
-              {
-                "timeMs": 420,
+                "timeMs": 130,
                 "value": -5
               },
               {
-                "timeMs": 560,
+                "timeMs": 280,
+                "value": -10
+              },
+              {
+                "timeMs": 390,
+                "value": 8
+              },
+              {
+                "timeMs": 520,
+                "value": 4
+              },
+              {
+                "timeMs": 720,
                 "value": 0
               },
               {
-                "timeMs": 700,
+                "timeMs": 900,
                 "value": 0
               }
             ]
@@ -7584,27 +7588,31 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "keyframes": [
               {
                 "timeMs": 0,
-                "value": 16
+                "value": 8
               },
               {
-                "timeMs": 140,
-                "value": 10
-              },
-              {
-                "timeMs": 280,
+                "timeMs": 130,
                 "value": 2
               },
               {
-                "timeMs": 420,
-                "value": 4
+                "timeMs": 280,
+                "value": -10
               },
               {
-                "timeMs": 560,
-                "value": 16
+                "timeMs": 390,
+                "value": 18
               },
               {
-                "timeMs": 700,
-                "value": 16
+                "timeMs": 520,
+                "value": 12
+              },
+              {
+                "timeMs": 720,
+                "value": 8
+              },
+              {
+                "timeMs": 900,
+                "value": 8
               }
             ]
           },
@@ -7615,27 +7623,31 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "keyframes": [
               {
                 "timeMs": 0,
-                "value": 20
+                "value": 8
               },
               {
-                "timeMs": 140,
-                "value": 12
+                "timeMs": 130,
+                "value": -8
               },
               {
                 "timeMs": 280,
-                "value": 0
+                "value": -22
               },
               {
-                "timeMs": 420,
-                "value": -2
+                "timeMs": 390,
+                "value": 28
               },
               {
-                "timeMs": 560,
-                "value": 20
+                "timeMs": 520,
+                "value": 18
               },
               {
-                "timeMs": 700,
-                "value": 20
+                "timeMs": 720,
+                "value": 8
+              },
+              {
+                "timeMs": 900,
+                "value": 8
               }
             ]
           },
@@ -7646,27 +7658,31 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "keyframes": [
               {
                 "timeMs": 0,
-                "value": -42
+                "value": -8
               },
               {
-                "timeMs": 140,
-                "value": -36
+                "timeMs": 130,
+                "value": -4
               },
               {
                 "timeMs": 280,
-                "value": -32
+                "value": 8
               },
               {
-                "timeMs": 420,
-                "value": -32
+                "timeMs": 390,
+                "value": -12
               },
               {
-                "timeMs": 560,
-                "value": -42
+                "timeMs": 520,
+                "value": -8
               },
               {
-                "timeMs": 700,
-                "value": -42
+                "timeMs": 720,
+                "value": -8
+              },
+              {
+                "timeMs": 900,
+                "value": -8
               }
             ]
           },
@@ -7680,23 +7696,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": 26
               },
               {
-                "timeMs": 140,
-                "value": 32
+                "timeMs": 130,
+                "value": 38
               },
               {
                 "timeMs": 280,
-                "value": 44
+                "value": 52
               },
               {
-                "timeMs": 420,
-                "value": 48
+                "timeMs": 390,
+                "value": 28
               },
               {
-                "timeMs": 560,
-                "value": 30
+                "timeMs": 520,
+                "value": 18
               },
               {
-                "timeMs": 700,
+                "timeMs": 720,
+                "value": 26
+              },
+              {
+                "timeMs": 900,
                 "value": 26
               }
             ]
@@ -7711,23 +7731,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": -45
               },
               {
-                "timeMs": 140,
+                "timeMs": 130,
                 "value": -52
               },
               {
                 "timeMs": 280,
-                "value": -60
-              },
-              {
-                "timeMs": 420,
                 "value": -62
               },
               {
-                "timeMs": 560,
+                "timeMs": 390,
                 "value": -48
               },
               {
-                "timeMs": 700,
+                "timeMs": 520,
+                "value": -40
+              },
+              {
+                "timeMs": 720,
+                "value": -45
+              },
+              {
+                "timeMs": 900,
                 "value": -45
               }
             ]
@@ -7742,19 +7766,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": 6
               },
               {
-                "timeMs": 175,
-                "value": 6.4
+                "timeMs": 130,
+                "value": 8
               },
               {
-                "timeMs": 350,
-                "value": 6.8
+                "timeMs": 280,
+                "value": 12
               },
               {
-                "timeMs": 525,
-                "value": 6.2
+                "timeMs": 390,
+                "value": 4
               },
               {
-                "timeMs": 700,
+                "timeMs": 520,
+                "value": 2
+              },
+              {
+                "timeMs": 720,
+                "value": 6
+              },
+              {
+                "timeMs": 900,
                 "value": 6
               }
             ]
@@ -7769,23 +7801,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": -60
               },
               {
-                "timeMs": 140,
-                "value": -72
+                "timeMs": 130,
+                "value": -88
               },
               {
                 "timeMs": 280,
-                "value": -92
+                "value": -105
               },
               {
-                "timeMs": 420,
-                "value": -95
+                "timeMs": 390,
+                "value": -18
               },
               {
-                "timeMs": 560,
-                "value": -65
+                "timeMs": 520,
+                "value": 18
               },
               {
-                "timeMs": 700,
+                "timeMs": 720,
+                "value": -48
+              },
+              {
+                "timeMs": 900,
                 "value": -60
               }
             ]
@@ -7800,23 +7836,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": -20
               },
               {
-                "timeMs": 140,
-                "value": -12
+                "timeMs": 130,
+                "value": -55
               },
               {
                 "timeMs": 280,
-                "value": -2
+                "value": -82
               },
               {
-                "timeMs": 420,
-                "value": -4
+                "timeMs": 390,
+                "value": -28
               },
               {
-                "timeMs": 560,
+                "timeMs": 520,
+                "value": -8
+              },
+              {
+                "timeMs": 720,
                 "value": -18
               },
               {
-                "timeMs": 700,
+                "timeMs": 900,
                 "value": -20
               }
             ]
@@ -7831,23 +7871,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": -4
               },
               {
-                "timeMs": 140,
-                "value": -8
+                "timeMs": 130,
+                "value": 8
               },
               {
                 "timeMs": 280,
-                "value": -16
+                "value": 18
               },
               {
-                "timeMs": 420,
-                "value": -18
+                "timeMs": 390,
+                "value": 28
               },
               {
-                "timeMs": 560,
-                "value": -4
+                "timeMs": 520,
+                "value": 14
               },
               {
-                "timeMs": 700,
+                "timeMs": 720,
+                "value": -2
+              },
+              {
+                "timeMs": 900,
                 "value": -4
               }
             ]
@@ -7862,23 +7906,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": -5
               },
               {
-                "timeMs": 140,
-                "value": 4
+                "timeMs": 130,
+                "value": -16
               },
               {
                 "timeMs": 280,
-                "value": 12
+                "value": -24
               },
               {
-                "timeMs": 420,
-                "value": 8
+                "timeMs": 390,
+                "value": 10
               },
               {
-                "timeMs": 560,
+                "timeMs": 520,
+                "value": 6
+              },
+              {
+                "timeMs": 720,
                 "value": -3
               },
               {
-                "timeMs": 700,
+                "timeMs": 900,
                 "value": -5
               }
             ]
@@ -7893,23 +7941,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": 5
               },
               {
-                "timeMs": 140,
-                "value": -8
+                "timeMs": 130,
+                "value": 14
               },
               {
                 "timeMs": 280,
+                "value": 22
+              },
+              {
+                "timeMs": 390,
                 "value": -12
               },
               {
-                "timeMs": 420,
+                "timeMs": 520,
                 "value": -8
               },
               {
-                "timeMs": 560,
+                "timeMs": 720,
                 "value": 4
               },
               {
-                "timeMs": 700,
+                "timeMs": 900,
                 "value": 5
               }
             ]
@@ -7924,23 +7976,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": 4
               },
               {
-                "timeMs": 140,
-                "value": -5
+                "timeMs": 130,
+                "value": -16
               },
               {
                 "timeMs": 280,
-                "value": -20
+                "value": -30
               },
               {
-                "timeMs": 420,
-                "value": -25
+                "timeMs": 390,
+                "value": 26
               },
               {
-                "timeMs": 560,
-                "value": -5
+                "timeMs": 520,
+                "value": 18
               },
               {
-                "timeMs": 700,
+                "timeMs": 720,
+                "value": 4
+              },
+              {
+                "timeMs": 900,
                 "value": 4
               }
             ]
@@ -7955,20 +8011,168 @@ window.EDITOR_CHARACTER_BUNDLES = [
                 "value": -35
               },
               {
-                "timeMs": 175,
-                "value": -34
+                "timeMs": 130,
+                "value": -30
               },
               {
-                "timeMs": 350,
+                "timeMs": 280,
+                "value": -24
+              },
+              {
+                "timeMs": 390,
+                "value": -38
+              },
+              {
+                "timeMs": 520,
+                "value": -38
+              },
+              {
+                "timeMs": 720,
                 "value": -35
               },
               {
-                "timeMs": 525,
-                "value": -33.5
+                "timeMs": 900,
+                "value": -35
+              }
+            ]
+          },
+          {
+            "boneId": "shin_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
               },
               {
-                "timeMs": 700,
-                "value": -35
+                "timeMs": 130,
+                "value": 8
+              },
+              {
+                "timeMs": 280,
+                "value": 18
+              },
+              {
+                "timeMs": 390,
+                "value": 5
+              },
+              {
+                "timeMs": 520,
+                "value": 0
+              },
+              {
+                "timeMs": 720,
+                "value": 0
+              },
+              {
+                "timeMs": 900,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "shin_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 130,
+                "value": -8
+              },
+              {
+                "timeMs": 280,
+                "value": -14
+              },
+              {
+                "timeMs": 390,
+                "value": 12
+              },
+              {
+                "timeMs": 520,
+                "value": 6
+              },
+              {
+                "timeMs": 720,
+                "value": 0
+              },
+              {
+                "timeMs": 900,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "foot_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 130,
+                "value": -5
+              },
+              {
+                "timeMs": 280,
+                "value": -10
+              },
+              {
+                "timeMs": 390,
+                "value": 12
+              },
+              {
+                "timeMs": 520,
+                "value": 8
+              },
+              {
+                "timeMs": 720,
+                "value": 0
+              },
+              {
+                "timeMs": 900,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "foot_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 130,
+                "value": 6
+              },
+              {
+                "timeMs": 280,
+                "value": 12
+              },
+              {
+                "timeMs": 390,
+                "value": -10
+              },
+              {
+                "timeMs": 520,
+                "value": -6
+              },
+              {
+                "timeMs": 720,
+                "value": 0
+              },
+              {
+                "timeMs": 900,
+                "value": 0
               }
             ]
           }
@@ -7980,7 +8184,8 @@ window.EDITOR_CHARACTER_BUNDLES = [
           "source": "weapon_motion_set",
           "rigId": "humanoid_biped_3q_right",
           "characterId": "hunched_goblin_bentback"
-        }
+        },
+        "description": "后撤蓄力、转体投掷、前倾收势"
       },
       {
         "assetType": "motion_clip",
