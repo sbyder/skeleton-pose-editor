@@ -62,20 +62,24 @@ function makeDrawSteps(bundle,motionOrId,weaponId){
  const known=new Set([...upper,...forearm,...hand,...legs,...torso,...leftArm].map(p=>p.id));
  const extras=parts.filter(p=>!known.has(p.id));
  const rigId=bundle.data.rig?.id||bundle.rig?.id;
- if(rigId&&rigId!=="humanoid_biped_3q_right")return[{items:[...parts,...weapons],weaponAfter:false}];
+ if(rigId&&rigId!=="humanoid_biped_3q_right"){
+  // Non-human rigs keep their authored body order, but the selected weapon
+  // is always the final overlay so it cannot be painted beneath the hand.
+  return[{items:[...parts,...weapons],weaponAfter:false}];
+ }
  const layers=motionLayers(motionOrId,bundle),steps=[];
  const add=(items,weaponAfter=false)=>{if(items.length)steps.push({items,weaponAfter})};
- const rightArm=()=>{add(upper);add(forearm);add(hand,true);add(weapons)};
+ const rightArm=()=>[...forearm,...hand,...weapons];
  if(layers.upperArm==='rear')add(upper);
- if(layers.forearmWeapon==='rear'){add(forearm);add(hand,true);add(weapons)}
+ if(layers.forearmWeapon==='rear')add(rightArm())
  add(legs);
  if(layers.upperArm==='back')add(upper);
- if(layers.forearmWeapon==='back'){add(forearm);add(hand,true);add(weapons)}
+ if(layers.forearmWeapon==='back')add(rightArm())
  add(extras);
  add(torso);
  add(leftArm);
  if(layers.upperArm==='front')add(upper);
- if(layers.forearmWeapon==='front'){add(forearm);add(hand,true);add(weapons)}
+ if(layers.forearmWeapon==='front')add(rightArm())
  return steps;
 }
 function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,weaponId){
