@@ -63,17 +63,17 @@ function makeDrawSteps(bundle,motionOrId,weaponId){
  if(rigId&&rigId!=="humanoid_biped_3q_right")return[{items:[...parts,...weapons],weaponAfter:false}];
  const layers=motionLayers(motionOrId,bundle),steps=[];
  const add=(items,weaponAfter=false)=>{if(items.length)steps.push({items,weaponAfter})};
- const rightArm=()=>{add(upper);add(forearm,true);add(weapons);add(hand)};
+ const rightArm=()=>{add(upper);add(forearm);add(hand,true);add(weapons)};
  if(layers.upperArm==='rear')add(upper);
- if(layers.forearmWeapon==='rear'){add(forearm,true);add(weapons);add(hand)}
+ if(layers.forearmWeapon==='rear'){add(forearm);add(hand,true);add(weapons)}
  add(legs);
  if(layers.upperArm==='back')add(upper);
- if(layers.forearmWeapon==='back'){add(forearm,true);add(weapons);add(hand)}
+ if(layers.forearmWeapon==='back'){add(forearm);add(hand,true);add(weapons)}
  add(extras);
  add(torso);
  add(leftArm);
  if(layers.upperArm==='front')add(upper);
- if(layers.forearmWeapon==='front'){add(forearm,true);add(weapons);add(hand)}
+ if(layers.forearmWeapon==='front'){add(forearm);add(hand,true);add(weapons)}
  return steps;
 }
 function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,weaponId){
