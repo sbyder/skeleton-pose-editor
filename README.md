@@ -1,4 +1,4 @@
-# Skeleton Pose Editor V13
+# Skeleton Pose Editor V13.1
 
 A local-first asset workspace mirroring the RPG asset server hierarchy.
 
