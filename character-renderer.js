@@ -86,18 +86,20 @@ function draw(ctx,pose,canvas,bundle,motionId,scale,worldToScreen,drawWeapon,wea
    ctx.save();
    ctx.translate(screen.x,screen.y);
    ctx.rotate((pose.r[part.boneId]||0)*Math.PI/180);
+   const partOverride=bundle.data.partOverrides?.[part.id]||{};
+   ctx.translate((Number(partOverride.offsetX)||0)*scale,(Number(partOverride.offsetY)||0)*scale);
+   ctx.rotate((Number(partOverride.rotationDeg)||0)*Math.PI/180);
    const weapon=part.weaponId?(bundle.data.weapons||[]).find(w=>w.id===part.weaponId):null;
+   const legacyOverride=bundle.data.boneOverrides?.[part.boneId]||{};
+   const partScaleX=Number.isFinite(Number(partOverride.scaleX))?Number(partOverride.scaleX):(!weapon&&Number.isFinite(Number(legacyOverride.partScaleX))?Number(legacyOverride.partScaleX):1);
+   const partScaleY=Number.isFinite(Number(partOverride.scaleY))?Number(partOverride.scaleY):(!weapon&&Number.isFinite(Number(legacyOverride.partScaleY))?Number(legacyOverride.partScaleY):1);
    if(weapon){
     const o=weapon.offset||{};
     ctx.translate((Number(o.x)||0)*scale,(Number(o.y)||0)*scale);
     ctx.rotate((Number(o.rotationDeg)||0)*Math.PI/180);
     ctx.scale(Number.isFinite(Number(o.scaleX))?Number(o.scaleX):1,Number.isFinite(Number(o.scaleY))?Number(o.scaleY):1);
-   }else{
-    const override=bundle.data.boneOverrides?.[part.boneId]||{};
-    const partScaleX=Number.isFinite(Number(override.partScaleX))?Number(override.partScaleX):1;
-    const partScaleY=Number.isFinite(Number(override.partScaleY))?Number(override.partScaleY):1;
-    ctx.scale(partScaleX,partScaleY);
    }
+   ctx.scale(partScaleX,partScaleY);
    ctx.drawImage(img,bounds.x*scale,bounds.y*scale,bounds.width*scale,bounds.height*scale);
    ctx.restore();
   }

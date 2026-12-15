@@ -1,4 +1,4 @@
-# Skeleton Pose Editor V13.6
+# Skeleton Pose Editor V13.8
 
 A local-first asset workspace mirroring the RPG asset server hierarchy.
 
@@ -31,7 +31,7 @@ The public Rig is never mutated. Character edits are stored separately under `ch
 - `lengthScale`: scales the bone's parent-to-pivot bind offset
 - `partScaleX` / `partScaleY`: scales the SVG part around its bone pivot
 
-The editor includes hunched-goblin, lanky and squat-brute presets for the human Rig. The original server `bindPose` remains intact. Overrides persist in browser local storage and are included when exporting the character bundle. The renderer applies the same overrides in both the asset workspace and legacy human editor.
+The editor includes hunched-goblin, lanky and squat-brute presets for the human Rig. The original server `bindPose` remains intact. Joint corrections live in `character.data.boneOverrides`; independent SVG artwork corrections live in `character.data.partOverrides`, keyed by part ID. Each part supports local offset, rotation and scale independent of its joint. Changes are held in memory only and are included when exporting the character bundle.
 
 ## Motion editing
 
@@ -42,7 +42,7 @@ The editor includes hunched-goblin, lanky and squat-brute presets for the human 
 - Motion tracks use `rotationDeg`, `offsetX` and `offsetY` channels with millisecond keyframes.
 - Exported motion JSON follows the server `motion_clip` shape, but remains a local draft until explicitly submitted and approved.
 
-Local drafts and character overrides are saved in browser local storage. Export buttons produce standalone Rig, Motion or Character bundle JSON. No server assets are changed by this editor.
+Local drafts and character overrides are held in memory for the current page session only; refreshing the page discards them. Export buttons produce standalone Rig, Motion or Character bundle JSON. No browser localStorage is used and no server assets are changed by this editor.
 
 ## Advanced editor
 
@@ -74,6 +74,14 @@ Added the rig-bound character “佝偻哥布林 · 破牙” to the character w
 - Set the left elbow pivot to 82 px from the upper-arm pivot, matching the upper-arm artwork's endpoint; extended the forearm's proximal cap and its SVG bounds to guarantee overlap during idle and movement poses.
 
 
-## V13.6 — Goblin weapon sets
+## V13.8 — Goblin weapon sets
 
 The hunched goblin now has four selectable right-hand weapons: chipped dagger, elm club, cracked short spear, and notched hand axe. Each weapon is a separate SVG part attached to `hand_r`, with the hand rendered over the grip. The character includes four weapon-specific motion clips per weapon (idle, walk, run, and attack). Select a weapon in the preview header; the character-motion list filters to that weapon's clips. All changes are local to this GitHub editor bundle and are not uploaded to the asset server.
+
+
+## V13.8 — independent SVG part transforms
+
+- Added per-part local offset, rotation and scale, separate from joint pose and animation tracks.
+- Both the multi-Rig asset workspace and legacy human IK editor can edit the selected SVG part; the advanced editor also supports dragging the selected joint handle to translate only the artwork.
+- Character bundle export includes `data.partOverrides`; motion-patch export remains focused on keyframes.
+- Removed browser localStorage persistence. All edits are session-only until exported; refreshing the page resets to bundled assets.

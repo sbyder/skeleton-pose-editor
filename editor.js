@@ -15,7 +15,7 @@ let patches={}, selectedMotion=motions[0].id, selectedBone=null, dragState=null,
 let undoStack=[],redoStack=[];
 const timeState=Object.fromEntries(motions.map(m=>[m.id,{time:0,playing:false}]));
 const els={};
-for(const id of ['motionList','count','motionName','motionId','playBtn','prevBtn','nextBtn','dragMode','showBones','showWeapon','showLabels','showWeaponSockets','groundLock','stage','selectedBone','rotInput','offxInput','offyInput','wxInput','wyInput','boneHelp','resetNodeBtn','mainTime','timeLabel','keyframes','addKeyBtn','removeKeyBtn','stepBack','stepForward','undoBtn','redoBtn','resetMotionBtn','editCount','generateBtn','copyBtn','saveBtn','exportMode','jsonOutput','importBtn','clearOutput','importHint','characterSelect','characterImport','characterStatus','showCharacterSkin','exportCharacterBtn'])els[id]=document.getElementById(id);
+for(const id of ['motionList','count','motionName','motionId','playBtn','prevBtn','nextBtn','dragMode','showBones','showWeapon','showLabels','showWeaponSockets','groundLock','stage','selectedBone','rotInput','offxInput','offyInput','wxInput','wyInput','boneHelp','resetNodeBtn','partTransformPanel','selectedPartName','partRotInput','partOffxInput','partOffyInput','partScalexInput','partScaleyInput','resetPartBtn','mainTime','timeLabel','keyframes','addKeyBtn','removeKeyBtn','stepBack','stepForward','undoBtn','redoBtn','resetMotionBtn','editCount','generateBtn','copyBtn','saveBtn','exportMode','jsonOutput','importBtn','clearOutput','importHint','characterSelect','characterImport','characterStatus','showCharacterSkin','exportCharacterBtn'])els[id]=document.getElementById(id);
 const cardMap={};
 
 const characterRegistry=new Map();
@@ -39,6 +39,7 @@ function normalizeCharacterBundle(raw){
   }
  }
  if(data.coordinateSpace!=='bone_local')throw Error('当前编辑器只支持 bone_local 角色部件');
+ data.partOverrides=data.partOverrides||{};
  if(data.viewId&&data.viewId!==rig.view.id)throw Error('角色视角与 Rig 不匹配');
  if(!Array.isArray(data.parts)||!data.parts.length)throw Error('角色没有可渲染部件');
  const boneIds=new Set(rig.bones.map(b=>b.id));
@@ -60,6 +61,28 @@ function normalizeCharacterBundle(raw){
  return{format:'rpg-character-bundle-v1',serverAsset:meta,rig:rigSnapshot,data,files};
 }
 function getActiveCharacter(){return activeCharacterId?characterRegistry.get(activeCharacterId)||null:null}
+function getPartForBone(boneId=selectedBone){return getActiveCharacter()?.data?.parts?.find(p=>p.boneId===boneId)||null}
+function jointLabel(id){
+ const side=id?.endsWith('_l')?'左':id?.endsWith('_r')?'右':'',key=String(id||'').replace(/_[lr]$/,'');
+ const names={root:'根节点',pelvis:'骨盆',spine_lower:'下躯干',chest:'胸部',neck:'颈部',head:'头部',shoulder:'肩关节',upper_arm:'上臂根部',forearm:'肘关节 / 前臂起点',wrist:'腕关节',hand:'手掌根部',thigh:'髋关节',shin:'膝关节',foot:'踝关节',toe:'脚尖'};
+ return side+(names[key]||key);
+}
+function writePartOverride(character,partId,values){
+ if(!character||!partId)return;character.data.partOverrides=character.data.partOverrides||{};
+ const next={...values};for(const [field,base] of [['offsetX',0],['offsetY',0],['rotationDeg',0],['scaleX',1],['scaleY',1]])if(!Number.isFinite(Number(next[field]))||Math.abs(Number(next[field])-base)<0.001)delete next[field];
+ if(Object.keys(next).length)character.data.partOverrides[partId]=next;else delete character.data.partOverrides[partId];
+}
+function editPartTransform(field,value){
+ const character=getActiveCharacter(),part=getPartForBone();if(!character||!part||!Number.isFinite(value))return;
+ if(['offsetX','offsetY'].includes(field)&&Math.abs(value)>250)return toast('SVG 偏移请控制在 ±250 以内');
+ if(field==='rotationDeg')value=clamp(value,-180,180);
+ if(['scaleX','scaleY'].includes(field)&&(value<0.2||value>3))return toast('SVG 比例请控制在 0.2 到 3 之间');
+ saveHistory();const current={...(character.data.partOverrides?.[part.id]||{})};current[field]=value;writePartOverride(character,part.id,current);rePaint();
+}
+function resetPartTransform(){
+ const character=getActiveCharacter(),part=getPartForBone();if(!character||!part)return;
+ saveHistory();if(character.data.partOverrides)delete character.data.partOverrides[part.id];rePaint();toast('已重置当前 SVG 部件变换');
+}
 function updateCharacterStatus(){
  const b=getActiveCharacter();
  if(!b){els.characterStatus.textContent='未载入角色';return}
@@ -86,7 +109,7 @@ function exportActiveCharacterBundle(){
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=(b.data.id||'character')+'_v'+(b.serverAsset?.version||1)+'_bundle.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
- toast('角色包已导出');
+ toast('角色包已导出（包含 SVG 部件变换）');
 }
 
 const round2=n=>Math.round(n*100)/100;
@@ -94,7 +117,9 @@ const fmt=n=>String(round2(n));
 const byId=id=>motionMap[id];
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function deepCopy(o){return JSON.parse(JSON.stringify(o))}
-function saveHistory(){undoStack.push(deepCopy(patches));if(undoStack.length>80)undoStack.shift();redoStack.length=0;updateButtons()}
+function captureHistory(){const character=getActiveCharacter();return{patches:deepCopy(patches),characterId:character?.data.id||null,partOverrides:deepCopy(character?.data.partOverrides||{})}}
+function restoreHistory(snapshot){patches=deepCopy(snapshot?.patches||{});if(snapshot?.characterId&&characterRegistry.has(snapshot.characterId)){const character=characterRegistry.get(snapshot.characterId);character.data.partOverrides=deepCopy(snapshot.partOverrides||{})}}
+function saveHistory(){undoStack.push(captureHistory());if(undoStack.length>80)undoStack.shift();redoStack.length=0;updateButtons()}
 function editRecord(mid,boneId,channel,ms,value){
  if(!Number.isFinite(value))return;
  ((patches[mid]??={})[boneId]??={})[channel]??={};
@@ -315,16 +340,29 @@ function renderKeys(){const current=Math.round(timeState[selectedMotion].time);c
  updateButtons();}
 function updateButtons(){els.undoBtn.disabled=!undoStack.length;els.redoBtn.disabled=!redoStack.length;let n=0;for(const m of Object.values(patches))for(const x of Object.values(m))for(const y of Object.values(x))n+=Object.keys(y).length;els.editCount.textContent=n?`已修改 ${n} 个轨道关键帧值（${Object.keys(patches).length} 个动作）`:'尚无改动';}
 function setSelectedBone(id){
- selectedBone=id;els.selectedBone.textContent=id==='root'?'root（整体移动）':(id||'未选择');
+ selectedBone=id;els.selectedBone.textContent=id==='root'?'root（整体移动）':(id?jointLabel(id)+' · '+id:'未选择');
  for(const key of ['rotInput','offxInput','offyInput','wxInput','wyInput'])els[key].disabled=!id;
  els.resetNodeBtn.disabled=!id;
  els.boneHelp.textContent=id==='root'
   ?'拖动身体旁的蓝色十字点可整体平移；开启脚底贴地锁定时会自动保持最低脚点贴地。关闭锁定后可上下移动。'
-  :id?('父节点：'+(boneMap[id].parentId||'（无，根节点）')+'。拖动或输入数值后自动记录到 '+Math.round(timeState[selectedMotion].time)+' ms。')
+  :id?('父节点：'+(boneMap[id].parentId?jointLabel(boneMap[id].parentId)+' / '+boneMap[id].parentId:'（无，根节点）')+'。当前关节：'+jointLabel(id)+'。拖动或输入数值后自动记录到 '+Math.round(timeState[selectedMotion].time)+' ms。')
   :'点击或拖动画布上的任意黄色关节。';
  rePaint();
 }
-function updateInspectorValues(){if(!selectedBone)return;const t=timeState[selectedMotion].time,mid=selectedMotion,pose=getPose(mid,t).p[selectedBone];
+function updatePartInspectorValues(){
+ const character=getActiveCharacter(),part=getPartForBone(),visible=!!(character&&part);
+ els.partTransformPanel.hidden=!visible;
+ for(const input of [els.partRotInput,els.partOffxInput,els.partOffyInput,els.partScalexInput,els.partScaleyInput,els.resetPartBtn])input.disabled=!visible;
+ if(!visible)return;
+ const o=character.data.partOverrides?.[part.id]||{};els.selectedPartName.textContent=jointLabel(selectedBone)+' · '+part.id;
+ if(document.activeElement!==els.partRotInput)els.partRotInput.value=fmt(Number(o.rotationDeg)||0);
+ if(document.activeElement!==els.partOffxInput)els.partOffxInput.value=fmt(Number(o.offsetX)||0);
+ if(document.activeElement!==els.partOffyInput)els.partOffyInput.value=fmt(Number(o.offsetY)||0);
+ if(document.activeElement!==els.partScalexInput)els.partScalexInput.value=fmt(Number(o.scaleX)||1);
+ if(document.activeElement!==els.partScaleyInput)els.partScaleyInput.value=fmt(Number(o.scaleY)||1);
+ els.resetPartBtn.disabled=!Object.keys(o).length;
+}
+function updateInspectorValues(){updatePartInspectorValues();if(!selectedBone)return;const t=timeState[selectedMotion].time,mid=selectedMotion,pose=getPose(mid,t).p[selectedBone];
  if(document.activeElement!==els.rotInput)els.rotInput.value=fmt(sample(mid,selectedBone,'rotationDeg',t));
  if(document.activeElement!==els.offxInput)els.offxInput.value=fmt(sample(mid,selectedBone,'offsetX',t));
  if(document.activeElement!==els.offyInput)els.offyInput.value=fmt(sample(mid,selectedBone,'offsetY',t));
@@ -373,19 +411,36 @@ function moveOffset(mid,boneId,ms,target){
 function applyWorldPosition(mid,boneId,ms,target,method){method==='offset'?moveOffset(mid,boneId,ms,target):moveIK(mid,boneId,ms,target)}
 els.stage.addEventListener('pointerdown',e=>{
  const screen=getPointerPos(e),id=hitJoint(screen);if(!id){setSelectedBone(null);return}
- e.preventDefault();timeState[selectedMotion].playing=false;setSelectedBone(id);saveHistory();
- const mid=selectedMotion,ms=Math.round(timeState[mid].time);
- if(id==='root')dragState={type:'translate',id,mid,ms,pointerStart:screenToWorld(screen,els.stage),rootStartX:sample(mid,'root','offsetX',ms),rootStartY:sample(mid,'root','offsetY',ms)};
- else dragState={type:'joint',id,mid,ms,mode:e.shiftKey?'offset':els.dragMode.value,start:getPose(mid,timeState[mid].time).p[id]};
+ e.preventDefault();timeState[selectedMotion].playing=false;setSelectedBone(id);
+ const mid=selectedMotion,ms=Math.round(timeState[mid].time),mode=e.shiftKey?'offset':els.dragMode.value;
+ if(id==='root'){saveHistory();dragState={type:'translate',id,mid,ms,pointerStart:screenToWorld(screen,els.stage),rootStartX:sample(mid,'root','offsetX',ms),rootStartY:sample(mid,'root','offsetY',ms)}}
+ else if(mode==='part'){
+  const character=getActiveCharacter(),part=getPartForBone(id);
+  if(!character||!part||!els.showCharacterSkin.checked){toast('请先载入并显示角色皮肤，再选择有 SVG 部件的关节');return}
+  saveHistory();const pose=getPose(mid,ms),o=character.data.partOverrides?.[part.id]||{};
+  dragState={type:'part',id,mid,ms,partId:part.id,characterId:character.data.id,pointerStart:screenToWorld(screen,els.stage),boneRotation:pose.r[id]||0,startOffsetX:Number(o.offsetX)||0,startOffsetY:Number(o.offsetY)||0};
+ }else{saveHistory();dragState={type:'joint',id,mid,ms,mode,start:getPose(mid,timeState[mid].time).p[id]}}
  els.stage.setPointerCapture(e.pointerId);els.stage.classList.add('grabbing');
 });
 els.stage.addEventListener('pointermove',e=>{
  const screen=getPointerPos(e);
- if(dragState){const target=screenToWorld(screen,els.stage);if(dragState.type==='translate'){const dx=target.x-dragState.pointerStart.x,dy=els.groundLock.checked?0:target.y-dragState.pointerStart.y;editRecord(dragState.mid,'root','offsetX',dragState.ms,dragState.rootStartX+dx);editRecord(dragState.mid,'root','offsetY',dragState.ms,dragState.rootStartY+dy);}else applyWorldPosition(dragState.mid,dragState.id,dragState.ms,target,dragState.mode);rePaint();return}
+ if(dragState){
+  const target=screenToWorld(screen,els.stage);
+  if(dragState.type==='translate'){
+   const dx=target.x-dragState.pointerStart.x,dy=els.groundLock.checked?0:target.y-dragState.pointerStart.y;
+   editRecord(dragState.mid,'root','offsetX',dragState.ms,dragState.rootStartX+dx);editRecord(dragState.mid,'root','offsetY',dragState.ms,dragState.rootStartY+dy);
+  }else if(dragState.type==='part'){
+   const character=characterRegistry.get(dragState.characterId),dx=target.x-dragState.pointerStart.x,dy=target.y-dragState.pointerStart.y,local=angleVector(dx,dy,-dragState.boneRotation);
+   writePartOverride(character,dragState.partId,{...(character.data.partOverrides?.[dragState.partId]||{}),offsetX:dragState.startOffsetX+local.x,offsetY:dragState.startOffsetY+local.y});
+  }else applyWorldPosition(dragState.mid,dragState.id,dragState.ms,target,dragState.mode);
+  rePaint();return;
+ }
  const node=hitJoint(screen);if(node!==hoverBone){hoverBone=node;els.stage.style.cursor=node?'grab':'default';rePaint()}
 });
 function stopDrag(){if(!dragState)return;dragState=null;els.stage.classList.remove('grabbing');renderKeys();rePaint()}
 els.stage.addEventListener('pointerup',stopDrag);els.stage.addEventListener('pointercancel',stopDrag);
+for(const [id,field] of [['partRotInput','rotationDeg'],['partOffxInput','offsetX'],['partOffyInput','offsetY'],['partScalexInput','scaleX'],['partScaleyInput','scaleY']])els[id].addEventListener('change',e=>editPartTransform(field,Number(e.target.value)));
+els.resetPartBtn.addEventListener('click',resetPartTransform);
 function editNumber(channel,value){if(!selectedBone||!Number.isFinite(value))return;saveHistory();const mid=selectedMotion,ms=Math.round(timeState[mid].time);if(channel==='rotationDeg')value=allowedAngle(selectedBone,value);editRecord(mid,selectedBone,channel,ms,value);renderKeys();rePaint()}
 for(const [id,ch] of [['rotInput','rotationDeg'],['offxInput','offsetX'],['offyInput','offsetY']])els[id].addEventListener('change',e=>editNumber(ch,Number(e.target.value)));
 function setWorldAxis(axis,value){if(!selectedBone||!Number.isFinite(value))return;saveHistory();const mid=selectedMotion,ms=Math.round(timeState[mid].time),target={...getPose(mid,ms).p[selectedBone]};target[axis]=value;moveOffset(mid,selectedBone,ms,target);renderKeys();rePaint()}
@@ -410,8 +465,8 @@ els.exportCharacterBtn.addEventListener('click',exportActiveCharacterBundle);
 els.addKeyBtn.addEventListener('click',()=>{const mid=selectedMotion,ms=Math.round(timeState[mid].time);saveHistory();for(const tr of byId(mid).tracks)editRecord(mid,tr.boneId,tr.channel,ms,sample(mid,tr.boneId,tr.channel,ms));renderKeys();rePaint();toast('已在 '+ms+' ms 创建姿态关键帧')});
 els.removeKeyBtn.addEventListener('click',()=>{const mid=selectedMotion,ms=Math.round(timeState[mid].time);saveHistory();for(const [boneId,chs] of Object.entries({...patches[mid]||{}}))for(const channel of Object.keys(chs))removeRecord(mid,boneId,channel,ms);renderKeys();rePaint();toast('已清除 '+ms+' ms 的本地改动；原始关键帧不受影响')});
 els.resetMotionBtn.addEventListener('click',()=>{if(!patches[selectedMotion])return;if(!confirm('清空当前动作已编辑的全部关键帧吗？可用撤销恢复。'))return;saveHistory();delete patches[selectedMotion];renderKeys();rePaint()});
-els.undoBtn.addEventListener('click',()=>{if(!undoStack.length)return;redoStack.push(deepCopy(patches));patches=undoStack.pop();renderKeys();rePaint()});
-els.redoBtn.addEventListener('click',()=>{if(!redoStack.length)return;undoStack.push(deepCopy(patches));patches=redoStack.pop();renderKeys();rePaint()});
+els.undoBtn.addEventListener('click',()=>{if(!undoStack.length)return;redoStack.push(captureHistory());restoreHistory(undoStack.pop());renderKeys();rePaint()});
+els.redoBtn.addEventListener('click',()=>{if(!redoStack.length)return;undoStack.push(captureHistory());restoreHistory(redoStack.pop());renderKeys();rePaint()});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['TEXTAREA','INPUT'].includes(document.activeElement.tagName)){e.preventDefault();els[e.shiftKey?'redoBtn':'undoBtn'].click()}});
 function makePatch(){
  const edits=[];
