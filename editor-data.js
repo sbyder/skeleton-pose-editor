@@ -1658,7 +1658,7 @@ window.EDITOR_DATA = Object.assign({ rig: window.EDITOR_RIG }, {
       "events": [],
       "renderOrder": {
         "rightArm": {
-          "upperArm": "back",
+          "upperArm": "rear",
           "forearmWeapon": "front"
         }
       },
@@ -4540,8 +4540,8 @@ window.EDITOR_DATA = Object.assign({ rig: window.EDITOR_RIG }, {
   },
   "renderDefaults": {
     "rightArm": {
-      "upperArm": "back",
-      "forearmWeapon": "back"
+      "upperArm": "rear",
+      "forearmWeapon": "rear"
     }
   },
   "floor": {

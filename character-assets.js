@@ -2561,6 +2561,29 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "y": -72,
             "width": 170,
             "height": 150
+          },
+          "grip": {
+            "mode": "perpendicular_to_attachment_edge",
+            "attachmentEdge": [
+              "wrist_r",
+              "hand_r"
+            ],
+            "point": {
+              "x": 12,
+              "y": 19
+            },
+            "handAnchor": {
+              "x": 0,
+              "y": 8
+            },
+            "axisStart": {
+              "x": 20,
+              "y": -13
+            },
+            "axisEnd": {
+              "x": 112,
+              "y": -61
+            }
           }
         },
         {
@@ -2572,7 +2595,7 @@ window.EDITOR_CHARACTER_BUNDLES = [
           "offset": {
             "x": -3,
             "y": 2,
-            "rotationDeg": -2,
+            "rotationDeg": 0,
             "scaleX": 1,
             "scaleY": 1
           },
@@ -2582,6 +2605,29 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "y": -120,
             "width": 180,
             "height": 190
+          },
+          "grip": {
+            "mode": "perpendicular_to_attachment_edge",
+            "attachmentEdge": [
+              "wrist_r",
+              "hand_r"
+            ],
+            "point": {
+              "x": 30,
+              "y": 8
+            },
+            "handAnchor": {
+              "x": 0,
+              "y": 8
+            },
+            "axisStart": {
+              "x": 5,
+              "y": 59
+            },
+            "axisEnd": {
+              "x": 88,
+              "y": -72
+            }
           }
         },
         {
@@ -2593,7 +2639,7 @@ window.EDITOR_CHARACTER_BUNDLES = [
           "offset": {
             "x": -5,
             "y": 1,
-            "rotationDeg": -2,
+            "rotationDeg": 0,
             "scaleX": 0.92,
             "scaleY": 0.92
           },
@@ -2603,6 +2649,29 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "y": -125,
             "width": 270,
             "height": 200
+          },
+          "grip": {
+            "mode": "perpendicular_to_attachment_edge",
+            "attachmentEdge": [
+              "wrist_r",
+              "hand_r"
+            ],
+            "point": {
+              "x": 24,
+              "y": 30
+            },
+            "handAnchor": {
+              "x": 0,
+              "y": 8
+            },
+            "axisStart": {
+              "x": -7,
+              "y": 61
+            },
+            "axisEnd": {
+              "x": 221,
+              "y": -101
+            }
           }
         },
         {
@@ -2624,6 +2693,29 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "y": -110,
             "width": 190,
             "height": 190
+          },
+          "grip": {
+            "mode": "perpendicular_to_attachment_edge",
+            "attachmentEdge": [
+              "wrist_r",
+              "hand_r"
+            ],
+            "point": {
+              "x": 35,
+              "y": 12
+            },
+            "handAnchor": {
+              "x": 0,
+              "y": 8
+            },
+            "axisStart": {
+              "x": 5,
+              "y": 59
+            },
+            "axisEnd": {
+              "x": 100,
+              "y": -55
+            }
           }
         }
       ]
@@ -3952,8 +4044,8 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "motionRole": "attack",
         "renderOrder": {
           "rightArm": {
-            "upperArm": "front",
-            "forearmWeapon": "front"
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
           }
         },
         "tracks": [
@@ -3968,19 +4060,19 @@ window.EDITOR_CHARACTER_BUNDLES = [
               },
               {
                 "timeMs": 128,
-                "value": -4
+                "value": -2
               },
               {
                 "timeMs": 256,
-                "value": -8
+                "value": -3
               },
               {
                 "timeMs": 384,
-                "value": 10
+                "value": -1
               },
               {
                 "timeMs": 512,
-                "value": 4
+                "value": 0
               },
               {
                 "timeMs": 640,
@@ -3995,27 +4087,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "keyframes": [
               {
                 "timeMs": 0,
-                "value": 16
+                "value": 0
               },
               {
                 "timeMs": 128,
-                "value": 10
+                "value": -2
               },
               {
                 "timeMs": 256,
-                "value": 4
+                "value": -4
               },
               {
                 "timeMs": 384,
-                "value": 24
+                "value": -2
               },
               {
                 "timeMs": 512,
-                "value": 18
+                "value": 0
               },
               {
                 "timeMs": 640,
-                "value": 16
+                "value": 0
               }
             ]
           },
@@ -4026,27 +4118,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "keyframes": [
               {
                 "timeMs": 0,
-                "value": 20
+                "value": 1
               },
               {
                 "timeMs": 128,
-                "value": 10
+                "value": -3
               },
               {
                 "timeMs": 256,
-                "value": 2
+                "value": -5
               },
               {
                 "timeMs": 384,
-                "value": 34
+                "value": -2
               },
               {
                 "timeMs": 512,
-                "value": 26
+                "value": 0
               },
               {
                 "timeMs": 640,
-                "value": 20
+                "value": 1
               }
             ]
           },
@@ -4057,27 +4149,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "keyframes": [
               {
                 "timeMs": 0,
-                "value": -42
+                "value": -2
               },
               {
                 "timeMs": 128,
-                "value": -36
+                "value": -3
               },
               {
                 "timeMs": 256,
-                "value": -34
+                "value": -5
               },
               {
                 "timeMs": 384,
-                "value": -50
+                "value": -3
               },
               {
                 "timeMs": 512,
-                "value": -45
+                "value": -2
               },
               {
                 "timeMs": 640,
-                "value": -42
+                "value": -2
               }
             ]
           },
@@ -4181,19 +4273,19 @@ window.EDITOR_CHARACTER_BUNDLES = [
               },
               {
                 "timeMs": 128,
-                "value": -48
+                "value": -25
               },
               {
                 "timeMs": 256,
-                "value": -72
+                "value": -32
               },
               {
                 "timeMs": 384,
-                "value": 28
+                "value": -18
               },
               {
                 "timeMs": 512,
-                "value": 8
+                "value": -18
               },
               {
                 "timeMs": 640,
@@ -4212,19 +4304,19 @@ window.EDITOR_CHARACTER_BUNDLES = [
               },
               {
                 "timeMs": 128,
-                "value": -62
+                "value": -45
               },
               {
                 "timeMs": 256,
-                "value": -85
+                "value": -40
               },
               {
                 "timeMs": 384,
-                "value": -22
+                "value": -48
               },
               {
                 "timeMs": 512,
-                "value": -32
+                "value": -44
               },
               {
                 "timeMs": 640,
@@ -4243,19 +4335,19 @@ window.EDITOR_CHARACTER_BUNDLES = [
               },
               {
                 "timeMs": 128,
-                "value": -8
+                "value": 45
               },
               {
                 "timeMs": 256,
-                "value": -28
+                "value": 55
               },
               {
                 "timeMs": 384,
-                "value": 18
+                "value": 35
               },
               {
                 "timeMs": 512,
-                "value": 12
+                "value": 15
               },
               {
                 "timeMs": 640,
@@ -4332,27 +4424,27 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "keyframes": [
               {
                 "timeMs": 0,
-                "value": 4
+                "value": 35
               },
               {
                 "timeMs": 128,
-                "value": -2
+                "value": 30
               },
               {
                 "timeMs": 256,
-                "value": -8
+                "value": 26
               },
               {
                 "timeMs": 384,
-                "value": 18
+                "value": 30
               },
               {
                 "timeMs": 512,
-                "value": 8
+                "value": 32
               },
               {
                 "timeMs": 640,
-                "value": 4
+                "value": 35
               }
             ]
           },
@@ -5714,8 +5806,8 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "motionRole": "attack",
         "renderOrder": {
           "rightArm": {
-            "upperArm": "front",
-            "forearmWeapon": "front"
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
           }
         },
         "tracks": [
@@ -7449,8 +7541,8 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "motionRole": "attack",
         "renderOrder": {
           "rightArm": {
-            "upperArm": "front",
-            "forearmWeapon": "front"
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
           }
         },
         "tracks": [
@@ -9184,8 +9276,8 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "motionRole": "attack",
         "renderOrder": {
           "rightArm": {
-            "upperArm": "front",
-            "forearmWeapon": "front"
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
           }
         },
         "tracks": [

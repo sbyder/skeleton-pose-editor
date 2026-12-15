@@ -299,7 +299,7 @@ function drawPreview(){
  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#f9fbfe';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#edf1f6';ctx.lineWidth=1;
  for(let x=0;x<canvas.width;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke()}
  for(let y=0;y<canvas.height;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke()}
- if(character&&window.RPGCharacterRenderer)window.RPGCharacterRenderer.draw(ctx,pose,canvas,character,motion.id,fit.scale,wp,null,selectedWeaponId);
+ if(character&&window.RPGCharacterRenderer)window.RPGCharacterRenderer.draw(ctx,pose,canvas,character,motion,fit.scale,wp,null,selectedWeaponId);
  if(showBones||!character){ctx.save();ctx.lineCap='round';
   for(const bone of rig.bones){if(!bone.parentId)continue;const a=wp(pose.p[bone.parentId]),b=wp(pose.p[bone.id]);ctx.strokeStyle='#7890ad';ctx.lineWidth=bone.id===selectedBoneId?5:3;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
   for(const bone of rig.bones){const p=wp(pose.p[bone.id]),active=bone.id===selectedBoneId;ctx.beginPath();ctx.arc(p.x,p.y,active?7:4,0,Math.PI*2);ctx.fillStyle=active?'#286bd2':'#f0c66f';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.stroke();if(showLabels){ctx.fillStyle='#56647a';ctx.font='11px system-ui';ctx.fillText(bone.id,p.x+8,p.y-7)}}

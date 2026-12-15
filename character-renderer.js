@@ -38,14 +38,15 @@ function partBounds(part,svg){
  if(match)return{x:Number(match[1]),y:Number(match[2]),width:Number(match[3]),height:Number(match[4])};
  return{x:-100,y:-115,width:210,height:240};
 }
-function motionLayers(motionId,bundle){
- const m=(window.EDITOR_DATA.motions||[]).find(x=>x.id===motionId)||(bundle.weaponMotions||[]).find(x=>x.id===motionId);
- const base=window.EDITOR_DATA.renderDefaults?.rightArm||{upperArm:'back',forearmWeapon:'back'};
+function motionLayers(motionOrId,bundle){
+ const m=motionOrId&&typeof motionOrId==='object'?motionOrId:
+  (window.EDITOR_DATA.motions||[]).find(x=>x.id===motionOrId)||(bundle.weaponMotions||[]).find(x=>x.id===motionOrId);
+ const base=window.EDITOR_DATA.renderDefaults?.rightArm||{upperArm:'rear',forearmWeapon:'rear'};
  const custom=m?.renderOrder?.rightArm||{};
- const valid=x=>['rear','back','front'].includes(x)?x:'back';
+ const valid=x=>['rear','back','front'].includes(x)?x:'rear';
  return{upperArm:valid(custom.upperArm||base.upperArm),forearmWeapon:valid(custom.forearmWeapon||base.forearmWeapon)};
 }
-function makeDrawSteps(bundle,motionId,weaponId){
+function makeDrawSteps(bundle,motionOrId,weaponId){
  const data=bundle.data,lookup=new Map(data.parts.map(p=>[p.id,p]));
  const order=Array.isArray(data.drawOrder)?data.drawOrder:data.parts.slice().sort((a,b)=>(a.zIndex||0)-(b.zIndex||0)).map(p=>p.id);
  const all=order.map(id=>lookup.get(typeof id==='string'?id:id?.id)).filter(Boolean);
@@ -60,7 +61,7 @@ function makeDrawSteps(bundle,motionId,weaponId){
  const extras=parts.filter(p=>!known.has(p.id));
  const rigId=bundle.data.rig?.id||bundle.rig?.id;
  if(rigId&&rigId!=="humanoid_biped_3q_right")return[{items:[...parts,...weapons],weaponAfter:false}];
- const layers=motionLayers(motionId,bundle),steps=[];
+ const layers=motionLayers(motionOrId,bundle),steps=[];
  const add=(items,weaponAfter=false)=>{if(items.length)steps.push({items,weaponAfter})};
  const rightArm=()=>{add(upper);add(forearm,true);add(weapons);add(hand)};
  if(layers.upperArm==='rear')add(upper);
@@ -75,8 +76,8 @@ function makeDrawSteps(bundle,motionId,weaponId){
  if(layers.forearmWeapon==='front'){add(forearm,true);add(weapons);add(hand)}
  return steps;
 }
-function draw(ctx,pose,canvas,bundle,motionId,scale,worldToScreen,drawWeapon,weaponId){
- for(const step of makeDrawSteps(bundle,motionId,weaponId)){
+function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,weaponId){
+ for(const step of makeDrawSteps(bundle,motionOrId,weaponId)){
   for(const part of step.items){
    const svg=bundle.files?.[part.asset];if(typeof svg!=='string')continue;
    const img=getSvgImage(svg,()=>{if(window.__rpgCharacterRepaint)window.__rpgCharacterRepaint()});
@@ -94,12 +95,30 @@ function draw(ctx,pose,canvas,bundle,motionId,scale,worldToScreen,drawWeapon,wea
    const partScaleX=Number.isFinite(Number(partOverride.scaleX))?Number(partOverride.scaleX):(!weapon&&Number.isFinite(Number(legacyOverride.partScaleX))?Number(legacyOverride.partScaleX):1);
    const partScaleY=Number.isFinite(Number(partOverride.scaleY))?Number(partOverride.scaleY):(!weapon&&Number.isFinite(Number(legacyOverride.partScaleY))?Number(legacyOverride.partScaleY):1);
    if(weapon){
-    const o=weapon.offset||{};
+    const o=weapon.offset||{},grip=weapon.grip,spec=window.EDITOR_DATA.weapon||{};
+    const edge=grip?.attachmentEdge||spec.attachmentEdge||['wrist_r',part.boneId];
+    const edgeA=pose.p[edge[0]],edgeB=pose.p[edge[1]],axisA=grip?.axisStart,axisB=grip?.axisEnd;
     ctx.translate((Number(o.x)||0)*scale,(Number(o.y)||0)*scale);
-    ctx.rotate((Number(o.rotationDeg)||0)*Math.PI/180);
-    ctx.scale(Number.isFinite(Number(o.scaleX))?Number(o.scaleX):1,Number.isFinite(Number(o.scaleY))?Number(o.scaleY):1);
+    if(grip?.mode==='perpendicular_to_attachment_edge'&&edgeA&&edgeB&&axisA&&axisB){
+     const edgeAngle=Math.atan2(edgeB.y-edgeA.y,edgeB.x-edgeA.x)*180/Math.PI;
+     const localAxisAngle=Math.atan2(axisB.y-axisA.y,axisB.x-axisA.x)*180/Math.PI;
+     const offsetAngle=Number(spec.gripAngleOffsetDeg??-90);
+     const correction=(edgeAngle+offsetAngle-localAxisAngle-(pose.r[part.boneId]||0))*Math.PI/180;
+     const point=grip.point||{x:0,y:0},anchor=grip.handAnchor||{x:0,y:0};
+     const sx=(Number.isFinite(Number(o.scaleX))?Number(o.scaleX):1)*partScaleX;
+     const sy=(Number.isFinite(Number(o.scaleY))?Number(o.scaleY):1)*partScaleY;
+     ctx.translate((Number(anchor.x)||0)*scale,(Number(anchor.y)||0)*scale);
+     ctx.rotate(((Number(o.rotationDeg)||0)*Math.PI/180)+correction);
+     ctx.scale(sx,sy);
+     ctx.translate(-(Number(point.x)||0)*scale,-(Number(point.y)||0)*scale);
+    }else{
+     ctx.rotate((Number(o.rotationDeg)||0)*Math.PI/180);
+     ctx.scale(Number.isFinite(Number(o.scaleX))?Number(o.scaleX):1,Number.isFinite(Number(o.scaleY))?Number(o.scaleY):1);
+     ctx.scale(partScaleX,partScaleY);
+    }
+   }else{
+    ctx.scale(partScaleX,partScaleY);
    }
-   ctx.scale(partScaleX,partScaleY);
    ctx.drawImage(img,bounds.x*scale,bounds.y*scale,bounds.width*scale,bounds.height*scale);
    ctx.restore();
   }

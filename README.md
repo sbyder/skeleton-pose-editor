@@ -1,4 +1,4 @@
-# Skeleton Pose Editor V13.8
+# Skeleton Pose Editor V14.0
 
 A local-first asset workspace mirroring the RPG asset server hierarchy.
 
@@ -85,3 +85,12 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
 - Both the multi-Rig asset workspace and legacy human IK editor can edit the selected SVG part; the advanced editor also supports dragging the selected joint handle to translate only the artwork.
 - Character bundle export includes `data.partOverrides`; motion-patch export remains focused on keyframes.
 - Removed browser localStorage persistence. All edits are session-only until exported; refreshing the page resets to bundled assets.
+
+
+## Weapon-side rendering and grip orientation (V14.0)
+
+- The right shoulder and upper arm default to the rear layer; the right forearm, wrist, hand and weapon also default to the rear layer.
+- Defensive clips may selectively place only the right forearm and below in front while keeping the upper arm behind.
+- Character-specific motion objects are passed to the renderer directly so local draft clips retain their render-order metadata.
+- Weapon artwork is anchored at its grip point and its authored weapon axis is aligned perpendicular to the wrist-to-hand attachment edge using the fixed bind offset. The blade direction therefore follows the hand continuously rather than being guessed independently per frame.
+- The dagger close-stab preview uses a compact forward thrust with the right hand kept clear of the face.
