@@ -12,12 +12,12 @@ let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')||{}}c
 let localDrafts=Array.isArray(saved.drafts)?saved.drafts:[];
 const characterOverrides=saved.characterOverrides||{};
 for(const bundle of serverBundles){const extra=characterOverrides[bundle.data?.id];if(extra){bundle.data.boneOverrides=bundle.data.boneOverrides||{};for(const [bone,values] of Object.entries(extra))bundle.data.boneOverrides[bone]={...(bundle.data.boneOverrides[bone]||{}),...values}}}
-let activeRigId='humanoid_biped_3q_right',activeTab='rig',selectedCharacterId=null,selectedMotionId=null,selectedBoneId=null,currentTime=0,playing=false,raf=0,lastTick=0,dragging=null,showBones=true,showLabels=false;
+let activeRigId='humanoid_biped_3q_right',activeTab='rig',selectedCharacterId=null,selectedMotionId=null,selectedBoneId=null,currentTime=0,playing=false,raf=0,lastTick=0,dragging=null,showBones=true,showLabels=false,cameraCache=null;
 const $=id=>document.getElementById(id);
 const els={rigList:$('assetRigList'),rigTitle:$('assetRigTitle'),rigSubtitle:$('assetRigSubtitle'),rigMeta:$('assetRigMeta'),tabs:Array.from(document.querySelectorAll('[data-asset-tab]')),listHeading:$('assetListHeading'),items:$('assetItems'),actions:$('assetListActions'),previewName:$('assetPreviewName'),previewBadge:$('assetPreviewBadge'),canvas:$('assetCanvas'),showBones:$('assetShowBones'),showLabels:$('assetShowLabels'),timeline:$('assetTimeline'),play:$('assetPlay'),time:$('assetTime'),timeLabel:$('assetTimeLabel'),addKey:$('assetAddKey'),inspectorTitle:$('assetInspectorTitle'),boneSelect:$('assetBoneSelect'),boneInfo:$('assetBoneInfo'),rotation:$('assetBoneRotation'),offsetX:$('assetBoneOffsetX'),offsetY:$('assetBoneOffsetY'),lengthScale:$('assetBoneLengthScale'),partScaleX:$('assetPartScaleX'),partScaleY:$('assetPartScaleY'),resetBone:$('assetResetBone'),preset:$('assetBodyPreset'),applyPreset:$('assetApplyPreset'),export:$('assetExport'),legacyOpen:$('assetOpenLegacy'),importFile:$('assetCharacterImport'),status:$('assetWorkspaceStatus')};
 function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',3200)}
 function allCharacters(){return [...serverBundles,...importedBundles]}
-function saveState(){try{const overrides={};for(const b of allCharacters()){const map=b.data.boneOverrides||{};if(Object.keys(map).length)overrides[b.data.id]=map}localStorage.setItem(STORAGE_KEY,JSON.stringify({drafts:localDrafts,characterOverrides:overrides}))}catch(err){toast('本地保存失败：'+err.message)}}
+function saveState(){cameraCache=null;try{const overrides={};for(const b of allCharacters()){const map=b.data.boneOverrides||{};if(Object.keys(map).length)overrides[b.data.id]=map}localStorage.setItem(STORAGE_KEY,JSON.stringify({drafts:localDrafts,characterOverrides:overrides}))}catch(err){toast('本地保存失败：'+err.message)}}
 function getRig(){return rigMap.get(activeRigId)?.data||rigRecords[0].data}
 function getCharacters(rigId){return allCharacters().filter(b=>b.data?.rig?.id===rigId&&major(b.data.rig.version)===major(rigMap.get(rigId)?.data.version))}
 function getCharacter(){return getCharacters(activeRigId).find(b=>b.data.id===selectedCharacterId)||null}
@@ -126,14 +126,61 @@ function resolvePose(rig,motion,time,character){
  }
  for(const b of rig.bones)calc(b.id);return{p,r}
 }
-function fitPose(pose,canvas){
- const points=Object.values(pose.p),xs=points.map(p=>p.x),ys=points.map(p=>p.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
- const width=Math.max(100,maxX-minX),height=Math.max(100,maxY-minY),scale=Math.min((canvas.width-130)/width,(canvas.height-110)/height,1.65),cx=(minX+maxX)/2,cy=(minY+maxY)/2;
- return{scale,cx,cy,worldToScreen:p=>({x:canvas.width/2+(p.x-cx)*scale,y:canvas.height/2+(p.y-cy)*scale})}
+function partLocalBounds(part,character){
+ const b=part.bounds;
+ if(Array.isArray(b)&&b.length>=4)return{x:Number(b[0]),y:Number(b[1]),width:Number(b[2]),height:Number(b[3])};
+ if(b&&Number.isFinite(Number(b.x))&&Number.isFinite(Number(b.y))&&Number(b.width)>0&&Number(b.height)>0)return{x:Number(b.x),y:Number(b.y),width:Number(b.width),height:Number(b.height)};
+ const svg=character?.files?.[part.asset]||'',match=svg.match(/viewBox=["']\\s*([-\\d.]+)[ ,]+([-\\d.]+)[ ,]+([\\d.]+)[ ,]+([\\d.]+)\\s*["']/i);
+ return match?{x:Number(match[1]),y:Number(match[2]),width:Number(match[3]),height:Number(match[4])}:{x:-100,y:-115,width:210,height:240};
+}
+function fitPose(rig,character,canvas){
+ const characterId=character?.data?.id||null;
+ if(cameraCache&&cameraCache.rigId===rig.id&&cameraCache.characterId===characterId&&cameraCache.width===canvas.width&&cameraCache.height===canvas.height)return cameraCache.fit;
+ const bounds={minX:Infinity,minY:Infinity,maxX:-Infinity,maxY:-Infinity};
+ const include=(x,y)=>{if(!Number.isFinite(x)||!Number.isFinite(y))return;bounds.minX=Math.min(bounds.minX,x);bounds.maxX=Math.max(bounds.maxX,x);bounds.minY=Math.min(bounds.minY,y);bounds.maxY=Math.max(bounds.maxY,y)};
+ const neutral=resolvePose(rig,{id:'__rest__',durationMs:0,loop:false,tracks:[]},0,character);
+ const contactIds=(rig.floor?.contactBones||['foot_l','toe_l','foot_r','toe_r']).filter(id=>neutral.p[id]);
+ const groundY=contactIds.length?Math.max(...contactIds.map(id=>neutral.p[id].y)):Math.max(...Object.values(neutral.p).map(p=>p.y));
+ const motions=[...getRigMotions(rig),...getCharacterMotions(character)];
+ const samples=motions.length?motions:[{id:'__rest__',durationMs:0,tracks:[]}];
+ for(const motion of samples){
+  const duration=Math.max(0,Number(motion.durationMs)||0),times=new Set([0,duration]);
+  for(let i=1;i<16;i++)times.add(duration*i/16);
+  for(const track of motion.tracks||[]){
+   const keys=(track.keyframes||[]).map(k=>Number(k.timeMs)).filter(Number.isFinite).sort((a,b)=>a-b);
+   for(const t of keys)times.add(Math.max(0,Math.min(duration,t)));
+   for(let i=0;i<keys.length-1;i++)times.add(Math.max(0,Math.min(duration,(keys[i]+keys[i+1])/2)));
+  }
+  for(const time of times){
+   const pose=resolvePose(rig,motion,time,character);
+   for(const p of Object.values(pose.p))include(p.x,p.y);
+   if(!character)continue;
+   for(const part of character.data.parts||[]){
+    const pivot=pose.p[part.boneId];if(!pivot)continue;
+    const local=partLocalBounds(part,character),override=character.data.boneOverrides?.[part.boneId]||{};
+    const sx=Number.isFinite(Number(override.partScaleX))?Number(override.partScaleX):1;
+    const sy=Number.isFinite(Number(override.partScaleY))?Number(override.partScaleY):1;
+    const angle=(pose.r[part.boneId]||0)*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
+    for(const x of [local.x,local.x+local.width])for(const y of [local.y,local.y+local.height]){
+     const lx=x*sx,ly=y*sy;
+     include(pivot.x+lx*c-ly*s,pivot.y+lx*s+ly*c);
+    }
+   }
+  }
+ }
+ if(!Number.isFinite(bounds.minX)){for(const p of Object.values(neutral.p))include(p.x,p.y)}
+ const rawWidth=Math.max(100,bounds.maxX-bounds.minX),rawHeight=Math.max(100,bounds.maxY-bounds.minY);
+ const padX=Math.max(16,rawWidth*.035),padY=Math.max(18,rawHeight*.035);
+ const minX=bounds.minX-padX,maxX=bounds.maxX+padX,minY=bounds.minY-padY,maxY=bounds.maxY+padY;
+ const width=maxX-minX,height=maxY-minY,cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+ const scale=Math.min((canvas.width-96)/width,(canvas.height-76)/height,1.65);
+ const fit={scale,cx,cy,groundY,worldToScreen:p=>({x:canvas.width/2+(p.x-cx)*scale,y:canvas.height/2+(p.y-cy)*scale})};
+ cameraCache={rigId:rig.id,characterId,width:canvas.width,height:canvas.height,fit};
+ return fit;
 }
 function drawPreview(){
  const canvas=els.canvas,ctx=canvas.getContext('2d'),rig=getRig(),motion=currentPoseMotion(),character=(activeTab==='characters'||activeTab==='characterMotions'||activeTab==='rigMotions')?getCharacter():null;
- const pose=resolvePose(rig,motion,currentTime,character),fit=fitPose(pose,canvas),wp=fit.worldToScreen;
+ const pose=resolvePose(rig,motion,currentTime,character),fit=fitPose(rig,character,canvas),wp=fit.worldToScreen;
  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#f9fbfe';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#edf1f6';ctx.lineWidth=1;
  for(let x=0;x<canvas.width;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke()}
  for(let y=0;y<canvas.height;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke()}
@@ -143,7 +190,7 @@ function drawPreview(){
   for(const bone of rig.bones){const p=wp(pose.p[bone.id]),active=bone.id===selectedBoneId;ctx.beginPath();ctx.arc(p.x,p.y,active?7:4,0,Math.PI*2);ctx.fillStyle=active?'#286bd2':'#f0c66f';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.stroke();if(showLabels){ctx.fillStyle='#56647a';ctx.font='11px system-ui';ctx.fillText(bone.id,p.x+8,p.y-7)}}
   ctx.restore()
  }
- const floorY=Math.max(...Object.values(pose.p).map(p=>p.y)),floor=wp({x:pose.p.root.x,y:floorY});ctx.strokeStyle='#c4d0df';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(24,floor.y);ctx.lineTo(canvas.width-24,floor.y);ctx.stroke();
+ const floor=wp({x:0,y:fit.groundY});ctx.strokeStyle='#c4d0df';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(24,floor.y);ctx.lineTo(canvas.width-24,floor.y);ctx.stroke();
  els.previewName.textContent=(character?character.data.name:rig.name)+' · '+(motion.name||'静止骨架');
  els.previewBadge.textContent=character?'角色皮肤预览 · '+(meta(motion).state==='approved'?'服务器动作':'本地动作/预览'):'骨架预览 · '+stateLabel(motion);
  return{pose,fit,character,motion}
@@ -244,7 +291,7 @@ function importCharacter(file){
    if(data.coordinateSpace!=='bone_local'||!Array.isArray(data.parts)||!files)throw Error('角色包结构不完整');
    const ids=new Set(rig.bones.map(b=>b.id));for(const part of data.parts)if(!ids.has(part.boneId)||typeof files[part.asset]!=='string')throw Error('部件绑定或 SVG 文件缺失：'+part.id);
    const bundle={format:'rpg-character-bundle-v1',serverAsset:x.serverAsset||{id:data.id,version:1,state:'local_import',name:data.name,rig_id:rig.id,rig_version:rig.version},rig:x.rig||rig,data,files};
-   if(allCharacters().some(b=>b.data.id===data.id))throw Error('角色 ID 已存在');importedBundles.push(bundle);selectedCharacterId=data.id;activeTab='characters';syncLegacyCharacter();renderAll();toast('角色包导入成功')
+   if(allCharacters().some(b=>b.data.id===data.id))throw Error('角色 ID 已存在');importedBundles.push(bundle);cameraCache=null;selectedCharacterId=data.id;activeTab='characters';syncLegacyCharacter();renderAll();toast('角色包导入成功')
   }catch(err){toast('导入失败：'+err.message)}
  };reader.readAsText(file)
 }

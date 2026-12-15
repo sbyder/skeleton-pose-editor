@@ -1,4 +1,4 @@
-# Skeleton Pose Editor V12
+# Skeleton Pose Editor V13
 
 A local-first asset workspace mirroring the RPG asset server hierarchy.
 
@@ -51,3 +51,8 @@ The original human IK/keyframe editor remains available in the collapsed **äººå½
 ## Run
 
 Open `index.html` in a modern browser. Keep the directory tree intact. No external runtime dependencies or build step are required. GitHub Pages deploys the repository root through `.github/workflows/deploy-pages.yml`.
+
+
+## V13 preview camera fix
+
+The multi-rig workspace now computes a fixed camera envelope from all available generic and character-specific motion samples, including the character part bounds. Camera scale and center are cached per Rig/Character and are not recalculated on every animation frame. The ground guide is anchored to the neutral foot-contact pose instead of following the currently lowest joint. The preview canvas now uses a 16:10 intrinsic aspect ratio and no longer clamps its height in a way that can distort the artwork.
