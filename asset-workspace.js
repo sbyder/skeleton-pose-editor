@@ -269,7 +269,7 @@ function renderInspector(){
  els.partControls.hidden=!character||!part;els.partName.textContent=part?(jointLabel(bone.id)+' · '+part.id):'无对应 SVG';
  els.partRotation.value=String(Number(partOverride.rotationDeg)||0);els.partOffsetX.value=String(Number(partOverride.offsetX)||0);els.partOffsetY.value=String(Number(partOverride.offsetY)||0);els.partScaleX.value=String(Number(partOverride.scaleX)||1);els.partScaleY.value=String(Number(partOverride.scaleY)||1);
  for(const input of [els.partRotation,els.partOffsetX,els.partOffsetY,els.partScaleX,els.partScaleY])input.disabled=!character||!part;
- els.partDragMode.disabled=!character||!part;els.resetPart.disabled=!character||!part||!Object.keys(partOverride).length;
+ els.partDragMode.disabled=activeTab!=='characters'||!character||!part;els.resetPart.disabled=!character||!part||!Object.keys(partOverride).length;
  els.resetBone.disabled=!(isCharacter||isMotion);els.preset.disabled=!isCharacter||rig.id!=='humanoid_biped_3q_right';els.applyPreset.disabled=els.preset.disabled;
  els.resetBone.textContent=isCharacter?'重置此关节微调':'重置此时间的通道';
  const hierarchyMode=activeTab==='rig';els.hierarchyControls.hidden=!hierarchyMode;els.parentSelect.replaceChildren();const blocked=descendantIds(rig,bone.id);
