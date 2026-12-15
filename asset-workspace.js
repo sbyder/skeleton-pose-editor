@@ -4,12 +4,21 @@ const C=window.EDITOR_ASSET_CATALOG;
 if(!C||!Array.isArray(C.rigs))throw new Error('缺少服务器资产目录');
 const clone=o=>JSON.parse(JSON.stringify(o));
 const major=v=>{const m=String(v??'').match(/\d+/);return m?Number(m[0]):1};
+function migratePartOverrides(data){
+ data.partOverrides=data.partOverrides||{};const legacy=data.boneOverrides||{};
+ for(const part of data.parts||[]){const old=legacy[part.boneId];if(!old)continue;const current={...(data.partOverrides[part.id]||{})};
+  if(current.scaleX==null&&old.partScaleX!=null&&Number.isFinite(Number(old.partScaleX)))current.scaleX=Number(old.partScaleX);
+  if(current.scaleY==null&&old.partScaleY!=null&&Number.isFinite(Number(old.partScaleY)))current.scaleY=Number(old.partScaleY);
+  if(Object.keys(current).length)data.partOverrides[part.id]=current;
+ }
+ for(const old of Object.values(legacy)){delete old.partScaleX;delete old.partScaleY}
+}
 const rigRecords=C.rigs,rigMap=new Map(rigRecords.map(r=>[r.data.id,r]));
 const approvedMotionRecords=C.motions||[],approvedMotionIds=new Set(approvedMotionRecords.map(m=>m.data.id));
 const serverBundles=window.EDITOR_CHARACTER_BUNDLES||[],importedBundles=[];
 let localDrafts=[];
 const characterBindPoseBase={};
-for(const bundle of serverBundles){const id=bundle.data?.id;if(!id)continue;characterBindPoseBase[id]=clone(bundle.data.bindPose||{});bundle.data.partOverrides=bundle.data.partOverrides||{}}
+for(const bundle of serverBundles){const id=bundle.data?.id;if(!id)continue;characterBindPoseBase[id]=clone(bundle.data.bindPose||{});migratePartOverrides(bundle.data)}
 const rigEdits={};
 let hasUnsavedChanges=false;
 let activeRigId='humanoid_biped_3q_right',activeTab='rig',selectedCharacterId=null,selectedWeaponId=null,selectedMotionId=null,selectedBoneId=null,currentTime=0,playing=false,raf=0,lastTick=0,dragging=null,showBones=true,showLabels=false,cameraCache=null;
@@ -342,9 +351,15 @@ function applyBodyPreset(){
   lanky:{spine_lower:{lengthScale:1.12,partScaleY:1.08},chest:{lengthScale:1.1,partScaleY:1.08},upper_arm_l:{lengthScale:1.08,partScaleY:1.12},upper_arm_r:{lengthScale:1.08,partScaleY:1.12},thigh_l:{lengthScale:1.12,partScaleY:1.1},thigh_r:{lengthScale:1.12,partScaleY:1.1}},
   squat_brute:{pelvis:{lengthScale:0.88,partScaleX:1.12,partScaleY:0.94},spine_lower:{lengthScale:0.86,partScaleX:1.1,partScaleY:0.9},chest:{lengthScale:0.9,partScaleX:1.18,partScaleY:0.96},head:{partScaleX:1.08,partScaleY:1.08},upper_arm_l:{lengthScale:0.92,partScaleX:1.12,partScaleY:1.05},upper_arm_r:{lengthScale:0.92,partScaleX:1.12,partScaleY:1.05},thigh_l:{lengthScale:0.9,partScaleX:1.15,partScaleY:0.96},thigh_r:{lengthScale:0.9,partScaleX:1.15,partScaleY:0.96}}
  };
- const preset=presets[els.preset.value];if(!preset)return;character.data.boneOverrides=character.data.boneOverrides||{};
- for(const [bone,values] of Object.entries(preset))character.data.boneOverrides[bone]={...(character.data.boneOverrides[bone]||{}),...values};
- markChanged();syncLegacyCharacter();renderAll();toast('已应用体型预设；仅修改角色本地配置')
+ const preset=presets[els.preset.value];if(!preset)return;character.data.boneOverrides=character.data.boneOverrides||{};character.data.partOverrides=character.data.partOverrides||{};
+ for(const [bone,values] of Object.entries(preset)){
+  const jointValues={...values},scaleX=jointValues.partScaleX,scaleY=jointValues.partScaleY;delete jointValues.partScaleX;delete jointValues.partScaleY;
+  character.data.boneOverrides[bone]={...(character.data.boneOverrides[bone]||{}),...jointValues};
+  if(scaleX!==undefined||scaleY!==undefined)for(const part of character.data.parts.filter(p=>p.boneId===bone)){
+   const current={...(character.data.partOverrides[part.id]||{})};if(scaleX!==undefined)current.scaleX=scaleX;if(scaleY!==undefined)current.scaleY=scaleY;writePartOverride(character,part.id,current)
+  }
+ }
+ markChanged();syncLegacyCharacter();renderAll();toast('已应用体型预设；关节与 SVG 部件分别调整')
 }
 function addCurrentKey(){const motion=ensureEditableMotion();if(!motion||!selectedBoneId)return;const value=trackValue(motion,selectedBoneId,'rotationDeg',currentTime);upsertTrack(motion,selectedBoneId,'rotationDeg',currentTime,value);markChanged();renderAll();toast('已为 '+selectedBoneId+' 添加关键帧')}
 function setTime(value){const motion=currentPoseMotion();currentTime=Math.max(0,Math.min(motion.durationMs||1000,Number(value)||0));renderTimeline();drawPreview();renderInspector()}
@@ -376,7 +391,7 @@ function importCharacter(file){
    if(data.coordinateSpace!=='bone_local'||!Array.isArray(data.parts)||!files)throw Error('角色包结构不完整');
    const ids=new Set(rig.bones.map(b=>b.id));for(const part of data.parts)if(!ids.has(part.boneId)||typeof files[part.asset]!=='string')throw Error('部件绑定或 SVG 文件缺失：'+part.id);
    const bundle={format:'rpg-character-bundle-v1',serverAsset:x.serverAsset||{id:data.id,version:1,state:'local_import',name:data.name,rig_id:rig.id,rig_version:rig.version},rig:x.rig||rig,data,files,weaponMotions:Array.isArray(x.weaponMotions)?x.weaponMotions:[]};
-   if(allCharacters().some(b=>b.data.id===data.id))throw Error('角色 ID 已存在');importedBundles.push(bundle);characterBindPoseBase[data.id]=clone(bundle.data.bindPose||{});cameraCache=null;selectedCharacterId=data.id;activeTab='characters';syncLegacyCharacter();renderAll();toast('角色包导入成功')
+   if(allCharacters().some(b=>b.data.id===data.id))throw Error('角色 ID 已存在');migratePartOverrides(data);importedBundles.push(bundle);characterBindPoseBase[data.id]=clone(bundle.data.bindPose||{});cameraCache=null;selectedCharacterId=data.id;activeTab='characters';syncLegacyCharacter();renderAll();toast('角色包导入成功')
   }catch(err){toast('导入失败：'+err.message)}
  };reader.readAsText(file)
 }

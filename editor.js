@@ -21,6 +21,15 @@ const cardMap={};
 const characterRegistry=new Map();
 let activeCharacterId=null;
 function rigVersionMajor(v){const m=String(v??'').match(/\d+/);return m?Number(m[0]):NaN}
+function migratePartOverrides(data){
+ migratePartOverrides(data);const legacy=data.boneOverrides||{};
+ for(const part of data.parts||[]){const old=legacy[part.boneId];if(!old)continue;const current={...(data.partOverrides[part.id]||{})};
+  if(current.scaleX==null&&old.partScaleX!=null&&Number.isFinite(Number(old.partScaleX)))current.scaleX=Number(old.partScaleX);
+  if(current.scaleY==null&&old.partScaleY!=null&&Number.isFinite(Number(old.partScaleY)))current.scaleY=Number(old.partScaleY);
+  if(Object.keys(current).length)data.partOverrides[part.id]=current;
+ }
+ for(const old of Object.values(legacy)){delete old.partScaleX;delete old.partScaleY}
+}
 function normalizeCharacterBundle(raw){
  let x=raw?.structuredContent||raw;
  if(x?.result?.structuredContent)x=x.result.structuredContent;
@@ -358,8 +367,8 @@ function updatePartInspectorValues(){
  if(document.activeElement!==els.partRotInput)els.partRotInput.value=fmt(Number(o.rotationDeg)||0);
  if(document.activeElement!==els.partOffxInput)els.partOffxInput.value=fmt(Number(o.offsetX)||0);
  if(document.activeElement!==els.partOffyInput)els.partOffyInput.value=fmt(Number(o.offsetY)||0);
- if(document.activeElement!==els.partScalexInput)els.partScalexInput.value=fmt(Number(o.scaleX)||1);
- if(document.activeElement!==els.partScaleyInput)els.partScaleyInput.value=fmt(Number(o.scaleY)||1);
+ if(document.activeElement!==els.partScalexInput)els.partScalexInput.value=fmt(Number(o.scaleX??1));
+ if(document.activeElement!==els.partScaleyInput)els.partScaleyInput.value=fmt(Number(o.scaleY??1));
  els.resetPartBtn.disabled=!Object.keys(o).length;
 }
 function updateInspectorValues(){updatePartInspectorValues();if(!selectedBone)return;const t=timeState[selectedMotion].time,mid=selectedMotion,pose=getPose(mid,t).p[selectedBone];
