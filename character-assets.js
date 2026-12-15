@@ -8184,8 +8184,7 @@ window.EDITOR_CHARACTER_BUNDLES = [
           "source": "weapon_motion_set",
           "rigId": "humanoid_biped_3q_right",
           "characterId": "hunched_goblin_bentback"
-        },
-        "description": "后撤蓄力、转体投掷、前倾收势"
+        }
       },
       {
         "assetType": "motion_clip",
