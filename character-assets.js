@@ -1,4 +1,4 @@
-// Exact approved character.json data and SVG files from the RPG asset server.
+// Exact approved character.json data and SVG files from the RPG asset server, plus local editor-only weapon additions.
 window.EDITOR_CHARACTER_BUNDLES = [
   {
     "format": "rpg-character-bundle-v1",
@@ -2330,6 +2330,70 @@ window.EDITOR_CHARACTER_BUNDLES = [
             "y": 421.251
           },
           "pathCount": 5
+        },
+        {
+          "id": "weapon_dagger",
+          "boneId": "hand_r",
+          "asset": "weapons/goblin_dagger.svg",
+          "coordinateSpace": "bone_local",
+          "bounds": {
+            "x": -38,
+            "y": -72,
+            "width": 170,
+            "height": 150
+          },
+          "zIndex": 230,
+          "slot": "weapon",
+          "weaponId": "goblin_dagger",
+          "description": "轻巧的缺口铁刃，贴身快速刺击。"
+        },
+        {
+          "id": "weapon_club",
+          "boneId": "hand_r",
+          "asset": "weapons/goblin_club.svg",
+          "coordinateSpace": "bone_local",
+          "bounds": {
+            "x": -38,
+            "y": -120,
+            "width": 180,
+            "height": 190
+          },
+          "zIndex": 231,
+          "slot": "weapon",
+          "weaponId": "goblin_club",
+          "description": "沉重粗糙的木棒，蓄力后向下猛砸。"
+        },
+        {
+          "id": "weapon_spear",
+          "boneId": "hand_r",
+          "asset": "weapons/goblin_spear.svg",
+          "coordinateSpace": "bone_local",
+          "bounds": {
+            "x": -40,
+            "y": -125,
+            "width": 270,
+            "height": 200
+          },
+          "zIndex": 232,
+          "slot": "weapon",
+          "weaponId": "goblin_spear",
+          "description": "用麻绳缠住裂杆的短矛，向前直刺。"
+        },
+        {
+          "id": "weapon_axe",
+          "boneId": "hand_r",
+          "asset": "weapons/goblin_axe.svg",
+          "coordinateSpace": "bone_local",
+          "bounds": {
+            "x": -40,
+            "y": -110,
+            "width": 190,
+            "height": 190
+          },
+          "zIndex": 233,
+          "slot": "weapon",
+          "weaponId": "goblin_axe",
+          "description": "斧刃豁口明显，擅长侧身劈砍。"
         }
       ],
       "drawOrder": [
@@ -2355,7 +2419,11 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "upper_arm_l",
         "forearm_l",
         "wrist_l",
-        "hand_l"
+        "hand_l",
+        "weapon_dagger",
+        "weapon_club",
+        "weapon_spear",
+        "weapon_axe"
       ],
       "appearance": {
         "style": "手绘感粗粝哥布林",
@@ -2472,7 +2540,93 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "toe_r": {
           "offsetY": -4
         }
-      }
+      },
+      "weapons": [
+        {
+          "id": "goblin_dagger",
+          "name": "缺口短刃",
+          "type": "dagger",
+          "asset": "weapons/goblin_dagger.svg",
+          "attachBoneId": "hand_r",
+          "offset": {
+            "x": -2,
+            "y": 1,
+            "rotationDeg": 0,
+            "scaleX": 1,
+            "scaleY": 1
+          },
+          "description": "轻巧的缺口铁刃，贴身快速刺击。",
+          "bounds": {
+            "x": -38,
+            "y": -72,
+            "width": 170,
+            "height": 150
+          }
+        },
+        {
+          "id": "goblin_club",
+          "name": "榆木棒",
+          "type": "club",
+          "asset": "weapons/goblin_club.svg",
+          "attachBoneId": "hand_r",
+          "offset": {
+            "x": -3,
+            "y": 2,
+            "rotationDeg": -2,
+            "scaleX": 1,
+            "scaleY": 1
+          },
+          "description": "沉重粗糙的木棒，蓄力后向下猛砸。",
+          "bounds": {
+            "x": -38,
+            "y": -120,
+            "width": 180,
+            "height": 190
+          }
+        },
+        {
+          "id": "goblin_spear",
+          "name": "裂杆短矛",
+          "type": "spear",
+          "asset": "weapons/goblin_spear.svg",
+          "attachBoneId": "hand_r",
+          "offset": {
+            "x": -5,
+            "y": 1,
+            "rotationDeg": -2,
+            "scaleX": 0.92,
+            "scaleY": 0.92
+          },
+          "description": "用麻绳缠住裂杆的短矛，向前直刺。",
+          "bounds": {
+            "x": -40,
+            "y": -125,
+            "width": 270,
+            "height": 200
+          }
+        },
+        {
+          "id": "goblin_axe",
+          "name": "豁口手斧",
+          "type": "axe",
+          "asset": "weapons/goblin_axe.svg",
+          "attachBoneId": "hand_r",
+          "offset": {
+            "x": -2,
+            "y": 1,
+            "rotationDeg": 0,
+            "scaleX": 1,
+            "scaleY": 1
+          },
+          "description": "斧刃豁口明显，擅长侧身劈砍。",
+          "bounds": {
+            "x": -40,
+            "y": -110,
+            "width": 190,
+            "height": 190
+          }
+        }
+      ]
     },
     "files": {
       "parts/thigh_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-40 -14 80 112\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-20 -7Q-31 7 -25 30L-17 69Q-19 91 -5 98Q11 104 21 88L24 57Q31 24 17 -5Q0 -16 -20 -7Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n<path d=\"M-15 4Q-23 24 -12 48L-5 76Q3 84 12 72L15 43Q20 17 8 0Z\" fill=\"#8a9a50\" opacity=\".9\"/>\n<path d=\"M-23 28Q-7 17 20 30L17 45Q-2 53 -18 44Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"2.5\"/>\n<path d=\"M-16 31L10 41M-10 25L15 35\" stroke=\"#c39a60\" stroke-width=\"2\" opacity=\".8\"/>\n<path d=\"M-10 60Q-1 67 12 59M-8 76L5 83\" fill=\"none\" stroke=\"#405535\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<path d=\"M-25 12L-18 17M19 9L24 15\" stroke=\"#c0bd79\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
@@ -2497,7 +2651,6980 @@ window.EDITOR_CHARACTER_BUNDLES = [
       "parts/wrist_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-22 -8 44 42\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-12 -5Q0 -12 12 -4L14 15Q9 27 0 28Q-12 24 -14 13Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3\"/>\n<path d=\"M-14 5L14 11L11 18L-11 15Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"2\"/>\n<path d=\"M-10 7L11 13\" stroke=\"#d6b47a\" stroke-width=\"2\"/></svg>",
       "parts/wrist_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-22 -8 44 42\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-12 -5Q0 -12 12 -4L14 15Q9 27 0 28Q-12 24 -14 13Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3\"/>\n<path d=\"M-14 5L14 11L11 18L-11 15Z\" fill=\"url(#cloth)\" stroke=\"#1e2920\" stroke-width=\"2\"/>\n<path d=\"M-10 7L11 13\" stroke=\"#c9a66c\" stroke-width=\"2\"/></svg>",
       "parts/hand_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -22 72 92\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-17 -7Q-5 -17 9 -9L20 4L17 20L9 28L-9 25L-20 12Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-11 2Q0 -7 10 2L9 16L-7 17Z\" fill=\"#a7b466\" opacity=\".8\"/>\n<path d=\"M-16 4L-27 17Q-29 25 -21 28L-10 20M13 4L24 13Q31 22 23 26L12 19\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/>\n<path d=\"M-10 20L-13 52Q-9 62 -3 51L1 24M0 23L1 57Q7 65 10 54L8 22M10 19L15 49Q22 56 22 43L17 15\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<path d=\"M-13 50L-8 43L-4 53L-9 60Z M2 56L6 47L11 57L6 66Z M17 45L20 37L25 46L20 53Z\" fill=\"url(#bone)\" stroke=\"#554a32\" stroke-width=\"1.4\"/></svg>",
-      "parts/hand_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -22 72 92\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-17 -7Q-5 -17 9 -9L20 4L17 20L9 28L-9 25L-20 12Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-11 2Q0 -7 10 2L9 16L-7 17Z\" fill=\"#8b9c54\" opacity=\".8\"/>\n<path d=\"M-16 4L-27 17Q-29 25 -21 28L-10 20M13 4L24 13Q31 22 23 26L12 19\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/>\n<path d=\"M-10 20L-13 52Q-9 62 -3 51L1 24M0 23L1 57Q7 65 10 54L8 22M10 19L15 49Q22 56 22 43L17 15\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<path d=\"M-13 50L-8 43L-4 53L-9 60Z M2 56L6 47L11 57L6 66Z M17 45L20 37L25 46L20 53Z\" fill=\"url(#bone)\" stroke=\"#554a32\" stroke-width=\"1.4\"/></svg>"
-    }
+      "parts/hand_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -22 72 92\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-17 -7Q-5 -17 9 -9L20 4L17 20L9 28L-9 25L-20 12Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-11 2Q0 -7 10 2L9 16L-7 17Z\" fill=\"#8b9c54\" opacity=\".8\"/>\n<path d=\"M-16 4L-27 17Q-29 25 -21 28L-10 20M13 4L24 13Q31 22 23 26L12 19\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/>\n<path d=\"M-10 20L-13 52Q-9 62 -3 51L1 24M0 23L1 57Q7 65 10 54L8 22M10 19L15 49Q22 56 22 43L17 15\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<path d=\"M-13 50L-8 43L-4 53L-9 60Z M2 56L6 47L11 57L6 66Z M17 45L20 37L25 46L20 53Z\" fill=\"url(#bone)\" stroke=\"#554a32\" stroke-width=\"1.4\"/></svg>",
+      "weapons/goblin_dagger.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-38 -72 170 150\">\n<defs><linearGradient id=\"iron\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#d7ded0\"/><stop offset=\".45\" stop-color=\"#87938b\"/><stop offset=\"1\" stop-color=\"#414d49\"/></linearGradient><linearGradient id=\"wood\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#a77a49\"/><stop offset=\"1\" stop-color=\"#493627\"/></linearGradient></defs>\n<path d=\"M5 52L19 -14\" fill=\"none\" stroke=\"#1e2920\" stroke-width=\"19\" stroke-linecap=\"round\"/><path d=\"M5 52L19 -14\" fill=\"none\" stroke=\"url(#wood)\" stroke-width=\"13\" stroke-linecap=\"round\"/>\n<path d=\"M2 35L18 38M5 22L21 25M8 9L24 12\" stroke=\"#d0a06a\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M5 -17Q18 -23 32 -15L28 -5Q15 -1 2 -7Z\" fill=\"#b8874e\" stroke=\"#1e2920\" stroke-width=\"4\"/>\n<path d=\"M20 -13L112 -61L86 -4L27 1Z\" fill=\"url(#iron)\" stroke=\"#1e2920\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n<path d=\"M28 -9L101 -53L48 -9Z\" fill=\"#eef0dc\" opacity=\".78\"/><path d=\"M42 -5L86 -4\" stroke=\"#3f4b46\" stroke-width=\"2\"/>\n<path d=\"M9 -13L20 -23L29 -12\" fill=\"none\" stroke=\"#d8b46f\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n</svg>",
+      "weapons/goblin_club.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-38 -120 180 190\">\n<defs><linearGradient id=\"wood\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b98a52\"/><stop offset=\".5\" stop-color=\"#805533\"/><stop offset=\"1\" stop-color=\"#493526\"/></linearGradient></defs>\n<path d=\"M5 59L56 -43\" stroke=\"#1e2920\" stroke-width=\"21\" stroke-linecap=\"round\"/><path d=\"M5 59L56 -43\" stroke=\"url(#wood)\" stroke-width=\"14\" stroke-linecap=\"round\"/>\n<path d=\"M12 40L25 44M22 19L36 24M33 -3L47 2\" stroke=\"#d3a36b\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M36 -39Q31 -59 47 -73L66 -108Q81 -119 97 -104L119 -86Q125 -70 108 -52L91 -24Q70 -16 53 -25Z\" fill=\"url(#wood)\" stroke=\"#1e2920\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n<path d=\"M46 -64L90 -91L112 -77L73 -48Z\" fill=\"#c0925b\" opacity=\".7\"/>\n<path d=\"M47 -77L34 -89L51 -86M70 -103L66 -119L81 -108M105 -83L123 -94L114 -72\" fill=\"#d2d0a1\" stroke=\"#1e2920\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n<path d=\"M58 -35L76 -44L93 -27L77 -13L58 -19Z\" fill=\"#61432e\" stroke=\"#1e2920\" stroke-width=\"3\"/>\n<path d=\"M58 -81L82 -69M69 -91L96 -78\" stroke=\"#e0b678\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n</svg>",
+      "weapons/goblin_spear.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-40 -125 270 200\">\n<defs><linearGradient id=\"shaft\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#b88a53\"/><stop offset=\".55\" stop-color=\"#79512f\"/><stop offset=\"1\" stop-color=\"#493627\"/></linearGradient><linearGradient id=\"spearMetal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#e0e4d2\"/><stop offset=\".45\" stop-color=\"#929e92\"/><stop offset=\"1\" stop-color=\"#48544d\"/></linearGradient></defs>\n<path d=\"M-7 61L191 -65\" stroke=\"#1e2920\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M-7 61L191 -65\" stroke=\"url(#shaft)\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n<path d=\"M15 46L31 43M49 25L63 22M82 4L96 1M115 -17L129 -20M148 -38L162 -41\" stroke=\"#d6aa70\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<path d=\"M179 -58L221 -101Q232 -105 226 -89L207 -49L187 -40Z\" fill=\"url(#spearMetal)\" stroke=\"#1e2920\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n<path d=\"M185 -57L219 -92L201 -53Z\" fill=\"#f0f0dc\" opacity=\".8\"/>\n<path d=\"M176 -52L188 -73L198 -58L190 -39Z\" fill=\"#8b9b8b\" stroke=\"#1e2920\" stroke-width=\"3\"/>\n<path d=\"M-1 49L9 34M8 56L19 40\" stroke=\"#c39a61\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n</svg>",
+      "weapons/goblin_axe.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-40 -110 190 190\">\n<defs><linearGradient id=\"wood\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b88a51\"/><stop offset=\"1\" stop-color=\"#4d3828\"/></linearGradient><linearGradient id=\"steel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#e0e4d4\"/><stop offset=\".55\" stop-color=\"#8d9a8e\"/><stop offset=\"1\" stop-color=\"#404d47\"/></linearGradient></defs>\n<path d=\"M5 59L70 -43\" stroke=\"#1e2920\" stroke-width=\"19\" stroke-linecap=\"round\"/><path d=\"M5 59L70 -43\" stroke=\"url(#wood)\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n<path d=\"M15 40L29 43M29 18L43 22M43 -5L57 -1\" stroke=\"#d7aa6d\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M59 -52Q72 -78 101 -91L128 -85Q139 -72 125 -49L105 -15Q87 -6 68 -23L54 -37Z\" fill=\"url(#steel)\" stroke=\"#1e2920\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n<path d=\"M100 -89Q130 -90 141 -71Q143 -52 121 -28L111 -24L120 -57L106 -73Z\" fill=\"#e5e9d8\" stroke=\"#1e2920\" stroke-width=\"3\"/>\n<path d=\"M61 -47L76 -63L91 -50L78 -34Z\" fill=\"#9b7446\" stroke=\"#1e2920\" stroke-width=\"3\"/>\n<path d=\"M67 -43L85 -35M74 -52L92 -44\" stroke=\"#d4ad74\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M117 -47L127 -55L123 -42\" fill=\"none\" stroke=\"#3c4942\" stroke-width=\"3\"/>\n</svg>"
+    },
+    "weaponMotions": [
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_dagger_idle_v1",
+        "name": "缺口短刃 · 持械待机",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 1400,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_dagger",
+        "weaponType": "dagger",
+        "motionRole": "idle",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 350,
+                "value": 0
+              },
+              {
+                "timeMs": 700,
+                "value": 0
+              },
+              {
+                "timeMs": 1050,
+                "value": 0
+              },
+              {
+                "timeMs": 1400,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 350,
+                "value": 0.3
+              },
+              {
+                "timeMs": 700,
+                "value": 0.6
+              },
+              {
+                "timeMs": 1050,
+                "value": 0.2
+              },
+              {
+                "timeMs": 1400,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 1
+              },
+              {
+                "timeMs": 350,
+                "value": 1.6
+              },
+              {
+                "timeMs": 700,
+                "value": 1.9
+              },
+              {
+                "timeMs": 1050,
+                "value": 1.5
+              },
+              {
+                "timeMs": 1400,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "boneId": "head",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -2
+              },
+              {
+                "timeMs": 350,
+                "value": -2.4
+              },
+              {
+                "timeMs": 700,
+                "value": -2.7
+              },
+              {
+                "timeMs": 1050,
+                "value": -2.3
+              },
+              {
+                "timeMs": 1400,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 350,
+                "value": -10
+              },
+              {
+                "timeMs": 700,
+                "value": -8
+              },
+              {
+                "timeMs": 1050,
+                "value": -6
+              },
+              {
+                "timeMs": 1400,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -27
+              },
+              {
+                "timeMs": 350,
+                "value": -27.5
+              },
+              {
+                "timeMs": 700,
+                "value": -28
+              },
+              {
+                "timeMs": 1050,
+                "value": -27.4
+              },
+              {
+                "timeMs": 1400,
+                "value": -27
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 6
+              },
+              {
+                "timeMs": 350,
+                "value": 6.4
+              },
+              {
+                "timeMs": 700,
+                "value": 6.8
+              },
+              {
+                "timeMs": 1050,
+                "value": 6.2
+              },
+              {
+                "timeMs": 1400,
+                "value": 6
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -16
+              },
+              {
+                "timeMs": 350,
+                "value": -19
+              },
+              {
+                "timeMs": 700,
+                "value": -16
+              },
+              {
+                "timeMs": 1050,
+                "value": -13
+              },
+              {
+                "timeMs": 1400,
+                "value": -16
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -42
+              },
+              {
+                "timeMs": 350,
+                "value": -47
+              },
+              {
+                "timeMs": 700,
+                "value": -44
+              },
+              {
+                "timeMs": 1050,
+                "value": -40
+              },
+              {
+                "timeMs": 1400,
+                "value": -42
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 8
+              },
+              {
+                "timeMs": 350,
+                "value": 12
+              },
+              {
+                "timeMs": 700,
+                "value": 8
+              },
+              {
+                "timeMs": 1050,
+                "value": 4
+              },
+              {
+                "timeMs": 1400,
+                "value": 8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 8
+              },
+              {
+                "timeMs": 350,
+                "value": 8
+              },
+              {
+                "timeMs": 700,
+                "value": 8
+              },
+              {
+                "timeMs": 1050,
+                "value": 8
+              },
+              {
+                "timeMs": 1400,
+                "value": 8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -9
+              },
+              {
+                "timeMs": 350,
+                "value": -9
+              },
+              {
+                "timeMs": 700,
+                "value": -9
+              },
+              {
+                "timeMs": 1050,
+                "value": -9
+              },
+              {
+                "timeMs": 1400,
+                "value": -9
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 35
+              },
+              {
+                "timeMs": 350,
+                "value": 34
+              },
+              {
+                "timeMs": 700,
+                "value": 35
+              },
+              {
+                "timeMs": 1050,
+                "value": 33.5
+              },
+              {
+                "timeMs": 1400,
+                "value": 35
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 350,
+                "value": -34
+              },
+              {
+                "timeMs": 700,
+                "value": -35
+              },
+              {
+                "timeMs": 1050,
+                "value": -33.5
+              },
+              {
+                "timeMs": 1400,
+                "value": -35
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_dagger_walk_v1",
+        "name": "缺口短刃 · 持械步行",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 800,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_dagger",
+        "weaponType": "dagger",
+        "motionRole": "walk",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -2
+              },
+              {
+                "timeMs": 200,
+                "value": 1
+              },
+              {
+                "timeMs": 400,
+                "value": 2
+              },
+              {
+                "timeMs": 600,
+                "value": -1
+              },
+              {
+                "timeMs": 800,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 1
+              },
+              {
+                "timeMs": 200,
+                "value": -1
+              },
+              {
+                "timeMs": 400,
+                "value": -2
+              },
+              {
+                "timeMs": 600,
+                "value": 1
+              },
+              {
+                "timeMs": 800,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 18
+              },
+              {
+                "timeMs": 200,
+                "value": 0
+              },
+              {
+                "timeMs": 400,
+                "value": -20
+              },
+              {
+                "timeMs": 600,
+                "value": 0
+              },
+              {
+                "timeMs": 800,
+                "value": 18
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -24
+              },
+              {
+                "timeMs": 200,
+                "value": -28
+              },
+              {
+                "timeMs": 400,
+                "value": -16
+              },
+              {
+                "timeMs": 600,
+                "value": -10
+              },
+              {
+                "timeMs": 800,
+                "value": -24
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -20
+              },
+              {
+                "timeMs": 200,
+                "value": -17
+              },
+              {
+                "timeMs": 400,
+                "value": -20
+              },
+              {
+                "timeMs": 600,
+                "value": -24
+              },
+              {
+                "timeMs": 800,
+                "value": -20
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -40
+              },
+              {
+                "timeMs": 200,
+                "value": -45
+              },
+              {
+                "timeMs": 400,
+                "value": -48
+              },
+              {
+                "timeMs": 600,
+                "value": -43
+              },
+              {
+                "timeMs": 800,
+                "value": -40
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 200,
+                "value": 2
+              },
+              {
+                "timeMs": 400,
+                "value": 5
+              },
+              {
+                "timeMs": 600,
+                "value": 8
+              },
+              {
+                "timeMs": 800,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 6
+              },
+              {
+                "timeMs": 200,
+                "value": 10
+              },
+              {
+                "timeMs": 400,
+                "value": 14
+              },
+              {
+                "timeMs": 600,
+                "value": 10
+              },
+              {
+                "timeMs": 800,
+                "value": 6
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -27
+              },
+              {
+                "timeMs": 200,
+                "value": 0
+              },
+              {
+                "timeMs": 400,
+                "value": 28
+              },
+              {
+                "timeMs": 600,
+                "value": 0
+              },
+              {
+                "timeMs": 800,
+                "value": -27
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 28
+              },
+              {
+                "timeMs": 200,
+                "value": 0
+              },
+              {
+                "timeMs": 400,
+                "value": -27
+              },
+              {
+                "timeMs": 600,
+                "value": 0
+              },
+              {
+                "timeMs": 800,
+                "value": 28
+              }
+            ]
+          },
+          {
+            "boneId": "shin_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 24
+              },
+              {
+                "timeMs": 200,
+                "value": 12
+              },
+              {
+                "timeMs": 400,
+                "value": 5
+              },
+              {
+                "timeMs": 600,
+                "value": 38
+              },
+              {
+                "timeMs": 800,
+                "value": 24
+              }
+            ]
+          },
+          {
+            "boneId": "shin_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 200,
+                "value": 38
+              },
+              {
+                "timeMs": 400,
+                "value": 24
+              },
+              {
+                "timeMs": 600,
+                "value": 12
+              },
+              {
+                "timeMs": 800,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "foot_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -12
+              },
+              {
+                "timeMs": 200,
+                "value": 0
+              },
+              {
+                "timeMs": 400,
+                "value": 11
+              },
+              {
+                "timeMs": 600,
+                "value": -7
+              },
+              {
+                "timeMs": 800,
+                "value": -12
+              }
+            ]
+          },
+          {
+            "boneId": "foot_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 200,
+                "value": -6
+              },
+              {
+                "timeMs": 400,
+                "value": -12
+              },
+              {
+                "timeMs": 600,
+                "value": 0
+              },
+              {
+                "timeMs": 800,
+                "value": 10
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_dagger_run_v1",
+        "name": "缺口短刃 · 持械奔跑",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 580,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_dagger",
+        "weaponType": "dagger",
+        "motionRole": "run",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -5
+              },
+              {
+                "timeMs": 145,
+                "value": -3
+              },
+              {
+                "timeMs": 290,
+                "value": 1
+              },
+              {
+                "timeMs": 435,
+                "value": -3
+              },
+              {
+                "timeMs": 580,
+                "value": -5
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 145,
+                "value": -7
+              },
+              {
+                "timeMs": 290,
+                "value": -9
+              },
+              {
+                "timeMs": 435,
+                "value": -7
+              },
+              {
+                "timeMs": 580,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -10
+              },
+              {
+                "timeMs": 145,
+                "value": -8
+              },
+              {
+                "timeMs": 290,
+                "value": -10
+              },
+              {
+                "timeMs": 435,
+                "value": -8
+              },
+              {
+                "timeMs": 580,
+                "value": -10
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 40
+              },
+              {
+                "timeMs": 145,
+                "value": 0
+              },
+              {
+                "timeMs": 290,
+                "value": -43
+              },
+              {
+                "timeMs": 435,
+                "value": 0
+              },
+              {
+                "timeMs": 580,
+                "value": 40
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -30
+              },
+              {
+                "timeMs": 145,
+                "value": -38
+              },
+              {
+                "timeMs": 290,
+                "value": -15
+              },
+              {
+                "timeMs": 435,
+                "value": 2
+              },
+              {
+                "timeMs": 580,
+                "value": -30
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -60
+              },
+              {
+                "timeMs": 145,
+                "value": -60
+              },
+              {
+                "timeMs": 290,
+                "value": -64
+              },
+              {
+                "timeMs": 435,
+                "value": -62
+              },
+              {
+                "timeMs": 580,
+                "value": -60
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -48
+              },
+              {
+                "timeMs": 145,
+                "value": -58
+              },
+              {
+                "timeMs": 290,
+                "value": -52
+              },
+              {
+                "timeMs": 435,
+                "value": -44
+              },
+              {
+                "timeMs": 580,
+                "value": -48
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 145,
+                "value": 5
+              },
+              {
+                "timeMs": 290,
+                "value": 12
+              },
+              {
+                "timeMs": 435,
+                "value": 8
+              },
+              {
+                "timeMs": 580,
+                "value": 10
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 8
+              },
+              {
+                "timeMs": 145,
+                "value": 12
+              },
+              {
+                "timeMs": 290,
+                "value": 18
+              },
+              {
+                "timeMs": 435,
+                "value": 12
+              },
+              {
+                "timeMs": 580,
+                "value": 8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -48
+              },
+              {
+                "timeMs": 145,
+                "value": 0
+              },
+              {
+                "timeMs": 290,
+                "value": 48
+              },
+              {
+                "timeMs": 435,
+                "value": 0
+              },
+              {
+                "timeMs": 580,
+                "value": -48
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 48
+              },
+              {
+                "timeMs": 145,
+                "value": 0
+              },
+              {
+                "timeMs": 290,
+                "value": -48
+              },
+              {
+                "timeMs": 435,
+                "value": 0
+              },
+              {
+                "timeMs": 580,
+                "value": 48
+              }
+            ]
+          },
+          {
+            "boneId": "shin_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 68
+              },
+              {
+                "timeMs": 145,
+                "value": 38
+              },
+              {
+                "timeMs": 290,
+                "value": 10
+              },
+              {
+                "timeMs": 435,
+                "value": 82
+              },
+              {
+                "timeMs": 580,
+                "value": 68
+              }
+            ]
+          },
+          {
+            "boneId": "shin_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 145,
+                "value": 82
+              },
+              {
+                "timeMs": 290,
+                "value": 68
+              },
+              {
+                "timeMs": 435,
+                "value": 38
+              },
+              {
+                "timeMs": 580,
+                "value": 10
+              }
+            ]
+          },
+          {
+            "boneId": "foot_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -18
+              },
+              {
+                "timeMs": 145,
+                "value": 5
+              },
+              {
+                "timeMs": 290,
+                "value": 25
+              },
+              {
+                "timeMs": 435,
+                "value": -10
+              },
+              {
+                "timeMs": 580,
+                "value": -18
+              }
+            ]
+          },
+          {
+            "boneId": "foot_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 25
+              },
+              {
+                "timeMs": 145,
+                "value": -10
+              },
+              {
+                "timeMs": 290,
+                "value": -18
+              },
+              {
+                "timeMs": 435,
+                "value": 5
+              },
+              {
+                "timeMs": 580,
+                "value": 25
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_dagger_attack_v1",
+        "name": "缺口短刃 · 专属攻击",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 640,
+        "loop": false,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_dagger",
+        "weaponType": "dagger",
+        "motionRole": "attack",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "front",
+            "forearmWeapon": "front"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 128,
+                "value": -4
+              },
+              {
+                "timeMs": 256,
+                "value": -8
+              },
+              {
+                "timeMs": 384,
+                "value": 10
+              },
+              {
+                "timeMs": 512,
+                "value": 4
+              },
+              {
+                "timeMs": 640,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 16
+              },
+              {
+                "timeMs": 128,
+                "value": 10
+              },
+              {
+                "timeMs": 256,
+                "value": 4
+              },
+              {
+                "timeMs": 384,
+                "value": 24
+              },
+              {
+                "timeMs": 512,
+                "value": 18
+              },
+              {
+                "timeMs": 640,
+                "value": 16
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 20
+              },
+              {
+                "timeMs": 128,
+                "value": 10
+              },
+              {
+                "timeMs": 256,
+                "value": 2
+              },
+              {
+                "timeMs": 384,
+                "value": 34
+              },
+              {
+                "timeMs": 512,
+                "value": 26
+              },
+              {
+                "timeMs": 640,
+                "value": 20
+              }
+            ]
+          },
+          {
+            "boneId": "head",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -42
+              },
+              {
+                "timeMs": 128,
+                "value": -36
+              },
+              {
+                "timeMs": 256,
+                "value": -34
+              },
+              {
+                "timeMs": 384,
+                "value": -50
+              },
+              {
+                "timeMs": 512,
+                "value": -45
+              },
+              {
+                "timeMs": 640,
+                "value": -42
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 128,
+                "value": 12
+              },
+              {
+                "timeMs": 256,
+                "value": 30
+              },
+              {
+                "timeMs": 384,
+                "value": -12
+              },
+              {
+                "timeMs": 512,
+                "value": -8
+              },
+              {
+                "timeMs": 640,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -27
+              },
+              {
+                "timeMs": 128,
+                "value": -40
+              },
+              {
+                "timeMs": 256,
+                "value": -52
+              },
+              {
+                "timeMs": 384,
+                "value": -25
+              },
+              {
+                "timeMs": 512,
+                "value": -27
+              },
+              {
+                "timeMs": 640,
+                "value": -27
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 6
+              },
+              {
+                "timeMs": 160,
+                "value": 6.4
+              },
+              {
+                "timeMs": 320,
+                "value": 6.8
+              },
+              {
+                "timeMs": 480,
+                "value": 6.2
+              },
+              {
+                "timeMs": 640,
+                "value": 6
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -16
+              },
+              {
+                "timeMs": 128,
+                "value": -48
+              },
+              {
+                "timeMs": 256,
+                "value": -72
+              },
+              {
+                "timeMs": 384,
+                "value": 28
+              },
+              {
+                "timeMs": 512,
+                "value": 8
+              },
+              {
+                "timeMs": 640,
+                "value": -16
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -42
+              },
+              {
+                "timeMs": 128,
+                "value": -62
+              },
+              {
+                "timeMs": 256,
+                "value": -85
+              },
+              {
+                "timeMs": 384,
+                "value": -22
+              },
+              {
+                "timeMs": 512,
+                "value": -32
+              },
+              {
+                "timeMs": 640,
+                "value": -42
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 8
+              },
+              {
+                "timeMs": 128,
+                "value": -8
+              },
+              {
+                "timeMs": 256,
+                "value": -28
+              },
+              {
+                "timeMs": 384,
+                "value": 18
+              },
+              {
+                "timeMs": 512,
+                "value": 12
+              },
+              {
+                "timeMs": 640,
+                "value": 8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -5
+              },
+              {
+                "timeMs": 128,
+                "value": 10
+              },
+              {
+                "timeMs": 256,
+                "value": 18
+              },
+              {
+                "timeMs": 384,
+                "value": -8
+              },
+              {
+                "timeMs": 512,
+                "value": -5
+              },
+              {
+                "timeMs": 640,
+                "value": -5
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 128,
+                "value": -8
+              },
+              {
+                "timeMs": 256,
+                "value": -15
+              },
+              {
+                "timeMs": 384,
+                "value": 8
+              },
+              {
+                "timeMs": 512,
+                "value": 5
+              },
+              {
+                "timeMs": 640,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 4
+              },
+              {
+                "timeMs": 128,
+                "value": -2
+              },
+              {
+                "timeMs": 256,
+                "value": -8
+              },
+              {
+                "timeMs": 384,
+                "value": 18
+              },
+              {
+                "timeMs": 512,
+                "value": 8
+              },
+              {
+                "timeMs": 640,
+                "value": 4
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 160,
+                "value": -34
+              },
+              {
+                "timeMs": 320,
+                "value": -35
+              },
+              {
+                "timeMs": 480,
+                "value": -33.5
+              },
+              {
+                "timeMs": 640,
+                "value": -35
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_club_idle_v1",
+        "name": "榆木棒 · 持械待机",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 1500,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_club",
+        "weaponType": "club",
+        "motionRole": "idle",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 375,
+                "value": 0
+              },
+              {
+                "timeMs": 750,
+                "value": 0
+              },
+              {
+                "timeMs": 1125,
+                "value": 0
+              },
+              {
+                "timeMs": 1500,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 375,
+                "value": 0.3
+              },
+              {
+                "timeMs": 750,
+                "value": 0.6
+              },
+              {
+                "timeMs": 1125,
+                "value": 0.2
+              },
+              {
+                "timeMs": 1500,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 1
+              },
+              {
+                "timeMs": 375,
+                "value": 1.6
+              },
+              {
+                "timeMs": 750,
+                "value": 1.9
+              },
+              {
+                "timeMs": 1125,
+                "value": 1.5
+              },
+              {
+                "timeMs": 1500,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "boneId": "head",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -2
+              },
+              {
+                "timeMs": 375,
+                "value": -2.4
+              },
+              {
+                "timeMs": 750,
+                "value": -2.7
+              },
+              {
+                "timeMs": 1125,
+                "value": -2.3
+              },
+              {
+                "timeMs": 1500,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 25.76
+              },
+              {
+                "timeMs": 375,
+                "value": 26.8
+              },
+              {
+                "timeMs": 750,
+                "value": 24.7
+              },
+              {
+                "timeMs": 1125,
+                "value": 25.3
+              },
+              {
+                "timeMs": 1500,
+                "value": 25.76
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -27
+              },
+              {
+                "timeMs": 375,
+                "value": -27.5
+              },
+              {
+                "timeMs": 750,
+                "value": -28
+              },
+              {
+                "timeMs": 1125,
+                "value": -27.4
+              },
+              {
+                "timeMs": 1500,
+                "value": -27
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 6
+              },
+              {
+                "timeMs": 375,
+                "value": 6.4
+              },
+              {
+                "timeMs": 750,
+                "value": 6.8
+              },
+              {
+                "timeMs": 1125,
+                "value": 6.2
+              },
+              {
+                "timeMs": 1500,
+                "value": 6
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -36
+              },
+              {
+                "timeMs": 375,
+                "value": -34
+              },
+              {
+                "timeMs": 750,
+                "value": -36
+              },
+              {
+                "timeMs": 1125,
+                "value": -38
+              },
+              {
+                "timeMs": 1500,
+                "value": -36
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -15
+              },
+              {
+                "timeMs": 375,
+                "value": -12
+              },
+              {
+                "timeMs": 750,
+                "value": -16
+              },
+              {
+                "timeMs": 1125,
+                "value": -18
+              },
+              {
+                "timeMs": 1500,
+                "value": -15
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 375,
+                "value": -6
+              },
+              {
+                "timeMs": 750,
+                "value": -8
+              },
+              {
+                "timeMs": 1125,
+                "value": -10
+              },
+              {
+                "timeMs": 1500,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 8
+              },
+              {
+                "timeMs": 375,
+                "value": 8
+              },
+              {
+                "timeMs": 750,
+                "value": 8
+              },
+              {
+                "timeMs": 1125,
+                "value": 8
+              },
+              {
+                "timeMs": 1500,
+                "value": 8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -9
+              },
+              {
+                "timeMs": 375,
+                "value": -9
+              },
+              {
+                "timeMs": 750,
+                "value": -9
+              },
+              {
+                "timeMs": 1125,
+                "value": -9
+              },
+              {
+                "timeMs": 1500,
+                "value": -9
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 4
+              },
+              {
+                "timeMs": 375,
+                "value": 6
+              },
+              {
+                "timeMs": 750,
+                "value": 4
+              },
+              {
+                "timeMs": 1125,
+                "value": 2
+              },
+              {
+                "timeMs": 1500,
+                "value": 4
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 375,
+                "value": -34
+              },
+              {
+                "timeMs": 750,
+                "value": -35
+              },
+              {
+                "timeMs": 1125,
+                "value": -33.5
+              },
+              {
+                "timeMs": 1500,
+                "value": -35
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_club_walk_v1",
+        "name": "榆木棒 · 持械步行",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 850,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_club",
+        "weaponType": "club",
+        "motionRole": "walk",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -2
+              },
+              {
+                "timeMs": 213,
+                "value": 1
+              },
+              {
+                "timeMs": 425,
+                "value": 2
+              },
+              {
+                "timeMs": 638,
+                "value": -1
+              },
+              {
+                "timeMs": 850,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 1
+              },
+              {
+                "timeMs": 213,
+                "value": -1
+              },
+              {
+                "timeMs": 425,
+                "value": -2
+              },
+              {
+                "timeMs": 638,
+                "value": 1
+              },
+              {
+                "timeMs": 850,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 18
+              },
+              {
+                "timeMs": 213,
+                "value": 0
+              },
+              {
+                "timeMs": 425,
+                "value": -20
+              },
+              {
+                "timeMs": 638,
+                "value": 0
+              },
+              {
+                "timeMs": 850,
+                "value": 18
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -30
+              },
+              {
+                "timeMs": 213,
+                "value": -40
+              },
+              {
+                "timeMs": 425,
+                "value": -28
+              },
+              {
+                "timeMs": 638,
+                "value": -18
+              },
+              {
+                "timeMs": 850,
+                "value": -30
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -20
+              },
+              {
+                "timeMs": 213,
+                "value": -17
+              },
+              {
+                "timeMs": 425,
+                "value": -20
+              },
+              {
+                "timeMs": 638,
+                "value": -24
+              },
+              {
+                "timeMs": 850,
+                "value": -20
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -18
+              },
+              {
+                "timeMs": 213,
+                "value": -10
+              },
+              {
+                "timeMs": 425,
+                "value": -12
+              },
+              {
+                "timeMs": 638,
+                "value": -22
+              },
+              {
+                "timeMs": 850,
+                "value": -18
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 213,
+                "value": 2
+              },
+              {
+                "timeMs": 425,
+                "value": 5
+              },
+              {
+                "timeMs": 638,
+                "value": 8
+              },
+              {
+                "timeMs": 850,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 213,
+                "value": -4
+              },
+              {
+                "timeMs": 425,
+                "value": -8
+              },
+              {
+                "timeMs": 638,
+                "value": -12
+              },
+              {
+                "timeMs": 850,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -27
+              },
+              {
+                "timeMs": 213,
+                "value": 0
+              },
+              {
+                "timeMs": 425,
+                "value": 28
+              },
+              {
+                "timeMs": 638,
+                "value": 0
+              },
+              {
+                "timeMs": 850,
+                "value": -27
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 28
+              },
+              {
+                "timeMs": 213,
+                "value": 0
+              },
+              {
+                "timeMs": 425,
+                "value": -27
+              },
+              {
+                "timeMs": 638,
+                "value": 0
+              },
+              {
+                "timeMs": 850,
+                "value": 28
+              }
+            ]
+          },
+          {
+            "boneId": "shin_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 24
+              },
+              {
+                "timeMs": 213,
+                "value": 12
+              },
+              {
+                "timeMs": 425,
+                "value": 5
+              },
+              {
+                "timeMs": 638,
+                "value": 38
+              },
+              {
+                "timeMs": 850,
+                "value": 24
+              }
+            ]
+          },
+          {
+            "boneId": "shin_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 213,
+                "value": 38
+              },
+              {
+                "timeMs": 425,
+                "value": 24
+              },
+              {
+                "timeMs": 638,
+                "value": 12
+              },
+              {
+                "timeMs": 850,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "foot_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -12
+              },
+              {
+                "timeMs": 213,
+                "value": 0
+              },
+              {
+                "timeMs": 425,
+                "value": 11
+              },
+              {
+                "timeMs": 638,
+                "value": -7
+              },
+              {
+                "timeMs": 850,
+                "value": -12
+              }
+            ]
+          },
+          {
+            "boneId": "foot_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 213,
+                "value": -6
+              },
+              {
+                "timeMs": 425,
+                "value": -12
+              },
+              {
+                "timeMs": 638,
+                "value": 0
+              },
+              {
+                "timeMs": 850,
+                "value": 10
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 16
+              },
+              {
+                "timeMs": 213,
+                "value": 17
+              },
+              {
+                "timeMs": 425,
+                "value": 15
+              },
+              {
+                "timeMs": 638,
+                "value": 16
+              },
+              {
+                "timeMs": 850,
+                "value": 16
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_club_run_v1",
+        "name": "榆木棒 · 持械奔跑",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 620,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_club",
+        "weaponType": "club",
+        "motionRole": "run",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -5
+              },
+              {
+                "timeMs": 155,
+                "value": -3
+              },
+              {
+                "timeMs": 310,
+                "value": 1
+              },
+              {
+                "timeMs": 465,
+                "value": -3
+              },
+              {
+                "timeMs": 620,
+                "value": -5
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 155,
+                "value": -7
+              },
+              {
+                "timeMs": 310,
+                "value": -9
+              },
+              {
+                "timeMs": 465,
+                "value": -7
+              },
+              {
+                "timeMs": 620,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -10
+              },
+              {
+                "timeMs": 155,
+                "value": -8
+              },
+              {
+                "timeMs": 310,
+                "value": -12
+              },
+              {
+                "timeMs": 465,
+                "value": -8
+              },
+              {
+                "timeMs": 620,
+                "value": -10
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 40
+              },
+              {
+                "timeMs": 155,
+                "value": 0
+              },
+              {
+                "timeMs": 310,
+                "value": -43
+              },
+              {
+                "timeMs": 465,
+                "value": 0
+              },
+              {
+                "timeMs": 620,
+                "value": 40
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -50
+              },
+              {
+                "timeMs": 155,
+                "value": -35
+              },
+              {
+                "timeMs": 310,
+                "value": -10
+              },
+              {
+                "timeMs": 465,
+                "value": 0
+              },
+              {
+                "timeMs": 620,
+                "value": -50
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -60
+              },
+              {
+                "timeMs": 155,
+                "value": -60
+              },
+              {
+                "timeMs": 310,
+                "value": -64
+              },
+              {
+                "timeMs": 465,
+                "value": -62
+              },
+              {
+                "timeMs": 620,
+                "value": -60
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -25
+              },
+              {
+                "timeMs": 155,
+                "value": -15
+              },
+              {
+                "timeMs": 310,
+                "value": -10
+              },
+              {
+                "timeMs": 465,
+                "value": -20
+              },
+              {
+                "timeMs": 620,
+                "value": -25
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 155,
+                "value": 5
+              },
+              {
+                "timeMs": 310,
+                "value": 12
+              },
+              {
+                "timeMs": 465,
+                "value": 8
+              },
+              {
+                "timeMs": 620,
+                "value": 10
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -15
+              },
+              {
+                "timeMs": 155,
+                "value": -8
+              },
+              {
+                "timeMs": 310,
+                "value": -5
+              },
+              {
+                "timeMs": 465,
+                "value": -10
+              },
+              {
+                "timeMs": 620,
+                "value": -15
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -48
+              },
+              {
+                "timeMs": 155,
+                "value": 0
+              },
+              {
+                "timeMs": 310,
+                "value": 48
+              },
+              {
+                "timeMs": 465,
+                "value": 0
+              },
+              {
+                "timeMs": 620,
+                "value": -48
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 48
+              },
+              {
+                "timeMs": 155,
+                "value": 0
+              },
+              {
+                "timeMs": 310,
+                "value": -48
+              },
+              {
+                "timeMs": 465,
+                "value": 0
+              },
+              {
+                "timeMs": 620,
+                "value": 48
+              }
+            ]
+          },
+          {
+            "boneId": "shin_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 68
+              },
+              {
+                "timeMs": 155,
+                "value": 38
+              },
+              {
+                "timeMs": 310,
+                "value": 10
+              },
+              {
+                "timeMs": 465,
+                "value": 82
+              },
+              {
+                "timeMs": 620,
+                "value": 68
+              }
+            ]
+          },
+          {
+            "boneId": "shin_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 155,
+                "value": 82
+              },
+              {
+                "timeMs": 310,
+                "value": 68
+              },
+              {
+                "timeMs": 465,
+                "value": 38
+              },
+              {
+                "timeMs": 620,
+                "value": 10
+              }
+            ]
+          },
+          {
+            "boneId": "foot_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -18
+              },
+              {
+                "timeMs": 155,
+                "value": 5
+              },
+              {
+                "timeMs": 310,
+                "value": 25
+              },
+              {
+                "timeMs": 465,
+                "value": -10
+              },
+              {
+                "timeMs": 620,
+                "value": -18
+              }
+            ]
+          },
+          {
+            "boneId": "foot_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 25
+              },
+              {
+                "timeMs": 155,
+                "value": -10
+              },
+              {
+                "timeMs": 310,
+                "value": -18
+              },
+              {
+                "timeMs": 465,
+                "value": 5
+              },
+              {
+                "timeMs": 620,
+                "value": 25
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_club_attack_v1",
+        "name": "榆木棒 · 专属攻击",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 900,
+        "loop": false,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_club",
+        "weaponType": "club",
+        "motionRole": "attack",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "front",
+            "forearmWeapon": "front"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 180,
+                "value": -5
+              },
+              {
+                "timeMs": 360,
+                "value": -14
+              },
+              {
+                "timeMs": 540,
+                "value": 12
+              },
+              {
+                "timeMs": 720,
+                "value": 8
+              },
+              {
+                "timeMs": 900,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 16
+              },
+              {
+                "timeMs": 180,
+                "value": 8
+              },
+              {
+                "timeMs": 360,
+                "value": -2
+              },
+              {
+                "timeMs": 540,
+                "value": 30
+              },
+              {
+                "timeMs": 720,
+                "value": 22
+              },
+              {
+                "timeMs": 900,
+                "value": 16
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 20
+              },
+              {
+                "timeMs": 180,
+                "value": 8
+              },
+              {
+                "timeMs": 360,
+                "value": -5
+              },
+              {
+                "timeMs": 540,
+                "value": 38
+              },
+              {
+                "timeMs": 720,
+                "value": 30
+              },
+              {
+                "timeMs": 900,
+                "value": 20
+              }
+            ]
+          },
+          {
+            "boneId": "head",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -42
+              },
+              {
+                "timeMs": 180,
+                "value": -34
+              },
+              {
+                "timeMs": 360,
+                "value": -25
+              },
+              {
+                "timeMs": 540,
+                "value": -50
+              },
+              {
+                "timeMs": 720,
+                "value": -46
+              },
+              {
+                "timeMs": 900,
+                "value": -42
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 180,
+                "value": 10
+              },
+              {
+                "timeMs": 360,
+                "value": 35
+              },
+              {
+                "timeMs": 540,
+                "value": -5
+              },
+              {
+                "timeMs": 720,
+                "value": -8
+              },
+              {
+                "timeMs": 900,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -27
+              },
+              {
+                "timeMs": 180,
+                "value": -40
+              },
+              {
+                "timeMs": 360,
+                "value": -55
+              },
+              {
+                "timeMs": 540,
+                "value": -32
+              },
+              {
+                "timeMs": 720,
+                "value": -27
+              },
+              {
+                "timeMs": 900,
+                "value": -27
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 6
+              },
+              {
+                "timeMs": 225,
+                "value": 6.4
+              },
+              {
+                "timeMs": 450,
+                "value": 6.8
+              },
+              {
+                "timeMs": 675,
+                "value": 6.2
+              },
+              {
+                "timeMs": 900,
+                "value": 6
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -36
+              },
+              {
+                "timeMs": 180,
+                "value": -70
+              },
+              {
+                "timeMs": 360,
+                "value": -118
+              },
+              {
+                "timeMs": 540,
+                "value": -35
+              },
+              {
+                "timeMs": 720,
+                "value": 0
+              },
+              {
+                "timeMs": 900,
+                "value": -36
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -15
+              },
+              {
+                "timeMs": 180,
+                "value": -45
+              },
+              {
+                "timeMs": 360,
+                "value": -82
+              },
+              {
+                "timeMs": 540,
+                "value": -35
+              },
+              {
+                "timeMs": 720,
+                "value": -20
+              },
+              {
+                "timeMs": 900,
+                "value": -15
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 180,
+                "value": -16
+              },
+              {
+                "timeMs": 360,
+                "value": -30
+              },
+              {
+                "timeMs": 540,
+                "value": 10
+              },
+              {
+                "timeMs": 720,
+                "value": -2
+              },
+              {
+                "timeMs": 900,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -5
+              },
+              {
+                "timeMs": 180,
+                "value": 12
+              },
+              {
+                "timeMs": 360,
+                "value": 22
+              },
+              {
+                "timeMs": 540,
+                "value": -8
+              },
+              {
+                "timeMs": 720,
+                "value": -5
+              },
+              {
+                "timeMs": 900,
+                "value": -5
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 180,
+                "value": -12
+              },
+              {
+                "timeMs": 360,
+                "value": -22
+              },
+              {
+                "timeMs": 540,
+                "value": 8
+              },
+              {
+                "timeMs": 720,
+                "value": 5
+              },
+              {
+                "timeMs": 900,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 4
+              },
+              {
+                "timeMs": 180,
+                "value": -5
+              },
+              {
+                "timeMs": 360,
+                "value": -18
+              },
+              {
+                "timeMs": 540,
+                "value": 20
+              },
+              {
+                "timeMs": 720,
+                "value": 12
+              },
+              {
+                "timeMs": 900,
+                "value": 4
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 225,
+                "value": -34
+              },
+              {
+                "timeMs": 450,
+                "value": -35
+              },
+              {
+                "timeMs": 675,
+                "value": -33.5
+              },
+              {
+                "timeMs": 900,
+                "value": -35
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_spear_idle_v1",
+        "name": "裂杆短矛 · 持械待机",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 1500,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_spear",
+        "weaponType": "spear",
+        "motionRole": "idle",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 375,
+                "value": 0
+              },
+              {
+                "timeMs": 750,
+                "value": 0
+              },
+              {
+                "timeMs": 1125,
+                "value": 0
+              },
+              {
+                "timeMs": 1500,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 375,
+                "value": 0.3
+              },
+              {
+                "timeMs": 750,
+                "value": 0.6
+              },
+              {
+                "timeMs": 1125,
+                "value": 0.2
+              },
+              {
+                "timeMs": 1500,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 1
+              },
+              {
+                "timeMs": 375,
+                "value": 1.6
+              },
+              {
+                "timeMs": 750,
+                "value": 1.9
+              },
+              {
+                "timeMs": 1125,
+                "value": 1.5
+              },
+              {
+                "timeMs": 1500,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "boneId": "head",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -2
+              },
+              {
+                "timeMs": 375,
+                "value": -2.4
+              },
+              {
+                "timeMs": 750,
+                "value": -2.7
+              },
+              {
+                "timeMs": 1125,
+                "value": -2.3
+              },
+              {
+                "timeMs": 1500,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 26
+              },
+              {
+                "timeMs": 375,
+                "value": 28
+              },
+              {
+                "timeMs": 750,
+                "value": 26
+              },
+              {
+                "timeMs": 1125,
+                "value": 24
+              },
+              {
+                "timeMs": 1500,
+                "value": 26
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -45
+              },
+              {
+                "timeMs": 375,
+                "value": -48
+              },
+              {
+                "timeMs": 750,
+                "value": -45
+              },
+              {
+                "timeMs": 1125,
+                "value": -42
+              },
+              {
+                "timeMs": 1500,
+                "value": -45
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 8
+              },
+              {
+                "timeMs": 375,
+                "value": 10
+              },
+              {
+                "timeMs": 750,
+                "value": 8
+              },
+              {
+                "timeMs": 1125,
+                "value": 6
+              },
+              {
+                "timeMs": 1500,
+                "value": 8
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -60
+              },
+              {
+                "timeMs": 375,
+                "value": -58
+              },
+              {
+                "timeMs": 750,
+                "value": -60
+              },
+              {
+                "timeMs": 1125,
+                "value": -62
+              },
+              {
+                "timeMs": 1500,
+                "value": -60
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -20
+              },
+              {
+                "timeMs": 375,
+                "value": -22
+              },
+              {
+                "timeMs": 750,
+                "value": -20
+              },
+              {
+                "timeMs": 1125,
+                "value": -18
+              },
+              {
+                "timeMs": 1500,
+                "value": -20
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -4
+              },
+              {
+                "timeMs": 375,
+                "value": -6
+              },
+              {
+                "timeMs": 750,
+                "value": -4
+              },
+              {
+                "timeMs": 1125,
+                "value": -2
+              },
+              {
+                "timeMs": 1500,
+                "value": -4
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 8
+              },
+              {
+                "timeMs": 375,
+                "value": 8
+              },
+              {
+                "timeMs": 750,
+                "value": 8
+              },
+              {
+                "timeMs": 1125,
+                "value": 8
+              },
+              {
+                "timeMs": 1500,
+                "value": 8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -9
+              },
+              {
+                "timeMs": 375,
+                "value": -9
+              },
+              {
+                "timeMs": 750,
+                "value": -9
+              },
+              {
+                "timeMs": 1125,
+                "value": -9
+              },
+              {
+                "timeMs": 1500,
+                "value": -9
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 35
+              },
+              {
+                "timeMs": 375,
+                "value": 34
+              },
+              {
+                "timeMs": 750,
+                "value": 35
+              },
+              {
+                "timeMs": 1125,
+                "value": 33.5
+              },
+              {
+                "timeMs": 1500,
+                "value": 35
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 375,
+                "value": -34
+              },
+              {
+                "timeMs": 750,
+                "value": -35
+              },
+              {
+                "timeMs": 1125,
+                "value": -33.5
+              },
+              {
+                "timeMs": 1500,
+                "value": -35
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_spear_walk_v1",
+        "name": "裂杆短矛 · 持械步行",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 820,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_spear",
+        "weaponType": "spear",
+        "motionRole": "walk",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -2
+              },
+              {
+                "timeMs": 205,
+                "value": 1
+              },
+              {
+                "timeMs": 410,
+                "value": 2
+              },
+              {
+                "timeMs": 615,
+                "value": -1
+              },
+              {
+                "timeMs": 820,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 1
+              },
+              {
+                "timeMs": 205,
+                "value": -1
+              },
+              {
+                "timeMs": 410,
+                "value": -2
+              },
+              {
+                "timeMs": 615,
+                "value": 1
+              },
+              {
+                "timeMs": 820,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 26
+              },
+              {
+                "timeMs": 205,
+                "value": 20
+              },
+              {
+                "timeMs": 410,
+                "value": 26
+              },
+              {
+                "timeMs": 615,
+                "value": 32
+              },
+              {
+                "timeMs": 820,
+                "value": 26
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -58
+              },
+              {
+                "timeMs": 205,
+                "value": -55
+              },
+              {
+                "timeMs": 410,
+                "value": -60
+              },
+              {
+                "timeMs": 615,
+                "value": -64
+              },
+              {
+                "timeMs": 820,
+                "value": -58
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -45
+              },
+              {
+                "timeMs": 205,
+                "value": -40
+              },
+              {
+                "timeMs": 410,
+                "value": -45
+              },
+              {
+                "timeMs": 615,
+                "value": -50
+              },
+              {
+                "timeMs": 820,
+                "value": -45
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -22
+              },
+              {
+                "timeMs": 205,
+                "value": -20
+              },
+              {
+                "timeMs": 410,
+                "value": -18
+              },
+              {
+                "timeMs": 615,
+                "value": -20
+              },
+              {
+                "timeMs": 820,
+                "value": -22
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 205,
+                "value": 2
+              },
+              {
+                "timeMs": 410,
+                "value": 5
+              },
+              {
+                "timeMs": 615,
+                "value": 8
+              },
+              {
+                "timeMs": 820,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -4
+              },
+              {
+                "timeMs": 205,
+                "value": -5
+              },
+              {
+                "timeMs": 410,
+                "value": -6
+              },
+              {
+                "timeMs": 615,
+                "value": -5
+              },
+              {
+                "timeMs": 820,
+                "value": -4
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -27
+              },
+              {
+                "timeMs": 205,
+                "value": 0
+              },
+              {
+                "timeMs": 410,
+                "value": 28
+              },
+              {
+                "timeMs": 615,
+                "value": 0
+              },
+              {
+                "timeMs": 820,
+                "value": -27
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 28
+              },
+              {
+                "timeMs": 205,
+                "value": 0
+              },
+              {
+                "timeMs": 410,
+                "value": -27
+              },
+              {
+                "timeMs": 615,
+                "value": 0
+              },
+              {
+                "timeMs": 820,
+                "value": 28
+              }
+            ]
+          },
+          {
+            "boneId": "shin_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 24
+              },
+              {
+                "timeMs": 205,
+                "value": 12
+              },
+              {
+                "timeMs": 410,
+                "value": 5
+              },
+              {
+                "timeMs": 615,
+                "value": 38
+              },
+              {
+                "timeMs": 820,
+                "value": 24
+              }
+            ]
+          },
+          {
+            "boneId": "shin_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 205,
+                "value": 38
+              },
+              {
+                "timeMs": 410,
+                "value": 24
+              },
+              {
+                "timeMs": 615,
+                "value": 12
+              },
+              {
+                "timeMs": 820,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "foot_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -12
+              },
+              {
+                "timeMs": 205,
+                "value": 0
+              },
+              {
+                "timeMs": 410,
+                "value": 11
+              },
+              {
+                "timeMs": 615,
+                "value": -7
+              },
+              {
+                "timeMs": 820,
+                "value": -12
+              }
+            ]
+          },
+          {
+            "boneId": "foot_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 205,
+                "value": -6
+              },
+              {
+                "timeMs": 410,
+                "value": -12
+              },
+              {
+                "timeMs": 615,
+                "value": 0
+              },
+              {
+                "timeMs": 820,
+                "value": 10
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_spear_run_v1",
+        "name": "裂杆短矛 · 持械奔跑",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 600,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_spear",
+        "weaponType": "spear",
+        "motionRole": "run",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -5
+              },
+              {
+                "timeMs": 150,
+                "value": -3
+              },
+              {
+                "timeMs": 300,
+                "value": 1
+              },
+              {
+                "timeMs": 450,
+                "value": -3
+              },
+              {
+                "timeMs": 600,
+                "value": -5
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 150,
+                "value": -7
+              },
+              {
+                "timeMs": 300,
+                "value": -9
+              },
+              {
+                "timeMs": 450,
+                "value": -7
+              },
+              {
+                "timeMs": 600,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -10
+              },
+              {
+                "timeMs": 150,
+                "value": -8
+              },
+              {
+                "timeMs": 300,
+                "value": -10
+              },
+              {
+                "timeMs": 450,
+                "value": -8
+              },
+              {
+                "timeMs": 600,
+                "value": -10
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 40
+              },
+              {
+                "timeMs": 150,
+                "value": 20
+              },
+              {
+                "timeMs": 300,
+                "value": -10
+              },
+              {
+                "timeMs": 450,
+                "value": 0
+              },
+              {
+                "timeMs": 600,
+                "value": 40
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -68
+              },
+              {
+                "timeMs": 150,
+                "value": -50
+              },
+              {
+                "timeMs": 300,
+                "value": -38
+              },
+              {
+                "timeMs": 450,
+                "value": -48
+              },
+              {
+                "timeMs": 600,
+                "value": -68
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -50
+              },
+              {
+                "timeMs": 150,
+                "value": -42
+              },
+              {
+                "timeMs": 300,
+                "value": -38
+              },
+              {
+                "timeMs": 450,
+                "value": -45
+              },
+              {
+                "timeMs": 600,
+                "value": -50
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 150,
+                "value": -25
+              },
+              {
+                "timeMs": 300,
+                "value": -20
+              },
+              {
+                "timeMs": 450,
+                "value": -30
+              },
+              {
+                "timeMs": 600,
+                "value": -35
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 150,
+                "value": 5
+              },
+              {
+                "timeMs": 300,
+                "value": 12
+              },
+              {
+                "timeMs": 450,
+                "value": 8
+              },
+              {
+                "timeMs": 600,
+                "value": 10
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -10
+              },
+              {
+                "timeMs": 150,
+                "value": -5
+              },
+              {
+                "timeMs": 300,
+                "value": -2
+              },
+              {
+                "timeMs": 450,
+                "value": -5
+              },
+              {
+                "timeMs": 600,
+                "value": -10
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -48
+              },
+              {
+                "timeMs": 150,
+                "value": 0
+              },
+              {
+                "timeMs": 300,
+                "value": 48
+              },
+              {
+                "timeMs": 450,
+                "value": 0
+              },
+              {
+                "timeMs": 600,
+                "value": -48
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 48
+              },
+              {
+                "timeMs": 150,
+                "value": 0
+              },
+              {
+                "timeMs": 300,
+                "value": -48
+              },
+              {
+                "timeMs": 450,
+                "value": 0
+              },
+              {
+                "timeMs": 600,
+                "value": 48
+              }
+            ]
+          },
+          {
+            "boneId": "shin_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 68
+              },
+              {
+                "timeMs": 150,
+                "value": 38
+              },
+              {
+                "timeMs": 300,
+                "value": 10
+              },
+              {
+                "timeMs": 450,
+                "value": 82
+              },
+              {
+                "timeMs": 600,
+                "value": 68
+              }
+            ]
+          },
+          {
+            "boneId": "shin_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 150,
+                "value": 82
+              },
+              {
+                "timeMs": 300,
+                "value": 68
+              },
+              {
+                "timeMs": 450,
+                "value": 38
+              },
+              {
+                "timeMs": 600,
+                "value": 10
+              }
+            ]
+          },
+          {
+            "boneId": "foot_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -18
+              },
+              {
+                "timeMs": 150,
+                "value": 5
+              },
+              {
+                "timeMs": 300,
+                "value": 25
+              },
+              {
+                "timeMs": 450,
+                "value": -10
+              },
+              {
+                "timeMs": 600,
+                "value": -18
+              }
+            ]
+          },
+          {
+            "boneId": "foot_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 25
+              },
+              {
+                "timeMs": 150,
+                "value": -10
+              },
+              {
+                "timeMs": 300,
+                "value": -18
+              },
+              {
+                "timeMs": 450,
+                "value": 5
+              },
+              {
+                "timeMs": 600,
+                "value": 25
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_spear_attack_v1",
+        "name": "裂杆短矛 · 专属攻击",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 700,
+        "loop": false,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_spear",
+        "weaponType": "spear",
+        "motionRole": "attack",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "front",
+            "forearmWeapon": "front"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 140,
+                "value": -4
+              },
+              {
+                "timeMs": 280,
+                "value": -8
+              },
+              {
+                "timeMs": 420,
+                "value": -5
+              },
+              {
+                "timeMs": 560,
+                "value": 0
+              },
+              {
+                "timeMs": 700,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 16
+              },
+              {
+                "timeMs": 140,
+                "value": 10
+              },
+              {
+                "timeMs": 280,
+                "value": 2
+              },
+              {
+                "timeMs": 420,
+                "value": 4
+              },
+              {
+                "timeMs": 560,
+                "value": 16
+              },
+              {
+                "timeMs": 700,
+                "value": 16
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 20
+              },
+              {
+                "timeMs": 140,
+                "value": 12
+              },
+              {
+                "timeMs": 280,
+                "value": 0
+              },
+              {
+                "timeMs": 420,
+                "value": -2
+              },
+              {
+                "timeMs": 560,
+                "value": 20
+              },
+              {
+                "timeMs": 700,
+                "value": 20
+              }
+            ]
+          },
+          {
+            "boneId": "head",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -42
+              },
+              {
+                "timeMs": 140,
+                "value": -36
+              },
+              {
+                "timeMs": 280,
+                "value": -32
+              },
+              {
+                "timeMs": 420,
+                "value": -32
+              },
+              {
+                "timeMs": 560,
+                "value": -42
+              },
+              {
+                "timeMs": 700,
+                "value": -42
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 26
+              },
+              {
+                "timeMs": 140,
+                "value": 32
+              },
+              {
+                "timeMs": 280,
+                "value": 44
+              },
+              {
+                "timeMs": 420,
+                "value": 48
+              },
+              {
+                "timeMs": 560,
+                "value": 30
+              },
+              {
+                "timeMs": 700,
+                "value": 26
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -45
+              },
+              {
+                "timeMs": 140,
+                "value": -52
+              },
+              {
+                "timeMs": 280,
+                "value": -60
+              },
+              {
+                "timeMs": 420,
+                "value": -62
+              },
+              {
+                "timeMs": 560,
+                "value": -48
+              },
+              {
+                "timeMs": 700,
+                "value": -45
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 6
+              },
+              {
+                "timeMs": 175,
+                "value": 6.4
+              },
+              {
+                "timeMs": 350,
+                "value": 6.8
+              },
+              {
+                "timeMs": 525,
+                "value": 6.2
+              },
+              {
+                "timeMs": 700,
+                "value": 6
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -60
+              },
+              {
+                "timeMs": 140,
+                "value": -72
+              },
+              {
+                "timeMs": 280,
+                "value": -92
+              },
+              {
+                "timeMs": 420,
+                "value": -95
+              },
+              {
+                "timeMs": 560,
+                "value": -65
+              },
+              {
+                "timeMs": 700,
+                "value": -60
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -20
+              },
+              {
+                "timeMs": 140,
+                "value": -12
+              },
+              {
+                "timeMs": 280,
+                "value": -2
+              },
+              {
+                "timeMs": 420,
+                "value": -4
+              },
+              {
+                "timeMs": 560,
+                "value": -18
+              },
+              {
+                "timeMs": 700,
+                "value": -20
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -4
+              },
+              {
+                "timeMs": 140,
+                "value": -8
+              },
+              {
+                "timeMs": 280,
+                "value": -16
+              },
+              {
+                "timeMs": 420,
+                "value": -18
+              },
+              {
+                "timeMs": 560,
+                "value": -4
+              },
+              {
+                "timeMs": 700,
+                "value": -4
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -5
+              },
+              {
+                "timeMs": 140,
+                "value": 4
+              },
+              {
+                "timeMs": 280,
+                "value": 12
+              },
+              {
+                "timeMs": 420,
+                "value": 8
+              },
+              {
+                "timeMs": 560,
+                "value": -3
+              },
+              {
+                "timeMs": 700,
+                "value": -5
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 140,
+                "value": -8
+              },
+              {
+                "timeMs": 280,
+                "value": -12
+              },
+              {
+                "timeMs": 420,
+                "value": -8
+              },
+              {
+                "timeMs": 560,
+                "value": 4
+              },
+              {
+                "timeMs": 700,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 4
+              },
+              {
+                "timeMs": 140,
+                "value": -5
+              },
+              {
+                "timeMs": 280,
+                "value": -20
+              },
+              {
+                "timeMs": 420,
+                "value": -25
+              },
+              {
+                "timeMs": 560,
+                "value": -5
+              },
+              {
+                "timeMs": 700,
+                "value": 4
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 175,
+                "value": -34
+              },
+              {
+                "timeMs": 350,
+                "value": -35
+              },
+              {
+                "timeMs": 525,
+                "value": -33.5
+              },
+              {
+                "timeMs": 700,
+                "value": -35
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_axe_idle_v1",
+        "name": "豁口手斧 · 持械待机",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 1450,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_axe",
+        "weaponType": "axe",
+        "motionRole": "idle",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 363,
+                "value": 0
+              },
+              {
+                "timeMs": 725,
+                "value": 0
+              },
+              {
+                "timeMs": 1088,
+                "value": 0
+              },
+              {
+                "timeMs": 1450,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 363,
+                "value": 0.3
+              },
+              {
+                "timeMs": 725,
+                "value": 0.6
+              },
+              {
+                "timeMs": 1088,
+                "value": 0.2
+              },
+              {
+                "timeMs": 1450,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 1
+              },
+              {
+                "timeMs": 363,
+                "value": 1.6
+              },
+              {
+                "timeMs": 725,
+                "value": 1.9
+              },
+              {
+                "timeMs": 1088,
+                "value": 1.5
+              },
+              {
+                "timeMs": 1450,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "boneId": "head",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -2
+              },
+              {
+                "timeMs": 363,
+                "value": -2.4
+              },
+              {
+                "timeMs": 725,
+                "value": -2.7
+              },
+              {
+                "timeMs": 1088,
+                "value": -2.3
+              },
+              {
+                "timeMs": 1450,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 25.76
+              },
+              {
+                "timeMs": 363,
+                "value": 26.8
+              },
+              {
+                "timeMs": 725,
+                "value": 24.7
+              },
+              {
+                "timeMs": 1088,
+                "value": 25.3
+              },
+              {
+                "timeMs": 1450,
+                "value": 25.76
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -27
+              },
+              {
+                "timeMs": 363,
+                "value": -27.5
+              },
+              {
+                "timeMs": 725,
+                "value": -28
+              },
+              {
+                "timeMs": 1088,
+                "value": -27.4
+              },
+              {
+                "timeMs": 1450,
+                "value": -27
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 6
+              },
+              {
+                "timeMs": 363,
+                "value": 6.4
+              },
+              {
+                "timeMs": 725,
+                "value": 6.8
+              },
+              {
+                "timeMs": 1088,
+                "value": 6.2
+              },
+              {
+                "timeMs": 1450,
+                "value": 6
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -28
+              },
+              {
+                "timeMs": 363,
+                "value": -25
+              },
+              {
+                "timeMs": 725,
+                "value": -28
+              },
+              {
+                "timeMs": 1088,
+                "value": -31
+              },
+              {
+                "timeMs": 1450,
+                "value": -28
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 363,
+                "value": -32
+              },
+              {
+                "timeMs": 725,
+                "value": -35
+              },
+              {
+                "timeMs": 1088,
+                "value": -38
+              },
+              {
+                "timeMs": 1450,
+                "value": -35
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 363,
+                "value": 3
+              },
+              {
+                "timeMs": 725,
+                "value": 0
+              },
+              {
+                "timeMs": 1088,
+                "value": -3
+              },
+              {
+                "timeMs": 1450,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 8
+              },
+              {
+                "timeMs": 363,
+                "value": 8
+              },
+              {
+                "timeMs": 725,
+                "value": 8
+              },
+              {
+                "timeMs": 1088,
+                "value": 8
+              },
+              {
+                "timeMs": 1450,
+                "value": 8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -9
+              },
+              {
+                "timeMs": 363,
+                "value": -9
+              },
+              {
+                "timeMs": 725,
+                "value": -9
+              },
+              {
+                "timeMs": 1088,
+                "value": -9
+              },
+              {
+                "timeMs": 1450,
+                "value": -9
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 35
+              },
+              {
+                "timeMs": 363,
+                "value": 34
+              },
+              {
+                "timeMs": 725,
+                "value": 35
+              },
+              {
+                "timeMs": 1088,
+                "value": 33.5
+              },
+              {
+                "timeMs": 1450,
+                "value": 35
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 363,
+                "value": -34
+              },
+              {
+                "timeMs": 725,
+                "value": -35
+              },
+              {
+                "timeMs": 1088,
+                "value": -33.5
+              },
+              {
+                "timeMs": 1450,
+                "value": -35
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_axe_walk_v1",
+        "name": "豁口手斧 · 持械步行",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 850,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_axe",
+        "weaponType": "axe",
+        "motionRole": "walk",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -2
+              },
+              {
+                "timeMs": 213,
+                "value": 1
+              },
+              {
+                "timeMs": 425,
+                "value": 2
+              },
+              {
+                "timeMs": 638,
+                "value": -1
+              },
+              {
+                "timeMs": 850,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 1
+              },
+              {
+                "timeMs": 213,
+                "value": -1
+              },
+              {
+                "timeMs": 425,
+                "value": -2
+              },
+              {
+                "timeMs": 638,
+                "value": 1
+              },
+              {
+                "timeMs": 850,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 18
+              },
+              {
+                "timeMs": 213,
+                "value": 0
+              },
+              {
+                "timeMs": 425,
+                "value": -20
+              },
+              {
+                "timeMs": 638,
+                "value": 0
+              },
+              {
+                "timeMs": 850,
+                "value": 18
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -28
+              },
+              {
+                "timeMs": 213,
+                "value": -20
+              },
+              {
+                "timeMs": 425,
+                "value": -34
+              },
+              {
+                "timeMs": 638,
+                "value": -40
+              },
+              {
+                "timeMs": 850,
+                "value": -28
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -20
+              },
+              {
+                "timeMs": 213,
+                "value": -17
+              },
+              {
+                "timeMs": 425,
+                "value": -20
+              },
+              {
+                "timeMs": 638,
+                "value": -24
+              },
+              {
+                "timeMs": 850,
+                "value": -20
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 213,
+                "value": -32
+              },
+              {
+                "timeMs": 425,
+                "value": -30
+              },
+              {
+                "timeMs": 638,
+                "value": -38
+              },
+              {
+                "timeMs": 850,
+                "value": -35
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 213,
+                "value": 2
+              },
+              {
+                "timeMs": 425,
+                "value": 5
+              },
+              {
+                "timeMs": 638,
+                "value": 8
+              },
+              {
+                "timeMs": 850,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 213,
+                "value": 5
+              },
+              {
+                "timeMs": 425,
+                "value": 0
+              },
+              {
+                "timeMs": 638,
+                "value": -5
+              },
+              {
+                "timeMs": 850,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -27
+              },
+              {
+                "timeMs": 213,
+                "value": 0
+              },
+              {
+                "timeMs": 425,
+                "value": 28
+              },
+              {
+                "timeMs": 638,
+                "value": 0
+              },
+              {
+                "timeMs": 850,
+                "value": -27
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 28
+              },
+              {
+                "timeMs": 213,
+                "value": 0
+              },
+              {
+                "timeMs": 425,
+                "value": -27
+              },
+              {
+                "timeMs": 638,
+                "value": 0
+              },
+              {
+                "timeMs": 850,
+                "value": 28
+              }
+            ]
+          },
+          {
+            "boneId": "shin_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 24
+              },
+              {
+                "timeMs": 213,
+                "value": 12
+              },
+              {
+                "timeMs": 425,
+                "value": 5
+              },
+              {
+                "timeMs": 638,
+                "value": 38
+              },
+              {
+                "timeMs": 850,
+                "value": 24
+              }
+            ]
+          },
+          {
+            "boneId": "shin_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 213,
+                "value": 38
+              },
+              {
+                "timeMs": 425,
+                "value": 24
+              },
+              {
+                "timeMs": 638,
+                "value": 12
+              },
+              {
+                "timeMs": 850,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "foot_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -12
+              },
+              {
+                "timeMs": 213,
+                "value": 0
+              },
+              {
+                "timeMs": 425,
+                "value": 11
+              },
+              {
+                "timeMs": 638,
+                "value": -7
+              },
+              {
+                "timeMs": 850,
+                "value": -12
+              }
+            ]
+          },
+          {
+            "boneId": "foot_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 213,
+                "value": -6
+              },
+              {
+                "timeMs": 425,
+                "value": -12
+              },
+              {
+                "timeMs": 638,
+                "value": 0
+              },
+              {
+                "timeMs": 850,
+                "value": 10
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_axe_run_v1",
+        "name": "豁口手斧 · 持械奔跑",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 620,
+        "loop": true,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_axe",
+        "weaponType": "axe",
+        "motionRole": "run",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "rear",
+            "forearmWeapon": "rear"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -5
+              },
+              {
+                "timeMs": 155,
+                "value": -3
+              },
+              {
+                "timeMs": 310,
+                "value": 1
+              },
+              {
+                "timeMs": 465,
+                "value": -3
+              },
+              {
+                "timeMs": 620,
+                "value": -5
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 155,
+                "value": -7
+              },
+              {
+                "timeMs": 310,
+                "value": -9
+              },
+              {
+                "timeMs": 465,
+                "value": -7
+              },
+              {
+                "timeMs": 620,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -10
+              },
+              {
+                "timeMs": 155,
+                "value": -8
+              },
+              {
+                "timeMs": 310,
+                "value": -10
+              },
+              {
+                "timeMs": 465,
+                "value": -8
+              },
+              {
+                "timeMs": 620,
+                "value": -10
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 40
+              },
+              {
+                "timeMs": 155,
+                "value": 0
+              },
+              {
+                "timeMs": 310,
+                "value": -43
+              },
+              {
+                "timeMs": 465,
+                "value": 0
+              },
+              {
+                "timeMs": 620,
+                "value": 40
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -45
+              },
+              {
+                "timeMs": 155,
+                "value": -20
+              },
+              {
+                "timeMs": 310,
+                "value": -5
+              },
+              {
+                "timeMs": 465,
+                "value": -20
+              },
+              {
+                "timeMs": 620,
+                "value": -45
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -60
+              },
+              {
+                "timeMs": 155,
+                "value": -60
+              },
+              {
+                "timeMs": 310,
+                "value": -64
+              },
+              {
+                "timeMs": 465,
+                "value": -62
+              },
+              {
+                "timeMs": 620,
+                "value": -60
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -45
+              },
+              {
+                "timeMs": 155,
+                "value": -30
+              },
+              {
+                "timeMs": 310,
+                "value": -25
+              },
+              {
+                "timeMs": 465,
+                "value": -35
+              },
+              {
+                "timeMs": 620,
+                "value": -45
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 155,
+                "value": 5
+              },
+              {
+                "timeMs": 310,
+                "value": 12
+              },
+              {
+                "timeMs": 465,
+                "value": 8
+              },
+              {
+                "timeMs": 620,
+                "value": 10
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 155,
+                "value": 0
+              },
+              {
+                "timeMs": 310,
+                "value": 5
+              },
+              {
+                "timeMs": 465,
+                "value": 0
+              },
+              {
+                "timeMs": 620,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -48
+              },
+              {
+                "timeMs": 155,
+                "value": 0
+              },
+              {
+                "timeMs": 310,
+                "value": 48
+              },
+              {
+                "timeMs": 465,
+                "value": 0
+              },
+              {
+                "timeMs": 620,
+                "value": -48
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 48
+              },
+              {
+                "timeMs": 155,
+                "value": 0
+              },
+              {
+                "timeMs": 310,
+                "value": -48
+              },
+              {
+                "timeMs": 465,
+                "value": 0
+              },
+              {
+                "timeMs": 620,
+                "value": 48
+              }
+            ]
+          },
+          {
+            "boneId": "shin_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 68
+              },
+              {
+                "timeMs": 155,
+                "value": 38
+              },
+              {
+                "timeMs": 310,
+                "value": 10
+              },
+              {
+                "timeMs": 465,
+                "value": 82
+              },
+              {
+                "timeMs": 620,
+                "value": 68
+              }
+            ]
+          },
+          {
+            "boneId": "shin_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 10
+              },
+              {
+                "timeMs": 155,
+                "value": 82
+              },
+              {
+                "timeMs": 310,
+                "value": 68
+              },
+              {
+                "timeMs": 465,
+                "value": 38
+              },
+              {
+                "timeMs": 620,
+                "value": 10
+              }
+            ]
+          },
+          {
+            "boneId": "foot_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -18
+              },
+              {
+                "timeMs": 155,
+                "value": 5
+              },
+              {
+                "timeMs": 310,
+                "value": 25
+              },
+              {
+                "timeMs": 465,
+                "value": -10
+              },
+              {
+                "timeMs": 620,
+                "value": -18
+              }
+            ]
+          },
+          {
+            "boneId": "foot_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 25
+              },
+              {
+                "timeMs": 155,
+                "value": -10
+              },
+              {
+                "timeMs": 310,
+                "value": -18
+              },
+              {
+                "timeMs": 465,
+                "value": 5
+              },
+              {
+                "timeMs": 620,
+                "value": 25
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      },
+      {
+        "assetType": "motion_clip",
+        "schemaVersion": "1.0.0",
+        "id": "goblin_axe_attack_v1",
+        "name": "豁口手斧 · 专属攻击",
+        "target": {
+          "type": "character",
+          "id": "hunched_goblin_bentback"
+        },
+        "rig": {
+          "id": "humanoid_biped_3q_right",
+          "version": 2
+        },
+        "durationMs": 820,
+        "loop": false,
+        "layer": "primary",
+        "blendMode": "override",
+        "weaponId": "goblin_axe",
+        "weaponType": "axe",
+        "motionRole": "attack",
+        "renderOrder": {
+          "rightArm": {
+            "upperArm": "front",
+            "forearmWeapon": "front"
+          }
+        },
+        "tracks": [
+          {
+            "boneId": "pelvis",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 164,
+                "value": -4
+              },
+              {
+                "timeMs": 328,
+                "value": -12
+              },
+              {
+                "timeMs": 492,
+                "value": 14
+              },
+              {
+                "timeMs": 656,
+                "value": 8
+              },
+              {
+                "timeMs": 820,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "spine_lower",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 16
+              },
+              {
+                "timeMs": 164,
+                "value": 8
+              },
+              {
+                "timeMs": 328,
+                "value": -2
+              },
+              {
+                "timeMs": 492,
+                "value": 30
+              },
+              {
+                "timeMs": 656,
+                "value": 20
+              },
+              {
+                "timeMs": 820,
+                "value": 16
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 20
+              },
+              {
+                "timeMs": 164,
+                "value": 10
+              },
+              {
+                "timeMs": 328,
+                "value": -6
+              },
+              {
+                "timeMs": 492,
+                "value": 40
+              },
+              {
+                "timeMs": 656,
+                "value": 28
+              },
+              {
+                "timeMs": 820,
+                "value": 20
+              }
+            ]
+          },
+          {
+            "boneId": "head",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -42
+              },
+              {
+                "timeMs": 164,
+                "value": -35
+              },
+              {
+                "timeMs": 328,
+                "value": -28
+              },
+              {
+                "timeMs": 492,
+                "value": -50
+              },
+              {
+                "timeMs": 656,
+                "value": -45
+              },
+              {
+                "timeMs": 820,
+                "value": -42
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -8
+              },
+              {
+                "timeMs": 164,
+                "value": 12
+              },
+              {
+                "timeMs": 328,
+                "value": 34
+              },
+              {
+                "timeMs": 492,
+                "value": -8
+              },
+              {
+                "timeMs": 656,
+                "value": -8
+              },
+              {
+                "timeMs": 820,
+                "value": -8
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -27
+              },
+              {
+                "timeMs": 164,
+                "value": -40
+              },
+              {
+                "timeMs": 328,
+                "value": -58
+              },
+              {
+                "timeMs": 492,
+                "value": -30
+              },
+              {
+                "timeMs": 656,
+                "value": -27
+              },
+              {
+                "timeMs": 820,
+                "value": -27
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 6
+              },
+              {
+                "timeMs": 205,
+                "value": 6.4
+              },
+              {
+                "timeMs": 410,
+                "value": 6.8
+              },
+              {
+                "timeMs": 615,
+                "value": 6.2
+              },
+              {
+                "timeMs": 820,
+                "value": 6
+              }
+            ]
+          },
+          {
+            "boneId": "upper_arm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -28
+              },
+              {
+                "timeMs": 164,
+                "value": -65
+              },
+              {
+                "timeMs": 328,
+                "value": -112
+              },
+              {
+                "timeMs": 492,
+                "value": -10
+              },
+              {
+                "timeMs": 656,
+                "value": 20
+              },
+              {
+                "timeMs": 820,
+                "value": -28
+              }
+            ]
+          },
+          {
+            "boneId": "forearm_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 164,
+                "value": -55
+              },
+              {
+                "timeMs": 328,
+                "value": -78
+              },
+              {
+                "timeMs": 492,
+                "value": -20
+              },
+              {
+                "timeMs": 656,
+                "value": -30
+              },
+              {
+                "timeMs": 820,
+                "value": -35
+              }
+            ]
+          },
+          {
+            "boneId": "wrist_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 0
+              },
+              {
+                "timeMs": 164,
+                "value": -15
+              },
+              {
+                "timeMs": 328,
+                "value": -28
+              },
+              {
+                "timeMs": 492,
+                "value": 15
+              },
+              {
+                "timeMs": 656,
+                "value": 5
+              },
+              {
+                "timeMs": 820,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -5
+              },
+              {
+                "timeMs": 164,
+                "value": 12
+              },
+              {
+                "timeMs": 328,
+                "value": 20
+              },
+              {
+                "timeMs": 492,
+                "value": -8
+              },
+              {
+                "timeMs": 656,
+                "value": -5
+              },
+              {
+                "timeMs": 820,
+                "value": -5
+              }
+            ]
+          },
+          {
+            "boneId": "thigh_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 5
+              },
+              {
+                "timeMs": 164,
+                "value": -12
+              },
+              {
+                "timeMs": 328,
+                "value": -20
+              },
+              {
+                "timeMs": 492,
+                "value": 8
+              },
+              {
+                "timeMs": 656,
+                "value": 5
+              },
+              {
+                "timeMs": 820,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_r",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": 4
+              },
+              {
+                "timeMs": 164,
+                "value": -6
+              },
+              {
+                "timeMs": 328,
+                "value": -18
+              },
+              {
+                "timeMs": 492,
+                "value": 18
+              },
+              {
+                "timeMs": 656,
+                "value": 10
+              },
+              {
+                "timeMs": 820,
+                "value": 4
+              }
+            ]
+          },
+          {
+            "boneId": "shoulder_l",
+            "channel": "rotationDeg",
+            "interpolation": "easeInOut",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "value": -35
+              },
+              {
+                "timeMs": 205,
+                "value": -34
+              },
+              {
+                "timeMs": 410,
+                "value": -35
+              },
+              {
+                "timeMs": 615,
+                "value": -33.5
+              },
+              {
+                "timeMs": 820,
+                "value": -35
+              }
+            ]
+          }
+        ],
+        "events": [],
+        "_meta": {
+          "state": "local_preview",
+          "scope": "character",
+          "source": "weapon_motion_set",
+          "rigId": "humanoid_biped_3q_right",
+          "characterId": "hunched_goblin_bentback"
+        }
+      }
+    ]
   }
 ];

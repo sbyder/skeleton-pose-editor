@@ -88,6 +88,7 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
 @media(max-width:760px){.asset-workspace-layout,.asset-work-area{grid-template-columns:1fr}.asset-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.asset-sidebar-title,.asset-sidebar-note{grid-column:1/-1}.asset-list-panel{min-height:unset}.asset-items{max-height:220px}.asset-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.asset-inspector-head{align-items:start;flex-direction:column}.asset-inspector-head select{width:100%}}
 @media(max-width:460px){.asset-sidebar{grid-template-columns:1fr}.asset-preset{width:100%}.asset-preset select{flex:1;max-width:none}.asset-workspace-heading{align-items:start;flex-direction:column}.asset-workspace-status{text-align:left}}
 
+.asset-weapon-control{display:flex;align-items:center;gap:6px;font-size:11px;color:#56677e}.asset-weapon-control select{min-width:110px;max-width:170px;font-size:11px;padding:5px 7px;border:1px solid var(--border);border-radius:7px;background:#fff;color:#334155}.asset-weapon-control[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -102,7 +103,7 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
    <div class="asset-work-area">
     <aside class="asset-list-panel"><div id="assetListHeading" class="asset-list-heading"></div><div id="assetItems" class="asset-items"></div><div id="assetListActions" class="asset-list-actions"></div></aside>
     <section class="asset-preview-panel">
-     <div class="asset-preview-heading"><div><strong id="assetPreviewName">骨架预览</strong><div id="assetPreviewBadge" class="asset-preview-badge"></div></div><div class="asset-preview-toggles"><label><input id="assetShowBones" type="checkbox" checked> 骨架连线</label><label><input id="assetShowLabels" type="checkbox"> 关节名称</label></div></div>
+     <div class="asset-preview-heading"><div><strong id="assetPreviewName">骨架预览</strong><div id="assetPreviewBadge" class="asset-preview-badge"></div></div><div class="asset-preview-toggles"><label id="assetWeaponControl" class="asset-weapon-control" hidden>当前武器 <select id="assetWeaponSelect" aria-label="选择哥布林武器"></select></label><label><input id="assetShowBones" type="checkbox" checked> 骨架连线</label><label><input id="assetShowLabels" type="checkbox"> 关节名称</label></div></div>
      <div class="asset-canvas-wrap"><canvas id="assetCanvas" width="960" height="600"></canvas></div>
      <div id="assetTimeline" class="asset-timeline" hidden><div class="asset-timeline-head"><strong>动作时间轴</strong><span id="assetTimeLabel">0 / 0 ms</span><div class="asset-timeline-spacer"></div><button id="assetPlay" class="sm">▶ 播放</button><button id="assetAddKey" class="sm">＋ 当前关节关键帧</button></div><input id="assetTime" type="range" min="0" max="1000" value="0" step="1"></div>
      <div class="asset-inspector">

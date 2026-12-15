@@ -38,42 +38,45 @@ function partBounds(part,svg){
  if(match)return{x:Number(match[1]),y:Number(match[2]),width:Number(match[3]),height:Number(match[4])};
  return{x:-100,y:-115,width:210,height:240};
 }
-function motionLayers(motionId){
- const m=(window.EDITOR_DATA.motions||[]).find(x=>x.id===motionId);
+function motionLayers(motionId,bundle){
+ const m=(window.EDITOR_DATA.motions||[]).find(x=>x.id===motionId)||(bundle.weaponMotions||[]).find(x=>x.id===motionId);
  const base=window.EDITOR_DATA.renderDefaults?.rightArm||{upperArm:'back',forearmWeapon:'back'};
  const custom=m?.renderOrder?.rightArm||{};
  const valid=x=>['rear','back','front'].includes(x)?x:'back';
  return{upperArm:valid(custom.upperArm||base.upperArm),forearmWeapon:valid(custom.forearmWeapon||base.forearmWeapon)};
 }
-function makeDrawSteps(bundle,motionId){
+function makeDrawSteps(bundle,motionId,weaponId){
  const data=bundle.data,lookup=new Map(data.parts.map(p=>[p.id,p]));
  const order=Array.isArray(data.drawOrder)?data.drawOrder:data.parts.slice().sort((a,b)=>(a.zIndex||0)-(b.zIndex||0)).map(p=>p.id);
- const parts=order.map(id=>lookup.get(typeof id==='string'?id:id?.id)).filter(Boolean);
+ const all=order.map(id=>lookup.get(typeof id==='string'?id:id?.id)).filter(Boolean);
+ const parts=all.filter(p=>!p.weaponId),weapons=all.filter(p=>p.weaponId&&p.weaponId===weaponId);
  const upper=parts.filter(p=>['shoulder_r','upper_arm_r'].includes(p.boneId));
- const forearm=parts.filter(p=>['forearm_r','wrist_r','hand_r'].includes(p.boneId));
+ const forearm=parts.filter(p=>['forearm_r','wrist_r'].includes(p.boneId));
+ const hand=parts.filter(p=>p.boneId==='hand_r');
  const legs=parts.filter(p=>/^(thigh|shin|foot|toe)_[lr]$/.test(p.boneId));
  const torso=parts.filter(p=>['pelvis','spine_lower','chest','neck','head'].includes(p.boneId));
  const leftArm=parts.filter(p=>/^(shoulder|upper_arm|forearm|wrist|hand)_l$/.test(p.boneId));
- const known=new Set([...upper,...forearm,...legs,...torso,...leftArm].map(p=>p.id));
+ const known=new Set([...upper,...forearm,...hand,...legs,...torso,...leftArm].map(p=>p.id));
  const extras=parts.filter(p=>!known.has(p.id));
  const rigId=bundle.data.rig?.id||bundle.rig?.id;
- if(rigId&&rigId!=="humanoid_biped_3q_right")return[{items:parts,weaponAfter:false}];
- const layers=motionLayers(motionId),steps=[];
+ if(rigId&&rigId!=="humanoid_biped_3q_right")return[{items:[...parts,...weapons],weaponAfter:false}];
+ const layers=motionLayers(motionId,bundle),steps=[];
  const add=(items,weaponAfter=false)=>{if(items.length)steps.push({items,weaponAfter})};
+ const rightArm=()=>{add(upper);add(forearm,true);add(weapons);add(hand)};
  if(layers.upperArm==='rear')add(upper);
- if(layers.forearmWeapon==='rear')add(forearm,true);
+ if(layers.forearmWeapon==='rear'){add(forearm,true);add(weapons);add(hand)}
  add(legs);
  if(layers.upperArm==='back')add(upper);
- if(layers.forearmWeapon==='back')add(forearm,true);
+ if(layers.forearmWeapon==='back'){add(forearm,true);add(weapons);add(hand)}
  add(extras);
  add(torso);
  add(leftArm);
  if(layers.upperArm==='front')add(upper);
- if(layers.forearmWeapon==='front')add(forearm,true);
+ if(layers.forearmWeapon==='front'){add(forearm,true);add(weapons);add(hand)}
  return steps;
 }
-function draw(ctx,pose,canvas,bundle,motionId,scale,worldToScreen,drawWeapon){
- for(const step of makeDrawSteps(bundle,motionId)){
+function draw(ctx,pose,canvas,bundle,motionId,scale,worldToScreen,drawWeapon,weaponId){
+ for(const step of makeDrawSteps(bundle,motionId,weaponId)){
   for(const part of step.items){
    const svg=bundle.files?.[part.asset];if(typeof svg!=='string')continue;
    const img=getSvgImage(svg,()=>{if(window.__rpgCharacterRepaint)window.__rpgCharacterRepaint()});
@@ -83,10 +86,18 @@ function draw(ctx,pose,canvas,bundle,motionId,scale,worldToScreen,drawWeapon){
    ctx.save();
    ctx.translate(screen.x,screen.y);
    ctx.rotate((pose.r[part.boneId]||0)*Math.PI/180);
-   const override=bundle.data.boneOverrides?.[part.boneId]||{};
-   const partScaleX=Number.isFinite(Number(override.partScaleX))?Number(override.partScaleX):1;
-   const partScaleY=Number.isFinite(Number(override.partScaleY))?Number(override.partScaleY):1;
-   ctx.scale(partScaleX,partScaleY);
+   const weapon=part.weaponId?(bundle.data.weapons||[]).find(w=>w.id===part.weaponId):null;
+   if(weapon){
+    const o=weapon.offset||{};
+    ctx.translate((Number(o.x)||0)*scale,(Number(o.y)||0)*scale);
+    ctx.rotate((Number(o.rotationDeg)||0)*Math.PI/180);
+    ctx.scale(Number.isFinite(Number(o.scaleX))?Number(o.scaleX):1,Number.isFinite(Number(o.scaleY))?Number(o.scaleY):1);
+   }else{
+    const override=bundle.data.boneOverrides?.[part.boneId]||{};
+    const partScaleX=Number.isFinite(Number(override.partScaleX))?Number(override.partScaleX):1;
+    const partScaleY=Number.isFinite(Number(override.partScaleY))?Number(override.partScaleY):1;
+    ctx.scale(partScaleX,partScaleY);
+   }
    ctx.drawImage(img,bounds.x*scale,bounds.y*scale,bounds.width*scale,bounds.height*scale);
    ctx.restore();
   }

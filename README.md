@@ -72,3 +72,8 @@ Added the rig-bound character “佝偻哥布林 · 破牙” to the character w
 ## V13.4 elbow overlap refinement
 
 - Set the left elbow pivot to 82 px from the upper-arm pivot, matching the upper-arm artwork's endpoint; extended the forearm's proximal cap and its SVG bounds to guarantee overlap during idle and movement poses.
+
+
+## V13.5 — Goblin weapon sets
+
+The hunched goblin now has four selectable right-hand weapons: chipped dagger, elm club, cracked short spear, and notched hand axe. Each weapon is a separate SVG part attached to `hand_r`, with the hand rendered over the grip. The character includes four weapon-specific motion clips per weapon (idle, walk, run, and attack). Select a weapon in the preview header; the character-motion list filters to that weapon's clips. All changes are local to this GitHub editor bundle and are not uploaded to the asset server.
