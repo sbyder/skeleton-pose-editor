@@ -2,13 +2,31 @@
 'use strict';
 const imageCache=new Map();
 function getSvgImage(svg,onReady){
- let img=imageCache.get(svg);
+ // SVG assets are authored in a 210x240 viewBox but omit width/height.
+ // Without explicit intrinsic dimensions browsers use a 300x150 viewport.
+ // drawImage then stretches that mismatched viewport into the part bounds,
+ // compressing every body segment horizontally. Match intrinsic dimensions
+ // to the SVG viewBox before rasterizing so the artwork keeps its proportions.
+ const root=svg.match(/<svg\\b([^>]*)>/i);
+ let normalized=svg;
+ if(root){
+  const attrs=root[1];
+  const vb=attrs.match(/\\bviewBox\\s*=\\s*(["'])(.*?)\\1/i);
+  if(vb){
+   const values=vb[2].trim().split(/[\\s,]+/).map(Number);
+   if(values.length===4 && Number.isFinite(values[2]) && Number.isFinite(values[3]) && values[2]>0 && values[3]>0){
+    const cleanAttrs=attrs.replace(/\\s+(?:width|height)\\s*=\\s*(?:"[^"]*"|'[^']*'|[^\\s>]+)/gi,'');
+    normalized=svg.replace(root[0],'<svg'+cleanAttrs+' width="'+values[2]+'" height="'+values[3]+'">');
+   }
+  }
+ }
+ let img=imageCache.get(normalized);
  if(img)return img;
  img=new Image();
  img.onload=()=>{if(onReady)onReady()};
  img.onerror=()=>console.warn('角色 SVG 加载失败');
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
- imageCache.set(svg,img);
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(normalized);
+ imageCache.set(normalized,img);
  return img;
 }
 function partBounds(part,svg){
