@@ -1198,4 +1198,1307 @@ window.EDITOR_CHARACTER_BUNDLES = [
       "parts/hand_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-100 -115 210 240\"><defs><linearGradient id=\"bark\" x1=\"0%\" x2=\"100%\" y1=\"0%\" y2=\"65%\"><stop stop-color=\"#c6a66c\"/><stop offset=\".4\" stop-color=\"#8e7049\"/><stop offset=\"1\" stop-color=\"#414335\"/></linearGradient><linearGradient id=\"moss\" x1=\"0%\" x2=\"100%\" y1=\"0%\" y2=\"65%\"><stop stop-color=\"#c0c58a\"/><stop offset=\".38\" stop-color=\"#748d59\"/><stop offset=\"1\" stop-color=\"#31463a\"/></linearGradient></defs><path d=\"M-10 -7Q0 -12 10 -5L14 8 12 17 5 16 2 23 -5 19 -9 23 -14 15 -17 4Z\" fill=\"url(#bark)\" stroke=\"#17221f\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-10 8L-8 17M-2 8L-1 18M6 7L8 15\" fill=\"none\" stroke=\"#3e4030\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
     }
   }
+,
+{
+  "format": "rpg-character-bundle-v1",
+  "serverAsset": {
+    "id": "hunched_goblin_bentback",
+    "version": 1,
+    "state": "pending_review",
+    "name": "佝偻哥布林 · 破牙",
+    "character_id": "31f428ce-ab85-4589-ae29-43a33550a426",
+    "rig_id": "humanoid_biped_3q_right",
+    "rig_version": 2
+  },
+  "rig": {
+    "assetType": "rig_template",
+    "id": "humanoid_biped_3q_right",
+    "schemaVersion": "1.0.0",
+    "version": "2.0.0",
+    "name": "通用双足人形 / 右前3/4（腕关节版）",
+    "view": {
+      "id": "three_quarter_right"
+    },
+    "boneSpace": "parent_local_pivot_origin",
+    "coordinateSystem": {
+      "unit": "px",
+      "xAxis": "right",
+      "yAxis": "down",
+      "rotationDirection": "clockwise",
+      "angleUnit": "degrees"
+    },
+    "bones": [
+      {
+        "id": "root",
+        "parentId": null,
+        "role": "root",
+        "bindOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "lengthPx": 0,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -180,
+          180
+        ]
+      },
+      {
+        "id": "pelvis",
+        "parentId": "root",
+        "role": "pelvis",
+        "bindOffset": {
+          "x": 0,
+          "y": -200
+        },
+        "lengthPx": 36,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -25,
+          25
+        ]
+      },
+      {
+        "id": "spine_lower",
+        "parentId": "pelvis",
+        "role": "spine_lower",
+        "bindOffset": {
+          "x": 0,
+          "y": -34
+        },
+        "lengthPx": 57,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -25,
+          25
+        ]
+      },
+      {
+        "id": "chest",
+        "parentId": "spine_lower",
+        "role": "chest",
+        "bindOffset": {
+          "x": 0,
+          "y": -64
+        },
+        "lengthPx": 66,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -25,
+          25
+        ]
+      },
+      {
+        "id": "neck",
+        "parentId": "chest",
+        "role": "neck",
+        "bindOffset": {
+          "x": 0,
+          "y": -60
+        },
+        "lengthPx": 19,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -30,
+          30
+        ]
+      },
+      {
+        "id": "head",
+        "parentId": "neck",
+        "role": "head",
+        "bindOffset": {
+          "x": 3,
+          "y": -24
+        },
+        "lengthPx": 45,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -45,
+          45
+        ]
+      },
+      {
+        "id": "shoulder_l",
+        "parentId": "chest",
+        "role": "shoulder_left",
+        "bindOffset": {
+          "x": -36,
+          "y": -47
+        },
+        "lengthPx": 24,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -35,
+          35
+        ]
+      },
+      {
+        "id": "upper_arm_l",
+        "parentId": "shoulder_l",
+        "role": "upper_arm_left",
+        "bindOffset": {
+          "x": -17,
+          "y": 9
+        },
+        "lengthPx": 72,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -110,
+          145
+        ]
+      },
+      {
+        "id": "forearm_l",
+        "parentId": "upper_arm_l",
+        "role": "forearm_left",
+        "bindOffset": {
+          "x": -29,
+          "y": 65
+        },
+        "lengthPx": 65,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -145,
+          10
+        ]
+      },
+      {
+        "id": "wrist_l",
+        "parentId": "forearm_l",
+        "role": "wrist_left",
+        "bindOffset": {
+          "x": -20,
+          "y": 46
+        },
+        "lengthPx": 18,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -55,
+          55
+        ]
+      },
+      {
+        "id": "hand_l",
+        "parentId": "wrist_l",
+        "role": "hand_left",
+        "bindOffset": {
+          "x": -2,
+          "y": 18
+        },
+        "lengthPx": 16,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -25,
+          25
+        ]
+      },
+      {
+        "id": "shoulder_r",
+        "parentId": "chest",
+        "role": "shoulder_right",
+        "bindOffset": {
+          "x": 37,
+          "y": -48
+        },
+        "lengthPx": 24,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -35,
+          35
+        ]
+      },
+      {
+        "id": "upper_arm_r",
+        "parentId": "shoulder_r",
+        "role": "upper_arm_right",
+        "bindOffset": {
+          "x": 17,
+          "y": 9
+        },
+        "lengthPx": 72,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -110,
+          145
+        ]
+      },
+      {
+        "id": "forearm_r",
+        "parentId": "upper_arm_r",
+        "role": "forearm_right",
+        "bindOffset": {
+          "x": 29,
+          "y": 65
+        },
+        "lengthPx": 65,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -145,
+          10
+        ]
+      },
+      {
+        "id": "wrist_r",
+        "parentId": "forearm_r",
+        "role": "wrist_right",
+        "bindOffset": {
+          "x": 20,
+          "y": 46
+        },
+        "lengthPx": 18,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -55,
+          55
+        ]
+      },
+      {
+        "id": "hand_r",
+        "parentId": "wrist_r",
+        "role": "hand_right",
+        "bindOffset": {
+          "x": 2,
+          "y": 18
+        },
+        "lengthPx": 16,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -25,
+          25
+        ]
+      },
+      {
+        "id": "thigh_l",
+        "parentId": "pelvis",
+        "role": "thigh_left",
+        "bindOffset": {
+          "x": -23,
+          "y": 8
+        },
+        "lengthPx": 102,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -85,
+          90
+        ]
+      },
+      {
+        "id": "shin_l",
+        "parentId": "thigh_l",
+        "role": "shin_left",
+        "bindOffset": {
+          "x": -8,
+          "y": 102
+        },
+        "lengthPx": 101,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -10,
+          145
+        ]
+      },
+      {
+        "id": "foot_l",
+        "parentId": "shin_l",
+        "role": "foot_left",
+        "bindOffset": {
+          "x": -1,
+          "y": 101
+        },
+        "lengthPx": 33,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -50,
+          55
+        ]
+      },
+      {
+        "id": "toe_l",
+        "parentId": "foot_l",
+        "role": "toe_left",
+        "bindOffset": {
+          "x": -3,
+          "y": 20
+        },
+        "lengthPx": 22,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -35,
+          35
+        ]
+      },
+      {
+        "id": "thigh_r",
+        "parentId": "pelvis",
+        "role": "thigh_right",
+        "bindOffset": {
+          "x": 23,
+          "y": 8
+        },
+        "lengthPx": 102,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -85,
+          90
+        ]
+      },
+      {
+        "id": "shin_r",
+        "parentId": "thigh_r",
+        "role": "shin_right",
+        "bindOffset": {
+          "x": 8,
+          "y": 102
+        },
+        "lengthPx": 101,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -10,
+          145
+        ]
+      },
+      {
+        "id": "foot_r",
+        "parentId": "shin_r",
+        "role": "foot_right",
+        "bindOffset": {
+          "x": 1,
+          "y": 101
+        },
+        "lengthPx": 33,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -50,
+          55
+        ]
+      },
+      {
+        "id": "toe_r",
+        "parentId": "foot_r",
+        "role": "toe_right",
+        "bindOffset": {
+          "x": 3,
+          "y": 20
+        },
+        "lengthPx": 22,
+        "defaultRotationDeg": 0,
+        "rotationLimitsDeg": [
+          -35,
+          35
+        ]
+      }
+    ]
+  },
+  "data": {
+    "assetType": "character_skin",
+    "schemaVersion": "1.0.0",
+    "id": "hunched_goblin_bentback",
+    "name": "佝偻哥布林 · 破牙",
+    "rig": {
+      "id": "humanoid_biped_3q_right",
+      "version": 2
+    },
+    "viewId": "three_quarter_right",
+    "coordinateSpace": "bone_local",
+    "referenceCanvas": {
+      "width": 600,
+      "height": 600
+    },
+    "bindPose": {
+      "root": {
+        "restOffset": [
+          0,
+          0
+        ],
+        "referencePivot": {
+          "x": 300,
+          "y": 500
+        },
+        "rotationDeg": 0
+      },
+      "pelvis": {
+        "restOffset": [
+          0,
+          -200
+        ],
+        "referencePivot": {
+          "x": 300,
+          "y": 335
+        },
+        "rotationDeg": 0
+      },
+      "spine_lower": {
+        "restOffset": [
+          0,
+          -34
+        ],
+        "referencePivot": {
+          "x": 300,
+          "y": 311
+        },
+        "rotationDeg": 0
+      },
+      "chest": {
+        "restOffset": [
+          0,
+          -64
+        ],
+        "referencePivot": {
+          "x": 313.782,
+          "y": 262.937
+        },
+        "rotationDeg": 0
+      },
+      "neck": {
+        "restOffset": [
+          0,
+          -60
+        ],
+        "referencePivot": {
+          "x": 346.42,
+          "y": 252.04
+        },
+        "rotationDeg": 0
+      },
+      "head": {
+        "restOffset": [
+          3,
+          -24
+        ],
+        "referencePivot": {
+          "x": 371.545,
+          "y": 259.022
+        },
+        "rotationDeg": 0
+      },
+      "shoulder_l": {
+        "restOffset": [
+          -36,
+          -47
+        ],
+        "referencePivot": {
+          "x": 289.663,
+          "y": 255.302
+        },
+        "rotationDeg": 0
+      },
+      "upper_arm_l": {
+        "restOffset": [
+          -17,
+          9
+        ],
+        "referencePivot": {
+          "x": 278.639,
+          "y": 257.847
+        },
+        "rotationDeg": 0
+      },
+      "forearm_l": {
+        "restOffset": [
+          -29,
+          65
+        ],
+        "referencePivot": {
+          "x": 239.793,
+          "y": 350.015
+        },
+        "rotationDeg": 0
+      },
+      "wrist_l": {
+        "restOffset": [
+          -20,
+          46
+        ],
+        "referencePivot": {
+          "x": 205.878,
+          "y": 404.29
+        },
+        "rotationDeg": 0
+      },
+      "hand_l": {
+        "restOffset": [
+          -2,
+          18
+        ],
+        "referencePivot": {
+          "x": 195.28,
+          "y": 421.251
+        },
+        "rotationDeg": 0
+      },
+      "shoulder_r": {
+        "restOffset": [
+          37,
+          -48
+        ],
+        "referencePivot": {
+          "x": 357.746,
+          "y": 260.269
+        },
+        "rotationDeg": 0
+      },
+      "upper_arm_r": {
+        "restOffset": [
+          17,
+          9
+        ],
+        "referencePivot": {
+          "x": 364.861,
+          "y": 276.682
+        },
+        "rotationDeg": 0
+      },
+      "forearm_r": {
+        "restOffset": [
+          29,
+          65
+        ],
+        "referencePivot": {
+          "x": 330.34,
+          "y": 348.014
+        },
+        "rotationDeg": 0
+      },
+      "wrist_r": {
+        "restOffset": [
+          20,
+          46
+        ],
+        "referencePivot": {
+          "x": 314.057,
+          "y": 404.254
+        },
+        "rotationDeg": 0
+      },
+      "hand_r": {
+        "restOffset": [
+          2,
+          18
+        ],
+        "referencePivot": {
+          "x": 306.836,
+          "y": 422.932
+        },
+        "rotationDeg": 0
+      },
+      "thigh_l": {
+        "restOffset": [
+          -23,
+          8
+        ],
+        "referencePivot": {
+          "x": 279,
+          "y": 340
+        },
+        "rotationDeg": 0
+      },
+      "shin_l": {
+        "restOffset": [
+          -8,
+          102
+        ],
+        "referencePivot": {
+          "x": 278.825,
+          "y": 418.313
+        },
+        "rotationDeg": 0
+      },
+      "foot_l": {
+        "restOffset": [
+          -1,
+          101
+        ],
+        "referencePivot": {
+          "x": 272.955,
+          "y": 492.107
+        },
+        "rotationDeg": 0
+      },
+      "toe_l": {
+        "restOffset": [
+          -3,
+          20
+        ],
+        "referencePivot": {
+          "x": 269.121,
+          "y": 507.928
+        },
+        "rotationDeg": 0
+      },
+      "thigh_r": {
+        "restOffset": [
+          23,
+          8
+        ],
+        "referencePivot": {
+          "x": 321,
+          "y": 340
+        },
+        "rotationDeg": 0
+      },
+      "shin_r": {
+        "restOffset": [
+          8,
+          102
+        ],
+        "referencePivot": {
+          "x": 321.175,
+          "y": 418.313
+        },
+        "rotationDeg": 0
+      },
+      "foot_r": {
+        "restOffset": [
+          1,
+          101
+        ],
+        "referencePivot": {
+          "x": 327.045,
+          "y": 492.107
+        },
+        "rotationDeg": 0
+      },
+      "toe_r": {
+        "restOffset": [
+          3,
+          20
+        ],
+        "referencePivot": {
+          "x": 330.879,
+          "y": 507.928
+        },
+        "rotationDeg": 0
+      }
+    },
+    "parts": [
+      {
+        "id": "thigh_r",
+        "boneId": "thigh_r",
+        "asset": "parts/thigh_r.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -40,
+          "y": -14,
+          "width": 80,
+          "height": 112
+        },
+        "zIndex": 0,
+        "slot": "thigh_r",
+        "description": "哥布林 thigh_r",
+        "pivotReference": {
+          "x": 321,
+          "y": 340
+        },
+        "pathCount": 6
+      },
+      {
+        "id": "shin_r",
+        "boneId": "shin_r",
+        "asset": "parts/shin_r.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -34,
+          "y": -10,
+          "width": 68,
+          "height": 100
+        },
+        "zIndex": 10,
+        "slot": "shin_r",
+        "description": "哥布林 shin_r",
+        "pivotReference": {
+          "x": 321.175,
+          "y": 418.313
+        },
+        "pathCount": 5
+      },
+      {
+        "id": "foot_r",
+        "boneId": "foot_r",
+        "asset": "parts/foot_r.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -34,
+          "y": -10,
+          "width": 82,
+          "height": 54
+        },
+        "zIndex": 20,
+        "slot": "foot_r",
+        "description": "哥布林 foot_r",
+        "pivotReference": {
+          "x": 327.045,
+          "y": 492.107
+        },
+        "pathCount": 4
+      },
+      {
+        "id": "toe_r",
+        "boneId": "toe_r",
+        "asset": "parts/toe_r.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -24,
+          "y": -8,
+          "width": 62,
+          "height": 42
+        },
+        "zIndex": 30,
+        "slot": "toe_r",
+        "description": "哥布林 toe_r",
+        "pivotReference": {
+          "x": 330.879,
+          "y": 507.928
+        },
+        "pathCount": 3
+      },
+      {
+        "id": "shoulder_r",
+        "boneId": "shoulder_r",
+        "asset": "parts/shoulder_r.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -40,
+          "y": -42,
+          "width": 82,
+          "height": 88
+        },
+        "zIndex": 40,
+        "slot": "shoulder_r",
+        "description": "哥布林 shoulder_r",
+        "pivotReference": {
+          "x": 357.746,
+          "y": 260.269
+        },
+        "pathCount": 5
+      },
+      {
+        "id": "upper_arm_r",
+        "boneId": "upper_arm_r",
+        "asset": "parts/upper_arm_r.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -30,
+          "y": -10,
+          "width": 60,
+          "height": 94
+        },
+        "zIndex": 50,
+        "slot": "upper_arm_r",
+        "description": "哥布林 upper_arm_r",
+        "pivotReference": {
+          "x": 364.861,
+          "y": 276.682
+        },
+        "pathCount": 5
+      },
+      {
+        "id": "forearm_r",
+        "boneId": "forearm_r",
+        "asset": "parts/forearm_r.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -34,
+          "y": -10,
+          "width": 68,
+          "height": 116
+        },
+        "zIndex": 60,
+        "slot": "forearm_r",
+        "description": "哥布林 forearm_r",
+        "pivotReference": {
+          "x": 330.34,
+          "y": 348.014
+        },
+        "pathCount": 5
+      },
+      {
+        "id": "wrist_r",
+        "boneId": "wrist_r",
+        "asset": "parts/wrist_r.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -22,
+          "y": -8,
+          "width": 44,
+          "height": 42
+        },
+        "zIndex": 70,
+        "slot": "wrist_r",
+        "description": "哥布林 wrist_r",
+        "pivotReference": {
+          "x": 314.057,
+          "y": 404.254
+        },
+        "pathCount": 3
+      },
+      {
+        "id": "hand_r",
+        "boneId": "hand_r",
+        "asset": "parts/hand_r.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -34,
+          "y": -22,
+          "width": 72,
+          "height": 92
+        },
+        "zIndex": 80,
+        "slot": "hand_r",
+        "description": "哥布林 hand_r",
+        "pivotReference": {
+          "x": 306.836,
+          "y": 422.932
+        },
+        "pathCount": 5
+      },
+      {
+        "id": "thigh_l",
+        "boneId": "thigh_l",
+        "asset": "parts/thigh_l.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -40,
+          "y": -14,
+          "width": 80,
+          "height": 112
+        },
+        "zIndex": 90,
+        "slot": "thigh_l",
+        "description": "哥布林 thigh_l",
+        "pivotReference": {
+          "x": 279,
+          "y": 340
+        },
+        "pathCount": 6
+      },
+      {
+        "id": "shin_l",
+        "boneId": "shin_l",
+        "asset": "parts/shin_l.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -34,
+          "y": -10,
+          "width": 68,
+          "height": 100
+        },
+        "zIndex": 100,
+        "slot": "shin_l",
+        "description": "哥布林 shin_l",
+        "pivotReference": {
+          "x": 278.825,
+          "y": 418.313
+        },
+        "pathCount": 5
+      },
+      {
+        "id": "foot_l",
+        "boneId": "foot_l",
+        "asset": "parts/foot_l.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -34,
+          "y": -10,
+          "width": 82,
+          "height": 54
+        },
+        "zIndex": 110,
+        "slot": "foot_l",
+        "description": "哥布林 foot_l",
+        "pivotReference": {
+          "x": 272.955,
+          "y": 492.107
+        },
+        "pathCount": 4
+      },
+      {
+        "id": "toe_l",
+        "boneId": "toe_l",
+        "asset": "parts/toe_l.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -24,
+          "y": -8,
+          "width": 62,
+          "height": 42
+        },
+        "zIndex": 120,
+        "slot": "toe_l",
+        "description": "哥布林 toe_l",
+        "pivotReference": {
+          "x": 269.121,
+          "y": 507.928
+        },
+        "pathCount": 3
+      },
+      {
+        "id": "pelvis",
+        "boneId": "pelvis",
+        "asset": "parts/pelvis.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -70,
+          "y": -42,
+          "width": 140,
+          "height": 112
+        },
+        "zIndex": 130,
+        "slot": "pelvis",
+        "description": "哥布林 pelvis",
+        "pivotReference": {
+          "x": 300,
+          "y": 335
+        },
+        "pathCount": 5
+      },
+      {
+        "id": "spine_lower",
+        "boneId": "spine_lower",
+        "asset": "parts/spine_lower.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -62,
+          "y": -112,
+          "width": 124,
+          "height": 132
+        },
+        "zIndex": 140,
+        "slot": "spine_lower",
+        "description": "哥布林 spine_lower",
+        "pivotReference": {
+          "x": 300,
+          "y": 311
+        },
+        "pathCount": 5
+      },
+      {
+        "id": "chest",
+        "boneId": "chest",
+        "asset": "parts/chest.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -82,
+          "y": -116,
+          "width": 164,
+          "height": 158
+        },
+        "zIndex": 150,
+        "slot": "chest",
+        "description": "哥布林 chest",
+        "pivotReference": {
+          "x": 313.782,
+          "y": 262.937
+        },
+        "pathCount": 9
+      },
+      {
+        "id": "neck",
+        "boneId": "neck",
+        "asset": "parts/neck.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -38,
+          "y": -58,
+          "width": 76,
+          "height": 80
+        },
+        "zIndex": 160,
+        "slot": "neck",
+        "description": "哥布林 neck",
+        "pivotReference": {
+          "x": 346.42,
+          "y": 252.04
+        },
+        "pathCount": 3
+      },
+      {
+        "id": "head",
+        "boneId": "head",
+        "asset": "parts/head.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -100,
+          "y": -105,
+          "width": 200,
+          "height": 178
+        },
+        "zIndex": 170,
+        "slot": "head",
+        "description": "哥布林 head",
+        "pivotReference": {
+          "x": 371.545,
+          "y": 259.022
+        },
+        "pathCount": 18
+      },
+      {
+        "id": "shoulder_l",
+        "boneId": "shoulder_l",
+        "asset": "parts/shoulder_l.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -40,
+          "y": -42,
+          "width": 82,
+          "height": 88
+        },
+        "zIndex": 180,
+        "slot": "shoulder_l",
+        "description": "哥布林 shoulder_l",
+        "pivotReference": {
+          "x": 289.663,
+          "y": 255.302
+        },
+        "pathCount": 4
+      },
+      {
+        "id": "upper_arm_l",
+        "boneId": "upper_arm_l",
+        "asset": "parts/upper_arm_l.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -30,
+          "y": -10,
+          "width": 60,
+          "height": 94
+        },
+        "zIndex": 190,
+        "slot": "upper_arm_l",
+        "description": "哥布林 upper_arm_l",
+        "pivotReference": {
+          "x": 278.639,
+          "y": 257.847
+        },
+        "pathCount": 5
+      },
+      {
+        "id": "forearm_l",
+        "boneId": "forearm_l",
+        "asset": "parts/forearm_l.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -34,
+          "y": -10,
+          "width": 68,
+          "height": 116
+        },
+        "zIndex": 200,
+        "slot": "forearm_l",
+        "description": "哥布林 forearm_l",
+        "pivotReference": {
+          "x": 239.793,
+          "y": 350.015
+        },
+        "pathCount": 5
+      },
+      {
+        "id": "wrist_l",
+        "boneId": "wrist_l",
+        "asset": "parts/wrist_l.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -22,
+          "y": -8,
+          "width": 44,
+          "height": 42
+        },
+        "zIndex": 210,
+        "slot": "wrist_l",
+        "description": "哥布林 wrist_l",
+        "pivotReference": {
+          "x": 205.878,
+          "y": 404.29
+        },
+        "pathCount": 3
+      },
+      {
+        "id": "hand_l",
+        "boneId": "hand_l",
+        "asset": "parts/hand_l.svg",
+        "coordinateSpace": "bone_local",
+        "bounds": {
+          "x": -34,
+          "y": -22,
+          "width": 72,
+          "height": 92
+        },
+        "zIndex": 220,
+        "slot": "hand_l",
+        "description": "哥布林 hand_l",
+        "pivotReference": {
+          "x": 195.28,
+          "y": 421.251
+        },
+        "pathCount": 5
+      }
+    ],
+    "drawOrder": [
+      "thigh_r",
+      "shin_r",
+      "foot_r",
+      "toe_r",
+      "shoulder_r",
+      "upper_arm_r",
+      "forearm_r",
+      "wrist_r",
+      "hand_r",
+      "thigh_l",
+      "shin_l",
+      "foot_l",
+      "toe_l",
+      "pelvis",
+      "spine_lower",
+      "chest",
+      "neck",
+      "head",
+      "shoulder_l",
+      "upper_arm_l",
+      "forearm_l",
+      "wrist_l",
+      "hand_l"
+    ],
+    "appearance": {
+      "style": "手绘感粗粝哥布林",
+      "palette": [
+        "#1e2920",
+        "#879b53",
+        "#61783f",
+        "#a87648",
+        "#765034",
+        "#eee0b4",
+        "#e6c46d"
+      ],
+      "notes": "右前3/4视角；橄榄绿皮肤、巨大前倾脑袋、长尖耳与獠牙、隆起驼背、长臂短腿、破旧皮甲和爪状手。厚墨色轮廓、粗粝色块与局部暖色高光。"
+    },
+    "boneOverrides": {
+      "pelvis": {
+        "offsetY": 35
+      },
+      "spine_lower": {
+        "offsetY": 10,
+        "rotationDeg": 16
+      },
+      "chest": {
+        "offsetY": 14,
+        "rotationDeg": 20
+      },
+      "neck": {
+        "offsetX": 20,
+        "offsetY": 32,
+        "rotationDeg": 12
+      },
+      "head": {
+        "offsetX": 19,
+        "offsetY": 10,
+        "rotationDeg": -42
+      },
+      "shoulder_l": {
+        "offsetX": 12,
+        "offsetY": 55,
+        "rotationDeg": -4
+      },
+      "upper_arm_l": {
+        "offsetX": 9,
+        "offsetY": -1,
+        "rotationDeg": -8
+      },
+      "forearm_l": {
+        "offsetX": 31,
+        "offsetY": 35,
+        "rotationDeg": 8
+      },
+      "wrist_l": {
+        "offsetX": 20,
+        "offsetY": 18
+      },
+      "hand_l": {
+        "offsetX": 2,
+        "offsetY": 2
+      },
+      "shoulder_r": {
+        "offsetX": -3,
+        "offsetY": 20,
+        "rotationDeg": 4
+      },
+      "upper_arm_r": {
+        "offsetX": -1,
+        "offsetY": -1,
+        "rotationDeg": -4
+      },
+      "forearm_r": {
+        "offsetX": -15,
+        "offsetY": 13,
+        "rotationDeg": -12
+      },
+      "wrist_r": {
+        "offsetX": -12,
+        "offsetY": 12
+      },
+      "hand_r": {
+        "offsetX": -1,
+        "offsetY": 2
+      },
+      "thigh_l": {
+        "offsetX": 2,
+        "offsetY": -3,
+        "rotationDeg": -5
+      },
+      "shin_l": {
+        "offsetX": 1,
+        "offsetY": -24,
+        "rotationDeg": 8
+      },
+      "foot_l": {
+        "offsetX": -1,
+        "offsetY": -27
+      },
+      "toe_l": {
+        "offsetY": -4
+      },
+      "thigh_r": {
+        "offsetX": -2,
+        "offsetY": -3,
+        "rotationDeg": 5
+      },
+      "shin_r": {
+        "offsetX": -1,
+        "offsetY": -24,
+        "rotationDeg": -8
+      },
+      "foot_r": {
+        "offsetX": 1,
+        "offsetY": -27
+      },
+      "toe_r": {
+        "offsetY": -4
+      }
+    }
+  },
+  "files": {
+    "parts/thigh_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-40 -14 80 112\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-20 -7Q-31 7 -25 30L-17 69Q-19 91 -5 98Q11 104 21 88L24 57Q31 24 17 -5Q0 -16 -20 -7Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n<path d=\"M-15 4Q-23 24 -12 48L-5 76Q3 84 12 72L15 43Q20 17 8 0Z\" fill=\"#8a9a50\" opacity=\".9\"/>\n<path d=\"M-23 28Q-7 17 20 30L17 45Q-2 53 -18 44Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"2.5\"/>\n<path d=\"M-16 31L10 41M-10 25L15 35\" stroke=\"#c39a60\" stroke-width=\"2\" opacity=\".8\"/>\n<path d=\"M-10 60Q-1 67 12 59M-8 76L5 83\" fill=\"none\" stroke=\"#405535\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<path d=\"M-25 12L-18 17M19 9L24 15\" stroke=\"#c0bd79\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+    "parts/thigh_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-40 -14 80 112\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-20 -7Q-31 7 -25 30L-17 69Q-19 91 -5 98Q11 104 21 88L24 57Q31 24 17 -5Q0 -16 -20 -7Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n<path d=\"M-15 4Q-23 24 -12 48L-5 76Q3 84 12 72L15 43Q20 17 8 0Z\" fill=\"#a1ad61\" opacity=\".9\"/>\n<path d=\"M-23 28Q-7 17 20 30L17 45Q-2 53 -18 44Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"2.5\"/>\n<path d=\"M-16 31L10 41M-10 25L15 35\" stroke=\"#c39a60\" stroke-width=\"2\" opacity=\".8\"/>\n<path d=\"M-10 60Q-1 67 12 59M-8 76L5 83\" fill=\"none\" stroke=\"#405535\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<path d=\"M-25 12L-18 17M19 9L24 15\" stroke=\"#c0bd79\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+    "parts/shin_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -10 68 100\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-15 -6Q-26 5 -20 26L-14 65Q-20 83 -8 91Q6 98 17 82L18 54Q24 18 12 -5Q-1 -13 -15 -6Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-9 5Q-16 27 -6 51L-4 77Q5 81 10 65L13 36Q16 13 5 2Z\" fill=\"#8f9e54\"/>\n<path d=\"M-18 30Q-2 22 18 32L16 43Q-2 49 -16 42Z\" fill=\"url(#cloth)\" stroke=\"#1e2920\" stroke-width=\"2.2\"/>\n<path d=\"M-13 34L12 41M-15 40L8 46\" stroke=\"#d0b17a\" stroke-width=\"2\"/>\n<path d=\"M-5 56L5 61M-6 68L5 73\" stroke=\"#405333\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+    "parts/shin_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -10 68 100\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-15 -6Q-26 5 -20 26L-14 65Q-20 83 -8 91Q6 98 17 82L18 54Q24 18 12 -5Q-1 -13 -15 -6Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-9 5Q-16 27 -6 51L-4 77Q5 81 10 65L13 36Q16 13 5 2Z\" fill=\"#a5b265\"/>\n<path d=\"M-18 30Q-2 22 18 32L16 43Q-2 49 -16 42Z\" fill=\"url(#cloth)\" stroke=\"#1e2920\" stroke-width=\"2.2\"/>\n<path d=\"M-13 34L12 41M-15 40L8 46\" stroke=\"#d0b17a\" stroke-width=\"2\"/>\n<path d=\"M-5 56L5 61M-6 68L5 73\" stroke=\"#405333\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+    "parts/foot_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -10 82 54\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-13 -6Q2 -13 14 -3L23 12Q35 16 42 25Q46 36 33 41L-11 36Q-27 30 -24 16Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.3\" stroke-linejoin=\"round\"/>\n<path d=\"M-9 2Q8 -5 18 9L33 26Q16 31 -8 22Z\" fill=\"#8b9b51\"/>\n<path d=\"M18 17Q32 16 42 27L36 34L18 31Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"2\"/>\n<path d=\"M-10 28Q6 35 30 31\" fill=\"none\" stroke=\"#c1b477\" stroke-width=\"2.2\"/></svg>",
+    "parts/foot_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -10 82 54\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-13 -6Q2 -13 14 -3L23 12Q35 16 42 25Q46 36 33 41L-11 36Q-27 30 -24 16Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3.3\" stroke-linejoin=\"round\"/>\n<path d=\"M-9 2Q8 -5 18 9L33 26Q16 31 -8 22Z\" fill=\"#a4b264\"/>\n<path d=\"M18 17Q32 16 42 27L36 34L18 31Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"2\"/>\n<path d=\"M-10 28Q6 35 30 31\" fill=\"none\" stroke=\"#c1b477\" stroke-width=\"2.2\"/></svg>",
+    "parts/toe_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -8 62 42\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-13 1Q-3 -8 10 -1L25 8Q31 14 25 22L13 27L-8 20Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M8 10L25 13L30 19L23 23L13 19Z\" fill=\"url(#bone)\" stroke=\"#564d34\" stroke-width=\"1.8\"/>\n<path d=\"M-6 13L1 19M3 9L9 17\" stroke=\"#425335\" stroke-width=\"2\"/></svg>",
+    "parts/toe_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -8 62 42\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-13 1Q-3 -8 10 -1L25 8Q31 14 25 22L13 27L-8 20Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M8 10L25 13L30 19L23 23L13 19Z\" fill=\"url(#bone)\" stroke=\"#564d34\" stroke-width=\"1.8\"/>\n<path d=\"M-6 13L1 19M3 9L9 17\" stroke=\"#425335\" stroke-width=\"2\"/></svg>",
+    "parts/pelvis.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-70 -42 140 112\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-48 -22Q-27 -40 -3 -31Q22 -40 47 -19L42 14Q28 43 5 52L-22 43Q-47 27 -49 3Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n<path d=\"M-47 -10Q-15 -25 40 -8L35 8Q7 20 -35 10Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"3\"/>\n<path d=\"M-44 4L-38 38L-19 30L-10 58L6 38L24 57L39 28L38 2Q7 16 -44 4Z\" fill=\"url(#cloth)\" stroke=\"#1e2920\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M-37 16L-26 39L-18 29L-11 47L-3 28L8 44L17 26L29 37L37 17\" fill=\"none\" stroke=\"#bd9a64\" stroke-width=\"2.4\"/>\n<path d=\"M-13 -15L-7 8L4 7L11 -14Z\" fill=\"#d0b17a\" stroke=\"#4a3b2b\" stroke-width=\"2\"/>\n<circle cx=\"0\" cy=\"-3\" r=\"5\" fill=\"#d8c68f\" stroke=\"#3d3024\" stroke-width=\"2\"/></svg>",
+    "parts/spine_lower.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-62 -112 124 132\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-28 14Q-48 -2 -45 -30Q-39 -67 -10 -90Q14 -105 42 -78L49 -41Q40 -8 22 17Q-4 34 -28 14Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n<path d=\"M-36 -49Q-21 -81 8 -88Q31 -88 42 -64Q17 -66 5 -43Q-12 -27 -31 -17Z\" fill=\"#9eaa5d\" stroke=\"#405437\" stroke-width=\"2.4\"/>\n<path d=\"M-26 -6Q-8 -28 14 -18L28 3L8 23L-18 17Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"2.8\"/>\n<path d=\"M-16 -5L9 -15M-10 6L17 -3M-3 16L22 7\" stroke=\"#c59a60\" stroke-width=\"2.2\"/>\n<path d=\"M-39 -54Q-53 -69 -45 -88Q-29 -101 -10 -93\" fill=\"none\" stroke=\"#c2c47a\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+    "parts/chest.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-82 -116 164 158\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-48 -87Q-30 -111 1 -105Q36 -103 53 -75L58 -38Q54 -8 37 20Q12 43 -22 24Q-55 9 -58 -27Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n<path d=\"M-46 -78Q-29 -91 -9 -83Q-22 -61 -15 -42Q-4 -17 13 -4L-11 25Q-43 6 -52 -25Z\" fill=\"url(#skinDark)\" stroke=\"#405236\" stroke-width=\"2.5\"/>\n<path d=\"M-28 -68Q-9 -82 13 -74L41 -48L34 -15Q11 1 -9 -12L-29 -35Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-19 -68L16 -33L33 -18\" fill=\"none\" stroke=\"#d0a36b\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path d=\"M-2 -48L12 -35L1 -23L-13 -36Z\" fill=\"#d6b67d\" stroke=\"#473727\" stroke-width=\"2.4\"/>\n<path d=\"M-47 -17Q-18 -2 4 -10Q27 -19 48 -4L37 24Q6 43 -22 22Q-40 8 -47 -17Z\" fill=\"#738b49\" opacity=\".9\"/>\n<path d=\"M-35 0Q-8 18 20 8\" fill=\"none\" stroke=\"#354a31\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M-41 -52L-32 -44M34 -61L45 -44M-29 12L-17 21\" stroke=\"#c2c47a\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n<path d=\"M20 22L28 31L35 22\" fill=\"none\" stroke=\"#4c5b35\" stroke-width=\"2.4\"/></svg>",
+    "parts/neck.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-38 -58 76 80\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-20 -36Q-11 -50 8 -42L23 -26L18 11Q9 29 -8 22L-23 7Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.3\" stroke-linejoin=\"round\"/>\n<path d=\"M-15 -27Q-1 -36 11 -23L7 2L-10 9Z\" fill=\"#a2ad62\"/>\n<path d=\"M-20 -5Q-2 5 18 -1M-18 6Q-2 17 13 10\" fill=\"none\" stroke=\"#455737\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>",
+    "parts/head.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-100 -105 200 178\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-47 -48Q-73 -66 -94 -80Q-86 -48 -66 -20L-47 -16Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n<path d=\"M-77 -67L-62 -33L-54 -31Z\" fill=\"#b0b66d\"/>\n<path d=\"M40 -53Q62 -78 88 -93Q84 -56 61 -24L42 -19Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n<path d=\"M70 -73L58 -38L51 -34Z\" fill=\"#b9bd73\"/>\n<path d=\"M-54 -49Q-49 -83 -18 -91Q16 -100 44 -75Q68 -53 65 -17L58 19Q44 53 11 58Q-23 58 -47 34Q-65 9 -61 -20Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"4.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-48 -56Q-27 -87 5 -87Q29 -87 48 -63L33 -48Q4 -59 -18 -39L-43 -30Z\" fill=\"#aab56b\" stroke=\"#4c603a\" stroke-width=\"2.5\"/>\n<path d=\"M-39 -35Q-20 -51 0 -36L-3 -23Q-22 -31 -39 -21Z\" fill=\"#39452d\" stroke=\"#1e2920\" stroke-width=\"2.4\"/>\n<path d=\"M5 -35Q27 -47 47 -27L42 -14Q24 -28 7 -20Z\" fill=\"#39452d\" stroke=\"#1e2920\" stroke-width=\"2.4\"/>\n<path d=\"M-32 -27Q-18 -34 -8 -24L-14 -15Q-26 -15 -32 -27Z\" fill=\"#e6c46d\" stroke=\"#263326\" stroke-width=\"2\"/>\n<ellipse cx=\"-18\" cy=\"-23\" rx=\"3.2\" ry=\"6\" fill=\"#20291f\"/>\n<path d=\"M13 -24Q27 -33 39 -22L34 -13Q22 -15 13 -24Z\" fill=\"#d8b55e\" stroke=\"#263326\" stroke-width=\"2\"/>\n<ellipse cx=\"27\" cy=\"-22\" rx=\"2.7\" ry=\"5.6\" fill=\"#20291f\"/>\n<path d=\"M-1 -22Q13 -32 25 -20L33 -2Q46 8 42 19Q29 28 9 16L1 4Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M11 -15Q19 -21 25 -12L29 2L18 7L9 -2Z\" fill=\"#b6bd73\" opacity=\".8\"/>\n<ellipse cx=\"34\" cy=\"14\" rx=\"4\" ry=\"2.5\" fill=\"#283327\"/>\n<path d=\"M-31 17Q-5 31 22 24Q36 20 43 25Q18 45 -12 39Q-28 33 -31 17Z\" fill=\"#283126\" stroke=\"#1e2920\" stroke-width=\"2.5\"/>\n<path d=\"M-21 22L-18 42Q-8 37 -11 22Z\" fill=\"url(#bone)\" stroke=\"#5b5138\" stroke-width=\"1.6\"/>\n<path d=\"M18 25L25 43Q33 37 29 23Z\" fill=\"url(#bone)\" stroke=\"#5b5138\" stroke-width=\"1.6\"/>\n<path d=\"M-7 47Q5 52 16 45\" fill=\"none\" stroke=\"#435236\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<path d=\"M-49 -5L-39 2L-47 11M-40 4L-31 10M-2 4L-9 10\" fill=\"none\" stroke=\"#4a5a34\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<circle cx=\"-39\" cy=\"20\" r=\"3.2\" fill=\"#c1bd77\"/><circle cx=\"48\" cy=\"-2\" r=\"2.5\" fill=\"#d0c27a\"/>\n<path d=\"M-2 -68L8 -59M-7 -63L0 -54\" stroke=\"#566a3c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>",
+    "parts/shoulder_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-40 -42 82 88\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-25 -15Q-20 -37 3 -34Q29 -32 34 -8L23 22Q5 33 -20 17Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-23 -14Q-9 -28 14 -22L25 -6L7 7L-17 5Z\" fill=\"#b07c4a\" stroke=\"#513c2a\" stroke-width=\"2\"/>\n<path d=\"M-20 7L-29 26L-12 21L-5 32L8 19L24 26L19 8Z\" fill=\"url(#cloth)\" stroke=\"#1e2920\" stroke-width=\"2.6\"/>\n<path d=\"M-15 -8L15 9M-18 0L12 17\" stroke=\"#d0a36b\" stroke-width=\"2.2\"/>\n<path d=\"M-7 -32L-2 -44L5 -32M18 -29L28 -40L25 -23\" fill=\"#758a48\" stroke=\"#1e2920\" stroke-width=\"2.5\"/></svg>",
+    "parts/shoulder_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-40 -42 82 88\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-25 -15Q-20 -37 3 -34Q29 -32 34 -8L23 22Q5 33 -20 17Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-21 -13Q-7 -26 12 -21L24 -5L8 10L-16 5Z\" fill=\"#a9b568\" stroke=\"#455936\" stroke-width=\"2\"/>\n<path d=\"M-14 -22Q-2 -32 12 -21\" fill=\"none\" stroke=\"#d0d28a\" stroke-width=\"2.5\"/>\n<path d=\"M-20 8L-28 26L-12 21L-5 32L8 19L24 26L19 8Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"2.6\"/></svg>",
+    "parts/upper_arm_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 -10 60 94\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-14 -7Q-25 3 -20 23L-13 52Q-17 74 -4 81Q10 84 18 68L17 43Q25 14 11 -7Q-2 -15 -14 -7Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3.3\" stroke-linejoin=\"round\"/>\n<path d=\"M-10 4Q-15 23 -6 45L-2 67Q5 71 11 55L13 31Q16 10 5 0Z\" fill=\"#a6b568\" opacity=\".8\"/>\n<path d=\"M-20 20Q-3 12 19 22L17 32Q-3 39 -17 31Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"2.2\"/>\n<path d=\"M-15 23L14 31M-12 29L12 37\" stroke=\"#d3b37c\" stroke-width=\"2\"/>\n<path d=\"M-8 49L5 55M-7 61L4 66\" stroke=\"#4c5e38\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+    "parts/upper_arm_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-30 -10 60 94\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-14 -7Q-25 3 -20 23L-13 52Q-17 74 -4 81Q10 84 18 68L17 43Q25 14 11 -7Q-2 -15 -14 -7Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.3\" stroke-linejoin=\"round\"/>\n<path d=\"M-10 4Q-15 23 -6 45L-2 67Q5 71 11 55L13 31Q16 10 5 0Z\" fill=\"#81934d\" opacity=\".8\"/>\n<path d=\"M-20 20Q-3 12 19 22L17 32Q-3 39 -17 31Z\" fill=\"url(#cloth)\" stroke=\"#1e2920\" stroke-width=\"2.2\"/>\n<path d=\"M-15 23L14 31M-12 29L12 37\" stroke=\"#d3b37c\" stroke-width=\"2\"/>\n<path d=\"M-8 49L5 55M-7 61L4 66\" stroke=\"#4c5e38\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+    "parts/forearm_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -10 68 116\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-13 -7Q-24 4 -18 26L-11 67Q-17 88 -5 99Q8 104 18 87L16 58Q24 20 9 -7Q-2 -14 -13 -7Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-8 4Q-14 27 -4 58L-2 84Q6 88 11 68L12 42Q16 12 4 1Z\" fill=\"#a8b66a\" opacity=\".8\"/>\n<path d=\"M-18 31Q-1 22 19 34L16 46Q-3 53 -15 43Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"2.2\"/>\n<path d=\"M-13 34L13 43M-11 41L10 49\" stroke=\"#d0b17a\" stroke-width=\"2\"/>\n<path d=\"M-8 66L6 72M-6 80L4 86\" stroke=\"#485c36\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+    "parts/forearm_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -10 68 116\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-13 -7Q-24 4 -18 26L-11 67Q-17 88 -5 99Q8 104 18 87L16 58Q24 20 9 -7Q-2 -14 -13 -7Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-8 4Q-14 27 -4 58L-2 84Q6 88 11 68L12 42Q16 12 4 1Z\" fill=\"#8b9c54\" opacity=\".8\"/>\n<path d=\"M-18 31Q-1 22 19 34L16 46Q-3 53 -15 43Z\" fill=\"url(#cloth)\" stroke=\"#1e2920\" stroke-width=\"2.2\"/>\n<path d=\"M-13 34L13 43M-11 41L10 49\" stroke=\"#d0b17a\" stroke-width=\"2\"/>\n<path d=\"M-8 66L6 72M-6 80L4 86\" stroke=\"#485c36\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+    "parts/wrist_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-22 -8 44 42\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-12 -5Q0 -12 12 -4L14 15Q9 27 0 28Q-12 24 -14 13Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3\"/>\n<path d=\"M-14 5L14 11L11 18L-11 15Z\" fill=\"url(#leather)\" stroke=\"#1e2920\" stroke-width=\"2\"/>\n<path d=\"M-10 7L11 13\" stroke=\"#d6b47a\" stroke-width=\"2\"/></svg>",
+    "parts/wrist_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-22 -8 44 42\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-12 -5Q0 -12 12 -4L14 15Q9 27 0 28Q-12 24 -14 13Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3\"/>\n<path d=\"M-14 5L14 11L11 18L-11 15Z\" fill=\"url(#cloth)\" stroke=\"#1e2920\" stroke-width=\"2\"/>\n<path d=\"M-10 7L11 13\" stroke=\"#c9a66c\" stroke-width=\"2\"/></svg>",
+    "parts/hand_r.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -22 72 92\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-17 -7Q-5 -17 9 -9L20 4L17 20L9 28L-9 25L-20 12Z\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-11 2Q0 -7 10 2L9 16L-7 17Z\" fill=\"#a7b466\" opacity=\".8\"/>\n<path d=\"M-16 4L-27 17Q-29 25 -21 28L-10 20M13 4L24 13Q31 22 23 26L12 19\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/>\n<path d=\"M-10 20L-13 52Q-9 62 -3 51L1 24M0 23L1 57Q7 65 10 54L8 22M10 19L15 49Q22 56 22 43L17 15\" fill=\"url(#skin)\" stroke=\"#1e2920\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<path d=\"M-13 50L-8 43L-4 53L-9 60Z M2 56L6 47L11 57L6 66Z M17 45L20 37L25 46L20 53Z\" fill=\"url(#bone)\" stroke=\"#554a32\" stroke-width=\"1.4\"/></svg>",
+    "parts/hand_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-34 -22 72 92\"><defs>\n<linearGradient id=\"skin\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"80%\"><stop offset=\"0\" stop-color=\"#b6bf76\"/><stop offset=\".35\" stop-color=\"#879b53\"/><stop offset=\".72\" stop-color=\"#61783f\"/><stop offset=\"1\" stop-color=\"#394c32\"/></linearGradient>\n<linearGradient id=\"skinDark\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#82934e\"/><stop offset=\"1\" stop-color=\"#34462f\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#a87648\"/><stop offset=\".5\" stop-color=\"#765034\"/><stop offset=\"1\" stop-color=\"#493727\"/></linearGradient>\n<linearGradient id=\"cloth\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#9c794a\"/><stop offset=\".55\" stop-color=\"#66503a\"/><stop offset=\"1\" stop-color=\"#3d392d\"/></linearGradient>\n<linearGradient id=\"bone\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0\" stop-color=\"#eee0b4\"/><stop offset=\"1\" stop-color=\"#a9986b\"/></linearGradient>\n</defs>\n<path d=\"M-17 -7Q-5 -17 9 -9L20 4L17 20L9 28L-9 25L-20 12Z\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-11 2Q0 -7 10 2L9 16L-7 17Z\" fill=\"#8b9c54\" opacity=\".8\"/>\n<path d=\"M-16 4L-27 17Q-29 25 -21 28L-10 20M13 4L24 13Q31 22 23 26L12 19\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/>\n<path d=\"M-10 20L-13 52Q-9 62 -3 51L1 24M0 23L1 57Q7 65 10 54L8 22M10 19L15 49Q22 56 22 43L17 15\" fill=\"url(#skinDark)\" stroke=\"#1e2920\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n<path d=\"M-13 50L-8 43L-4 53L-9 60Z M2 56L6 47L11 57L6 66Z M17 45L20 37L25 46L20 53Z\" fill=\"url(#bone)\" stroke=\"#554a32\" stroke-width=\"1.4\"/></svg>"
+  }
+}
 ];

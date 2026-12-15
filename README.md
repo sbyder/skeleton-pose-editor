@@ -1,4 +1,4 @@
-# Skeleton Pose Editor V13.1
+# Skeleton Pose Editor V13.2
 
 A local-first asset workspace mirroring the RPG asset server hierarchy.
 
@@ -56,3 +56,8 @@ Open `index.html` in a modern browser. Keep the directory tree intact. No extern
 ## V13 preview camera fix
 
 The multi-rig workspace now computes a fixed camera envelope from all available generic and character-specific motion samples, including the character part bounds. Camera scale and center are cached per Rig/Character and are not recalculated on every animation frame. The ground guide is anchored to the neutral foot-contact pose instead of following the currently lowest joint. The preview canvas now uses a 16:10 intrinsic aspect ratio and no longer clamps its height in a way that can distort the artwork.
+
+
+## V13.2 hunched goblin character
+
+Added the rig-bound character “佝偻哥布林 · 破牙” to the character workspace. It uses the approved humanoid_biped_3q_right v2 skeleton with bone overrides for a pronounced forward hunch, lowered head, shortened legs and long drooping arms. The character is built from 23 separate SVG parts for animation editing.
