@@ -61,3 +61,9 @@ The multi-rig workspace now computes a fixed camera envelope from all available 
 ## V13.2 hunched goblin character
 
 Added the rig-bound character “佝偻哥布林 · 破牙” to the character workspace. It uses the approved humanoid_biped_3q_right v2 skeleton with bone overrides for a pronounced forward hunch, lowered head, shortened legs and long drooping arms. The character is built from 23 separate SVG parts for animation editing.
+
+
+## V13.3 goblin rig corrections
+
+- Set the goblin's right arm render order to `rear` for combat idle, walk, and run cycles, so the entire right arm is drawn before the legs and torso.
+- Shortened the left elbow pivot spacing and extended the forearm artwork upward to overlap the upper-arm end, closing the visible elbow gap through animation.

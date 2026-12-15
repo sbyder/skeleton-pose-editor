@@ -403,6 +403,12 @@ window.EDITOR_DATA = Object.assign({ rig: window.EDITOR_RIG }, {
         "id": "human_combat_idle_v1",
         "version": 2,
         "state": "approved"
+      },
+      "renderOrder": {
+        "rightArm": {
+          "upperArm": "rear",
+          "forearmWeapon": "rear"
+        }
       }
     },
     {
@@ -807,6 +813,12 @@ window.EDITOR_DATA = Object.assign({ rig: window.EDITOR_RIG }, {
         "id": "human_walk_cycle_v1",
         "version": 2,
         "state": "approved"
+      },
+      "renderOrder": {
+        "rightArm": {
+          "upperArm": "rear",
+          "forearmWeapon": "rear"
+        }
       }
     },
     {
@@ -1238,6 +1250,12 @@ window.EDITOR_DATA = Object.assign({ rig: window.EDITOR_RIG }, {
         "id": "human_run_cycle_v1",
         "version": null,
         "state": "local_preview"
+      },
+      "renderOrder": {
+        "rightArm": {
+          "upperArm": "rear",
+          "forearmWeapon": "rear"
+        }
       }
     },
     {
