@@ -485,5 +485,5 @@ window.__rpgCharacterRepaint=rePaint;
 initCards();pickMotion(motions[0].id);paint();
 window.LegacyPoseEditor={
  openMotion:function(id){if(!motionMap[id])return false;const detail=document.getElementById('legacyEditor');if(detail)detail.open=true;pickMotion(id);if(detail)detail.scrollIntoView({behavior:'smooth',block:'start'});return true;},
- setCharacter:function(bundle){try{if(!bundle||bundle.data?.rig?.id!==rig.id||Number(bundle.data?.rig?.version)!==Number(rig.version))return false;const normalized=normalizeCharacterBundle(bundle);characterRegistry.set(normalized.data.id,normalized);activeCharacterId=normalized.data.id;populateCharacterSelect();rePaint();return true;}catch(err){console.warn('Legacy character sync skipped:',err);return false;}}
+ setCharacter:function(bundle){try{if(!bundle||bundle.data?.rig?.id!==rig.id||rigVersionMajor(bundle.data?.rig?.version)!==rigVersionMajor(rig.version))return false;const normalized=normalizeCharacterBundle(bundle);characterRegistry.set(normalized.data.id,normalized);activeCharacterId=normalized.data.id;populateCharacterSelect();rePaint();return true;}catch(err){console.warn('Legacy character sync skipped:',err);return false;}}
 };
