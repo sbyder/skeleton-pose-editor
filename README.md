@@ -1,4 +1,4 @@
-# Skeleton Pose Editor V13.5
+# Skeleton Pose Editor V13.6
 
 A local-first asset workspace mirroring the RPG asset server hierarchy.
 
@@ -19,7 +19,7 @@ The editor loads four approved Rig templates from the RPG asset server:
 - `avian_winged_3q` v1
 - `serpentine_side` v1
 
-The only approved character currently bundled is `ghost_moss_vine_mask_imp` v1, bound to the human Rig. The two approved generic motions are `human_combat_idle_v1` v2 and `human_walk_cycle_v1` v2.
+The server-approved character currently bundled is `ghost_moss_vine_mask_imp` v1. The editor also includes the local-only `hunched_goblin_bentback` character with four editable weapons and sixteen weapon-specific motion previews; this local character extension is not uploaded to the RPG asset server.
 
 The human Rig also shows the existing eight local preview clips from the original editor. Quadruped, avian and serpentine have clearly marked local procedural preview motions so their skeleton structures can be inspected and tested. These are **not** approved server assets. Character-specific motion lists are empty until one is created locally or approved on the server.
 
@@ -74,6 +74,6 @@ Added the rig-bound character “佝偻哥布林 · 破牙” to the character w
 - Set the left elbow pivot to 82 px from the upper-arm pivot, matching the upper-arm artwork's endpoint; extended the forearm's proximal cap and its SVG bounds to guarantee overlap during idle and movement poses.
 
 
-## V13.5 — Goblin weapon sets
+## V13.6 — Goblin weapon sets
 
 The hunched goblin now has four selectable right-hand weapons: chipped dagger, elm club, cracked short spear, and notched hand axe. Each weapon is a separate SVG part attached to `hand_r`, with the hand rendered over the grip. The character includes four weapon-specific motion clips per weapon (idle, walk, run, and attack). Select a weapon in the preview header; the character-motion list filters to that weapon's clips. All changes are local to this GitHub editor bundle and are not uploaded to the asset server.

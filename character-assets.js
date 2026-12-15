@@ -1,4 +1,4 @@
-// Exact approved character.json data and SVG files from the RPG asset server, plus local editor-only weapon additions.
+// Editor-local goblin weapons and weapon-specific motions; not uploaded to the RPG asset server.
 window.EDITOR_CHARACTER_BUNDLES = [
   {
     "format": "rpg-character-bundle-v1",
@@ -3934,7 +3934,7 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "assetType": "motion_clip",
         "schemaVersion": "1.0.0",
         "id": "goblin_dagger_attack_v1",
-        "name": "缺口短刃 · 专属攻击",
+        "name": "缺口短刃 · 贴身快刺",
         "target": {
           "type": "character",
           "id": "hunched_goblin_bentback"
@@ -5696,7 +5696,7 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "assetType": "motion_clip",
         "schemaVersion": "1.0.0",
         "id": "goblin_club_attack_v1",
-        "name": "榆木棒 · 专属攻击",
+        "name": "榆木棒 · 蓄力砸击",
         "target": {
           "type": "character",
           "id": "hunched_goblin_bentback"
@@ -7431,7 +7431,7 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "assetType": "motion_clip",
         "schemaVersion": "1.0.0",
         "id": "goblin_spear_attack_v1",
-        "name": "裂杆短矛 · 专属攻击",
+        "name": "裂杆短矛 · 短矛突刺",
         "target": {
           "type": "character",
           "id": "hunched_goblin_bentback"
@@ -9166,7 +9166,7 @@ window.EDITOR_CHARACTER_BUNDLES = [
         "assetType": "motion_clip",
         "schemaVersion": "1.0.0",
         "id": "goblin_axe_attack_v1",
-        "name": "豁口手斧 · 专属攻击",
+        "name": "豁口手斧 · 侧身劈砍",
         "target": {
           "type": "character",
           "id": "hunched_goblin_bentback"
