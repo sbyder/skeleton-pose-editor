@@ -64,10 +64,25 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
 @media (max-width:1050px){.viewer-grid{grid-template-columns:1fr}.inspect{grid-template-columns:repeat(3,minmax(0,1fr));min-height:unset}.inspect h3,.inspect .help{grid-column:1/-1}}
 @media (max-width:740px){.layout{grid-template-columns:1fr}.side-scroll{max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}.motion-canvas{height:105px}.editor{padding:10px}.inspect{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:450px){.side-scroll{grid-template-columns:1fr}.settings{gap:7px}.time-track{gap:4px}header{padding:12px}}
+.character-toolbar{max-width:1584px;margin:12px auto 0;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.character-toolbar-title{display:grid;gap:1px;margin-right:auto}.character-toolbar-title strong{font-size:13px}
+.character-toolbar label{display:flex;align-items:center;gap:6px;font-size:12px;color:#56647b}
+.character-toolbar select{min-width:190px}
+.character-toolbar .file-picker{border:1px solid var(--border);border-radius:8px;padding:5px 8px;background:#fff;cursor:pointer}
+.character-toolbar .file-picker input{max-width:185px;font-size:11px}
+#characterStatus{max-width:420px}
+@media(max-width:740px){.character-toolbar{margin:10px 12px 0}.character-toolbar-title{width:100%}}
 </style>
 </head>
 <body>
-<header><div><h1>人形动作 · 关键帧编辑器 <span style="color:#7c8aa0;font-size:13px">V9</span></h1><div class="subtitle">多文件离线运行 · 10 个动作 · 24 关节 · 动作级绘制层级 · 小刀挂点 · 本地修改不会写入服务器</div></div><div class="sticker">原始骨架：humanoid_biped_3q_right · 本地腕关节变体</div></header>
+<header><div><h1>角色骨骼动作编辑器 <span style="color:#7c8aa0;font-size:13px">V10</span></h1><div class="subtitle">多角色皮肤 · 24 关节 · 服务器 Rig v2 · 动作级绘制层级 · 本地编辑与角色包导入导出</div></div><div class="sticker">正式骨架：humanoid_biped_3q_right · v2.0.0</div></header>
+<div class="character-toolbar">
+ <div class="character-toolbar-title"><strong>角色资源</strong><span id="characterStatus" class="smalltxt">正在载入角色资源…</span></div>
+ <label>当前角色 <select id="characterSelect"></select></label>
+ <label><input id="showCharacterSkin" type="checkbox" checked> 显示角色皮肤</label>
+ <label class="file-picker">导入角色包 JSON <input id="characterImport" type="file" accept=".json,application/json"></label>
+ <button id="exportCharacterBtn" class="sm">导出当前角色包</button>
+</div>
 <div class="layout">
   <section class="panel"><div class="side-head"><span>动作列表 <span id="count"></span></span><span class="smalltxt">可单独调进度</span></div><div class="side-scroll" id="motionList"></div></section>
   <section class="panel editor">
@@ -91,7 +106,10 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
 </div>
 <div id="toast" role="status"></div>
 
+<script src="./rigs/humanoid_biped_3q_right_v2.js"></script>
 <script src="./editor-data.js"></script>
+<script src="./character-assets.js"></script>
+<script src="./character-renderer.js"></script>
 <script src="./editor.js"></script>
 </body>
 </html>

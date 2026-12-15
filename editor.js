@@ -15,8 +15,80 @@ let patches={}, selectedMotion=motions[0].id, selectedBone=null, dragState=null,
 let undoStack=[],redoStack=[];
 const timeState=Object.fromEntries(motions.map(m=>[m.id,{time:0,playing:false}]));
 const els={};
-for(const id of ['motionList','count','motionName','motionId','playBtn','prevBtn','nextBtn','dragMode','showBones','showWeapon','showLabels','showWeaponSockets','groundLock','stage','selectedBone','rotInput','offxInput','offyInput','wxInput','wyInput','boneHelp','resetNodeBtn','mainTime','timeLabel','keyframes','addKeyBtn','removeKeyBtn','stepBack','stepForward','undoBtn','redoBtn','resetMotionBtn','editCount','generateBtn','copyBtn','saveBtn','exportMode','jsonOutput','importBtn','clearOutput','importHint'])els[id]=document.getElementById(id);
+for(const id of ['motionList','count','motionName','motionId','playBtn','prevBtn','nextBtn','dragMode','showBones','showWeapon','showLabels','showWeaponSockets','groundLock','stage','selectedBone','rotInput','offxInput','offyInput','wxInput','wyInput','boneHelp','resetNodeBtn','mainTime','timeLabel','keyframes','addKeyBtn','removeKeyBtn','stepBack','stepForward','undoBtn','redoBtn','resetMotionBtn','editCount','generateBtn','copyBtn','saveBtn','exportMode','jsonOutput','importBtn','clearOutput','importHint','characterSelect','characterImport','characterStatus','showCharacterSkin','exportCharacterBtn'])els[id]=document.getElementById(id);
 const cardMap={};
+
+const characterRegistry=new Map();
+let activeCharacterId=null;
+function rigVersionMajor(v){const m=String(v??'').match(/\d+/);return m?Number(m[0]):NaN}
+function normalizeCharacterBundle(raw){
+ let x=raw?.structuredContent||raw;
+ if(x?.result?.structuredContent)x=x.result.structuredContent;
+ const data=x?.data||x?.character?.data,files=x?.files||x?.character?.files;
+ if(!data||!Array.isArray(data.parts)||!files||typeof files!=='object')throw Error('角色包必须包含 character.json 数据与 SVG files');
+ const rigSnapshot=x.rig||DATA.rig,rigId=data.rig?.id||x.rig_id||x.rigId,rigVersion=data.rig?.version??x.rig_version??x.rigVersion;
+ if(rigId!==rig.id||rigVersionMajor(rigVersion)!==rigVersionMajor(rig.version))throw Error('骨架不兼容：当前版本只接收 '+rig.id+' v'+rig.version);
+ if(x.rig_id&&x.rig_id!==rig.id)throw Error('角色元数据中的 Rig ID 不匹配');
+ if(rigSnapshot?.bones){
+  if(rigSnapshot.id!==rig.id||rigVersionMajor(rigSnapshot.version)!==rigVersionMajor(rig.version))throw Error('角色包内 Rig 快照版本不匹配');
+  const fields=['id','parentId','role','bindOffset','lengthPx','defaultRotationDeg','rotationLimitsDeg'];
+  const map=new Map(rigSnapshot.bones.map(b=>[b.id,b]));
+  for(const b of rig.bones){
+   const other=map.get(b.id);
+   if(!other||fields.some(k=>JSON.stringify(b[k])!==JSON.stringify(other[k])))throw Error('角色包内骨架参数不一致：'+b.id);
+  }
+ }
+ if(data.coordinateSpace!=='bone_local')throw Error('当前编辑器只支持 bone_local 角色部件');
+ if(data.viewId&&data.viewId!==rig.view.id)throw Error('角色视角与 Rig 不匹配');
+ if(!Array.isArray(data.parts)||!data.parts.length)throw Error('角色没有可渲染部件');
+ const boneIds=new Set(rig.bones.map(b=>b.id));
+ for(const part of data.parts){
+  if(!boneIds.has(part.boneId))throw Error('部件绑定了未知骨骼：'+part.boneId);
+  if(part.coordinateSpace&&part.coordinateSpace!=='bone_local')throw Error('部件坐标系不兼容：'+part.id);
+  if(typeof files[part.asset]!=='string')throw Error('缺少 SVG 资源：'+part.asset);
+  const b=part.bounds;
+  if(b&&(!Number.isFinite(Number(b.x))||!Number.isFinite(Number(b.y))||!(Number(b.width)>0)||!(Number(b.height)>0)))throw Error('部件 bounds 非法：'+part.id);
+ }
+ const bind=data.bindPose||{};
+ for(const b of rig.bones){
+  const p=bind[b.id];
+  if(p?.restOffset){
+   if(Math.abs(Number(p.restOffset[0])-b.bindOffset.x)>.01||Math.abs(Number(p.restOffset[1])-b.bindOffset.y)>.01)throw Error('角色绑定偏移与 Rig 不一致：'+b.id);
+  }
+ }
+ const meta=x.serverAsset||{id:x.id||data.id,version:x.version||1,state:x.state||'local',name:x.name||data.name,character_id:x.character_id||null,rig_id:x.rig_id||rigId,rig_version:x.rig_version||rigVersion};
+ return{format:'rpg-character-bundle-v1',serverAsset:meta,rig:rigSnapshot,data,files};
+}
+function getActiveCharacter(){return activeCharacterId?characterRegistry.get(activeCharacterId)||null:null}
+function updateCharacterStatus(){
+ const b=getActiveCharacter();
+ if(!b){els.characterStatus.textContent='未载入角色';return}
+ const m=b.serverAsset||{},state=m.state==='approved'?'服务器已批准':m.state==='pending_review'?'服务器待审核':m.state==='local_preview'?'本地预览':'导入角色';
+ els.characterStatus.textContent=state+' · '+(m.id||b.data.id)+' v'+(m.version||1)+' · Rig '+rig.id+' v'+rig.version;
+}
+function populateCharacterSelect(){
+ const select=els.characterSelect;select.replaceChildren();
+ for(const [id,b] of characterRegistry){
+  const opt=document.createElement('option');opt.value=id;
+  opt.textContent=(b.data.name||id)+' · '+id;
+  select.appendChild(opt);
+ }
+ if(!characterRegistry.has(activeCharacterId))activeCharacterId=characterRegistry.keys().next().value||null;
+ if(activeCharacterId)select.value=activeCharacterId;
+ select.disabled=characterRegistry.size===0;
+ els.exportCharacterBtn.disabled=characterRegistry.size===0;
+ updateCharacterStatus();
+}
+function exportActiveCharacterBundle(){
+ const b=getActiveCharacter();if(!b){toast('没有可导出的角色');return}
+ const payload={format:'rpg-character-bundle-v1',serverAsset:b.serverAsset,rig:DATA.rig,data:b.data,files:b.files};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=(b.data.id||'character')+'_v'+(b.serverAsset?.version||1)+'_bundle.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast('角色包已导出');
+}
+
 const round2=n=>Math.round(n*100)/100;
 const fmt=n=>String(round2(n));
 const byId=id=>motionMap[id];
@@ -104,6 +176,8 @@ function drawHumanoid(ctx,pose,canvas,options){
  for(const [id,value] of Object.entries(pose.p))p[id]=worldToScreen(value,canvas);
  const s=g.scale,seg=(a,b,width,color)=>line(ctx,p[a],p[b],width*s,color);
  const layers=options.rightArmLayers||{upperArm:'back',forearmWeapon:'back'};
+ const useCharacterSkin=!!(options.characterSkin&&options.character&&window.RPGCharacterRenderer);
+ const drawWeaponOnly=()=>{if(options.weapon&&WEAPON.renderGroup==='rightForearm')drawWeapon(ctx,p.wrist_r,p.hand_r,s,options.showRelation,options.showWeaponSockets)};
  const drawUpperArm=()=>seg('shoulder_r','upper_arm_r',20,COLORS.dark);
  const drawForearmWeapon=()=>{
    // The current small knife and right forearm share one render-depth group.
@@ -115,6 +189,9 @@ function drawHumanoid(ctx,pose,canvas,options){
  for(let y=g.cy%(32*s);y<h;y+=32*s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
  const floorY=DATA.floor?.y??0,gl=worldToScreen({x:-260,y:floorY},canvas),gr=worldToScreen({x:260,y:floorY},canvas);
  line(ctx,gl,gr,1.4,'#bccbdc');
+ if(useCharacterSkin){
+  window.RPGCharacterRenderer.draw(ctx,pose,canvas,options.character,options.motionId,s,worldToScreen,drawWeaponOnly);
+ }else{
  // Attack-specific rear layer: right upper arm and forearm/knife sit below the legs and torso.
  if(layers.upperArm==='rear')drawUpperArm();
  if(layers.forearmWeapon==='rear')drawForearmWeapon();
@@ -139,6 +216,8 @@ function drawHumanoid(ctx,pose,canvas,options){
  seg('forearm_l','wrist_l',12,COLORS.clothes);seg('wrist_l','hand_l',11,COLORS.skin);
  if(layers.upperArm==='front')drawUpperArm();
  if(layers.forearmWeapon==='front')drawForearmWeapon();
+
+ }
  if(options.joints){
    if(options.bones){ctx.save();ctx.setLineDash([5,5]);for(const bone of rig.bones){if(bone.parentId&&!(bone.parentId==='pelvis'&&bone.id.startsWith('thigh_')))line(ctx,p[bone.parentId],p[bone.id],1.3,'#83a0c2')}ctx.restore()}
    for(const bone of rig.bones){if(bone.id==='root')continue;const active=bone.id===selectedBone,hover=bone.id===hoverBone;
@@ -187,6 +266,7 @@ function render(canvas,mid,t,mini=false){
  const pose=getPose(mid,t);
  drawHumanoid(ctx,pose,canvas,{
    weapon:els.showWeapon.checked,joints:!mini,bones:els.showBones.checked,labels:els.showLabels.checked,
+   character:getActiveCharacter(),characterSkin:els.showCharacterSkin.checked,motionId:mid,
    showRelation:!mini&&['wrist_r','hand_r'].includes(selectedBone),showWeaponSockets:els.showWeaponSockets.checked&&!mini,
    rightArmLayers:getRightArmLayers(mid),moveHandle:!mini
  });
@@ -313,7 +393,15 @@ els.stepForward.addEventListener('click',()=>{timeState[selectedMotion].playing=
 els.playBtn.addEventListener('click',()=>togglePlay(selectedMotion));
 els.prevBtn.addEventListener('click',()=>{const times=keyframeTimes(selectedMotion),t=timeState[selectedMotion].time;setTime(selectedMotion,[...times].reverse().find(x=>x<t)||0)});
 els.nextBtn.addEventListener('click',()=>{const times=keyframeTimes(selectedMotion),t=timeState[selectedMotion].time;setTime(selectedMotion,times.find(x=>x>t)||byId(selectedMotion).durationMs)});
-for(const id of ['showBones','showLabels','showWeapon','showWeaponSockets','groundLock'])els[id].addEventListener('change',rePaint);
+for(const id of ['showBones','showLabels','showWeapon','showWeaponSockets','groundLock','showCharacterSkin'])els[id].addEventListener('change',rePaint);
+els.characterSelect.addEventListener('change',()=>{activeCharacterId=els.characterSelect.value||null;updateCharacterStatus();rePaint()});
+els.characterImport.addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{const raw=JSON.parse(await file.text()),bundle=normalizeCharacterBundle(raw);characterRegistry.set(bundle.data.id,bundle);activeCharacterId=bundle.data.id;populateCharacterSelect();rePaint();toast('角色导入成功：'+bundle.data.name)}
+ catch(err){toast('角色导入失败：'+err.message)}
+ finally{e.target.value=''}
+});
+els.exportCharacterBtn.addEventListener('click',exportActiveCharacterBundle);
 els.addKeyBtn.addEventListener('click',()=>{const mid=selectedMotion,ms=Math.round(timeState[mid].time);saveHistory();for(const tr of byId(mid).tracks)editRecord(mid,tr.boneId,tr.channel,ms,sample(mid,tr.boneId,tr.channel,ms));renderKeys();rePaint();toast('已在 '+ms+' ms 创建姿态关键帧')});
 els.removeKeyBtn.addEventListener('click',()=>{const mid=selectedMotion,ms=Math.round(timeState[mid].time);saveHistory();for(const [boneId,chs] of Object.entries({...patches[mid]||{}}))for(const channel of Object.keys(chs))removeRecord(mid,boneId,channel,ms);renderKeys();rePaint();toast('已清除 '+ms+' ms 的本地改动；原始关键帧不受影响')});
 els.resetMotionBtn.addEventListener('click',()=>{if(!patches[selectedMotion])return;if(!confirm('清空当前动作已编辑的全部关键帧吗？可用撤销恢复。'))return;saveHistory();delete patches[selectedMotion];renderKeys();rePaint()});
@@ -330,9 +418,9 @@ function makePatch(){
    }
    if(tracks.length)edits.push({motionId:mid,motionName:byId(mid)?.name||mid,tracks});
  }
- return {format:'rpg-rig-pose-edit-patch-v1',rig:{baseId:'humanoid_biped_3q_right',baseVersion:1,localRigId:rig.id,wristsAdded:true},drawOrder:{legs:['right','left'],arms:'per-motion',rightForearmWeaponGroup:WEAPON.renderGroup,pelvisBriefsAboveThighRoots:true},renderOrderByMotion:Object.fromEntries(motions.filter(m=>m.renderOrder).map(m=>[m.id,deepCopy(m.renderOrder)])),weapon:deepCopy(WEAPON),editorOptions:{groundLockPreview:els.groundLock.checked},notes:'rotationDeg edits can be converted to rig Motion tracks. offsetX/offsetY are editor-only positional corrections and need an explicit engine-compatible translation/IK conversion before uploading. groundLockPreview is a viewport-only constraint: it shifts the whole pose so the lowest foot contact stays on the floor; it is not baked into motion tracks.',motions:edits};
+ return {format:'rpg-rig-pose-edit-patch-v1',rig:{baseId:'humanoid_biped_3q_right',baseVersion:2},drawOrder:{legs:['right','left'],arms:'per-motion',rightForearmWeaponGroup:WEAPON.renderGroup,pelvisBriefsAboveThighRoots:true},renderOrderByMotion:Object.fromEntries(motions.filter(m=>m.renderOrder).map(m=>[m.id,deepCopy(m.renderOrder)])),weapon:deepCopy(WEAPON),editorOptions:{groundLockPreview:els.groundLock.checked},notes:'rotationDeg edits can be converted to rig Motion tracks. offsetX/offsetY are editor-only positional corrections and need an explicit engine-compatible translation/IK conversion before uploading. groundLockPreview is a viewport-only constraint: it shifts the whole pose so the lowest foot contact stays on the floor; it is not baked into motion tracks.',motions:edits};
 }
-function makeSnapshot(){return {format:'rpg-rig-pose-edit-project-v1',rig,baseMotions:motions,weapon:deepCopy(WEAPON),patches:deepCopy(patches),editorOptions:{groundLockPreview:els.groundLock.checked},selectedMotion,selectedTime:Math.round(timeState[selectedMotion].time)};}
+function makeSnapshot(){return {format:'rpg-rig-pose-edit-project-v1',rig,selectedCharacter:activeCharacterId,baseMotions:motions,weapon:deepCopy(WEAPON),patches:deepCopy(patches),editorOptions:{groundLockPreview:els.groundLock.checked},selectedMotion,selectedTime:Math.round(timeState[selectedMotion].time)};}
 function outputJSON(){const value=els.exportMode.value==='patch'?makePatch():makeSnapshot();const str=JSON.stringify(value,null,2);els.jsonOutput.value=str;return str}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',3600)}
 els.generateBtn.addEventListener('click',()=>{outputJSON();toast('JSON 已生成，可复制到聊天')});
@@ -383,4 +471,10 @@ els.importBtn.addEventListener('click',()=>{
   renderKeys();rePaint();toast('JSON 导入成功，已恢复关键帧修改');
  }catch(err){toast('导入失败：'+err.message)}
 });
+try{
+ for(const raw of window.EDITOR_CHARACTER_BUNDLES||[]){const bundle=normalizeCharacterBundle(raw);characterRegistry.set(bundle.data.id,bundle)}
+ activeCharacterId=characterRegistry.keys().next().value||null;
+}catch(err){console.error('内置角色包加载失败',err)}
+populateCharacterSelect();
+window.__rpgCharacterRepaint=rePaint;
 initCards();pickMotion(motions[0].id);paint();

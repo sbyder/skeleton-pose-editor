@@ -1,0 +1,73 @@
+(function(){
+'use strict';
+const imageCache=new Map();
+function getSvgImage(svg,onReady){
+ let img=imageCache.get(svg);
+ if(img)return img;
+ img=new Image();
+ img.onload=()=>{if(onReady)onReady()};
+ img.onerror=()=>console.warn('角色 SVG 加载失败');
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ imageCache.set(svg,img);
+ return img;
+}
+function partBounds(part,svg){
+ const b=part.bounds;
+ if(Array.isArray(b)&&b.length>=4)return{x:Number(b[0]),y:Number(b[1]),width:Number(b[2]),height:Number(b[3])};
+ if(b&&Number.isFinite(Number(b.x))&&Number.isFinite(Number(b.y))&&Number(b.width)>0&&Number(b.height)>0)
+  return{x:Number(b.x),y:Number(b.y),width:Number(b.width),height:Number(b.height)};
+ const match=svg.match(/viewBox=["']\s*([-\d.]+)[ ,]+([-\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)\s*["']/i);
+ if(match)return{x:Number(match[1]),y:Number(match[2]),width:Number(match[3]),height:Number(match[4])};
+ return{x:-100,y:-115,width:210,height:240};
+}
+function motionLayers(motionId){
+ const m=(window.EDITOR_DATA.motions||[]).find(x=>x.id===motionId);
+ const base=window.EDITOR_DATA.renderDefaults?.rightArm||{upperArm:'back',forearmWeapon:'back'};
+ const custom=m?.renderOrder?.rightArm||{};
+ const valid=x=>['rear','back','front'].includes(x)?x:'back';
+ return{upperArm:valid(custom.upperArm||base.upperArm),forearmWeapon:valid(custom.forearmWeapon||base.forearmWeapon)};
+}
+function makeDrawSteps(bundle,motionId){
+ const data=bundle.data,lookup=new Map(data.parts.map(p=>[p.id,p]));
+ const order=Array.isArray(data.drawOrder)?data.drawOrder:data.parts.slice().sort((a,b)=>(a.zIndex||0)-(b.zIndex||0)).map(p=>p.id);
+ const parts=order.map(id=>lookup.get(typeof id==='string'?id:id?.id)).filter(Boolean);
+ const upper=parts.filter(p=>['shoulder_r','upper_arm_r'].includes(p.boneId));
+ const forearm=parts.filter(p=>['forearm_r','wrist_r','hand_r'].includes(p.boneId));
+ const legs=parts.filter(p=>/^(thigh|shin|foot|toe)_[lr]$/.test(p.boneId));
+ const torso=parts.filter(p=>['pelvis','spine_lower','chest','neck','head'].includes(p.boneId));
+ const leftArm=parts.filter(p=>/^(shoulder|upper_arm|forearm|wrist|hand)_l$/.test(p.boneId));
+ const known=new Set([...upper,...forearm,...legs,...torso,...leftArm].map(p=>p.id));
+ const extras=parts.filter(p=>!known.has(p.id));
+ const layers=motionLayers(motionId),steps=[];
+ const add=(items,weaponAfter=false)=>{if(items.length)steps.push({items,weaponAfter})};
+ if(layers.upperArm==='rear')add(upper);
+ if(layers.forearmWeapon==='rear')add(forearm,true);
+ add(legs);
+ if(layers.upperArm==='back')add(upper);
+ if(layers.forearmWeapon==='back')add(forearm,true);
+ add(extras);
+ add(torso);
+ add(leftArm);
+ if(layers.upperArm==='front')add(upper);
+ if(layers.forearmWeapon==='front')add(forearm,true);
+ return steps;
+}
+function draw(ctx,pose,canvas,bundle,motionId,scale,worldToScreen,drawWeapon){
+ for(const step of makeDrawSteps(bundle,motionId)){
+  for(const part of step.items){
+   const svg=bundle.files?.[part.asset];if(typeof svg!=='string')continue;
+   const img=getSvgImage(svg,()=>{if(window.__rpgCharacterRepaint)window.__rpgCharacterRepaint()});
+   if(!img.complete||!img.naturalWidth)continue;
+   const pivot=pose.p[part.boneId];if(!pivot)continue;
+   const bounds=partBounds(part,svg),screen=worldToScreen(pivot,canvas);
+   ctx.save();
+   ctx.translate(screen.x,screen.y);
+   ctx.rotate((pose.r[part.boneId]||0)*Math.PI/180);
+   ctx.drawImage(img,bounds.x*scale,bounds.y*scale,bounds.width*scale,bounds.height*scale);
+   ctx.restore();
+  }
+  if(step.weaponAfter&&drawWeapon)drawWeapon();
+ }
+}
+window.RPGCharacterRenderer={draw};
+})();

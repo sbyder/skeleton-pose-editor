@@ -1,35 +1,38 @@
-# Skeleton Pose Editor
+# Skeleton Pose Editor V10
 
-A standalone, offline-capable keyframe editor for the humanoid skeleton rig used by the RPG asset workflow.
+A standalone, offline-capable keyframe editor with multi-character SVG skin preview.
 
 ## Run
 
-Open `index.html` directly in a modern browser. The editor is split into three local files and has no external runtime dependencies or build step:
+Open `index.html` in a modern browser. Keep the directory tree intact. No external runtime dependencies or build step are required.
 
-- `index.html` — page structure and styles
-- `editor.js` — rendering, animation preview, IK editing, keyframe editing, import/export
-- `editor-data.js` — rig, motion clips, weapon attachment data, floor contacts, and per-motion render-layer metadata
+- `index.html` — editor UI
+- `rigs/humanoid_biped_3q_right_v2.js` — canonical server Rig snapshot
+- `editor-data.js` — motion clips and editor metadata, bound to the canonical Rig
+- `character-assets.js` — approved character bundle snapshot from the RPG asset server
+- `character-renderer.js` — bone-local SVG skin renderer
+- `editor.js` — pose, IK, keyframe, multi-character import/export
 
-Keep these files in the same directory.
+## Canonical asset alignment
 
-## Current baseline
+The canonical rig is **`humanoid_biped_3q_right` v2.0.0**, read from the RPG asset server. Its 24 bone IDs, parent relationships, bind offsets, lengths, default rotations and rotation limits were checked against the previous editor rig before replacing the local preview variant. The editor now exposes the server rig ID/version directly; there is no local `wrist_preview` rig identity.
 
-- **Editor:** Human skeleton keyframe editor V9
-- **Rig variant:** `humanoid_biped_3q_right_wrist_preview`
-- **Base rig reference:** `humanoid_biped_3q_right`
-- **Included clips:** 10 motion clips
-- **Skeleton:** 24 joints
-- **Editing:** IK drag (preserves bone lengths), free node offset, numeric joint rotation/offset editing, whole-character root translation, keyframe add/remove, undo/redo, independent clip preview
-- **Weapon visualization:** current small knife shares a render-depth group with the right forearm; grip and `weapon_tip_r` socket visualization
-- **Layer order:** per-motion data. Guard puts only the right forearm/knife group in front; quick and heavy attacks put both right-arm groups in the rear-most layer, below the legs and torso. Other clips keep the previous back layer. These are editable metadata defaults for the current small knife, not universal weapon rules.
-- **Ground lock:** optional viewport constraint that vertically shifts the whole pose so the lowest foot contact stays on the floor line. It does not rewrite motion tracks or bake root offsets into exported clips.
+The bundled character is **`ghost_moss_vine_mask_imp` v1**, state `approved`, bound to `humanoid_biped_3q_right` v2. Its character data and SVG files are embedded as a portable snapshot from the asset server. The editor does not modify or republish server assets.
 
-## Data and export boundaries
+The two approved motions bundled from the server are `human_combat_idle_v1` v2 and `human_walk_cycle_v1` v2. The other eight existing clips remain local previews and are explicitly marked `local_preview`; they are not represented as server-approved assets.
 
-The JSON exported in **修改补丁** mode is an editor exchange format, not an approved server-side Motion asset. In particular, `offsetX` and `offsetY` are editor-side positional corrections and need conversion to an engine-supported representation before production upload. The patch also carries per-motion render-layer metadata and the ground-lock preview option.
+## Multiple character skins
 
-Edits made in the browser are local to the current page session. Export or download them before refreshing; the editor does not write changes to the RPG asset server.
+- Choose a loaded character from **当前角色**.
+- Use **导入角色包 JSON** to add another character.
+- Use **导出当前角色包** to export a portable JSON containing `serverAsset`, the canonical `rig` snapshot, `data` and every SVG in `files`.
+- The importer accepts this editor bundle and the direct structured character payload returned by the RPG `get_rig_character` operation.
+- A character is accepted only when its Rig ID/version, bone-local coordinate space, view, part bindings and referenced SVG files are compatible. Incompatible skeletons are rejected instead of being squeezed or silently remapped.
 
-## Development
+The renderer places each SVG at its bone's world pivot, applies the accumulated parent-to-child rotation, and scales its local bounds with the same viewport transform as the skeleton. Per-motion right-arm depth metadata is respected. Enable **显示骨骼连线** to inspect the rig over the rendered skin.
 
-Keep rig and motion data in `editor-data.js`; keep behavior and rendering logic in `editor.js`. Preserve direct-file offline operation unless a deliberate architecture change is agreed. When changing rig structure, motion IDs, render-order metadata, or export format, update this README and validate the editor in a browser.
+## Editing and export
+
+IK drag, free node offsets, numeric joint editing, root translation, keyframe add/remove, undo/redo and independent clip playback remain available. Motion-patch/full-project exports are editor exchange formats, not approved server Motion assets. `offsetX` and `offsetY` still require conversion to an engine-supported representation before production upload.
+
+Character bundle export is separate from motion patch export. Browser edits remain local until explicitly exported; the editor does not write to the RPG asset server.

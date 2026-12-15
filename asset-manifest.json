@@ -1,0 +1,36 @@
+{
+  "schema": "rpg-asset-alignment-manifest-v1",
+  "source": "RPG asset server snapshot",
+  "rig": {
+    "id": "humanoid_biped_3q_right",
+    "version": "2.0.0",
+    "boneCount": 24
+  },
+  "characters": [
+    {
+      "id": "ghost_moss_vine_mask_imp",
+      "version": 1,
+      "state": "approved",
+      "rig_id": "humanoid_biped_3q_right",
+      "rig_version": 2,
+      "partCount": 23,
+      "svgCount": 23
+    }
+  ],
+  "motions": [
+    {
+      "id": "human_combat_idle_v1",
+      "version": 2,
+      "state": "approved",
+      "rig_id": "humanoid_biped_3q_right",
+      "rig_version": 2
+    },
+    {
+      "id": "human_walk_cycle_v1",
+      "version": 2,
+      "state": "approved",
+      "rig_id": "humanoid_biped_3q_right",
+      "rig_version": 2
+    }
+  ]
+}
