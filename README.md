@@ -67,3 +67,8 @@ Added the rig-bound character “佝偻哥布林 · 破牙” to the character w
 
 - Set the goblin's right arm render order to `rear` for combat idle, walk, and run cycles, so the entire right arm is drawn before the legs and torso.
 - Shortened the left elbow pivot spacing and extended the forearm artwork upward to overlap the upper-arm end, closing the visible elbow gap through animation.
+
+
+## V13.4 elbow overlap refinement
+
+- Set the left elbow pivot to 82 px from the upper-arm pivot, matching the upper-arm artwork's endpoint; extended the forearm's proximal cap and its SVG bounds to guarantee overlap during idle and movement poses.
