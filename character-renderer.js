@@ -50,7 +50,9 @@ function makeDrawSteps(bundle,motionOrId,weaponId){
  const data=bundle.data,lookup=new Map(data.parts.map(p=>[p.id,p]));
  const order=Array.isArray(data.drawOrder)?data.drawOrder:data.parts.slice().sort((a,b)=>(a.zIndex||0)-(b.zIndex||0)).map(p=>p.id);
  const all=order.map(id=>lookup.get(typeof id==='string'?id:id?.id)).filter(Boolean);
- const parts=all.filter(p=>!p.weaponId),weapons=all.filter(p=>p.weaponId&&p.weaponId===weaponId);
+ // Weapons are an overlay layer: resolve them independently of drawOrder so
+ // incomplete legacy drawOrder arrays cannot omit the selected weapon.
+ const parts=all.filter(p=>!p.weaponId),weapons=data.parts.filter(p=>p.weaponId&&p.weaponId===weaponId);
  const upper=parts.filter(p=>['shoulder_r','upper_arm_r'].includes(p.boneId));
  const forearm=parts.filter(p=>['forearm_r','wrist_r'].includes(p.boneId));
  const hand=parts.filter(p=>p.boneId==='hand_r');
