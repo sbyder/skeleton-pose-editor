@@ -8184,7 +8184,8 @@ window.EDITOR_CHARACTER_BUNDLES = [
           "source": "weapon_motion_set",
           "rigId": "humanoid_biped_3q_right",
           "characterId": "hunched_goblin_bentback"
-        }
+        },
+        "weaponGripDirection": "inward"
       },
       {
         "assetType": "motion_clip",
