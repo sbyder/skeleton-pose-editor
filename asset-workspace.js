@@ -24,6 +24,13 @@ const rigEdits={};
 let hasUnsavedChanges=false;
 let activeRigId='humanoid_biped_3q_right',activeTab='rig',characterSubtab='profile',selectedCharacterId=null,selectedWeaponId=null,selectedMotionId=null,selectedRigMotionId=null,selectedBoneId=null,currentTime=0,playing=false,raf=0,lastTick=0,dragging=null,showBones=true,showLabels=false,cameraCache=null;
 const undoStack=[],redoStack=[];
+const profileGestureRow=document.getElementById('assetProfileGestureRow');
+const partGestureLabel=document.createElement('label');
+partGestureLabel.className='asset-part-drag';
+partGestureLabel.append('画布手势 ');
+const partGestureSelect=document.getElementById('assetPartDragMode');
+partGestureLabel.appendChild(partGestureSelect);
+
 const $=id=>document.getElementById(id);
 const els={rigList:$('assetRigList'),rigTitle:$('assetRigTitle'),rigSubtitle:$('assetRigSubtitle'),rigMeta:$('assetRigMeta'),tabs:Array.from(document.querySelectorAll('[data-asset-tab]')),characterSubtabs:$('assetCharacterSubtabs'),characterSubtabButtons:Array.from(document.querySelectorAll('[data-character-subtab]')),characterMotionBar:$('assetCharacterMotionBar'),characterMotionList:$('assetCharacterMotionList'),deriveMotionSelect:$('assetDeriveMotionSelect'),createCharacterMotion:$('assetCreateCharacterMotion'),exportCharacterBundle:$('assetExportCharacterBundle'),motionTools:$('assetMotionTools'),motionDragMode:$('assetMotionDragMode'),groundLock:$('assetGroundLock'),prevKey:$('assetPrevKey'),nextKey:$('assetNextKey'),removeKey:$('assetRemoveKey'),undo:$('assetUndo'),redo:$('assetRedo'),resetMotion:$('assetResetMotion'),keyframes:$('assetKeyframes'),listHeading:$('assetListHeading'),items:$('assetItems'),actions:$('assetListActions'),previewName:$('assetPreviewName'),previewBadge:$('assetPreviewBadge'),canvas:$('assetCanvas'),showBones:$('assetShowBones'),showLabels:$('assetShowLabels'),weaponControl:$('assetWeaponControl'),weaponSelect:$('assetWeaponSelect'),timeline:$('assetTimeline'),play:$('assetPlay'),time:$('assetTime'),timeLabel:$('assetTimeLabel'),addKey:$('assetAddKey'),inspectorTitle:$('assetInspectorTitle'),boneSelect:$('assetBoneSelect'),boneInfo:$('assetBoneInfo'),hierarchyControls:$('assetHierarchyControls'),parentSelect:$('assetBoneParent'),applyParent:$('assetApplyParent'),rotation:$('assetBoneRotation'),offsetX:$('assetBoneOffsetX'),offsetY:$('assetBoneOffsetY'),lengthScale:$('assetBoneLengthScale'),partControls:$('assetPartControls'),partName:$('assetPartName'),partRotation:$('assetPartRotation'),partOffsetX:$('assetPartOffsetX'),partOffsetY:$('assetPartOffsetY'),partScaleX:$('assetPartScaleX'),partScaleY:$('assetPartScaleY'),partDragMode:$('assetPartDragMode'),resetPart:$('assetResetPart'),resetBone:$('assetResetBone'),preset:$('assetBodyPreset'),applyPreset:$('assetApplyPreset'),export:$('assetExport'),importFile:$('assetCharacterImport'),status:$('assetWorkspaceStatus')};
 function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',3200)}
@@ -155,6 +162,8 @@ function renderCharacterSubtabs(){
 }
 function renderCharacterMotionPicker(){
  const visible=isCharacterMotionMode(),character=getCharacter();els.characterMotionBar.hidden=!visible;els.motionTools.hidden=!visible;
+ if(visible){els.motionTools.appendChild(partGestureLabel);profileGestureRow.hidden=true}
+ else{profileGestureRow.appendChild(partGestureLabel);profileGestureRow.hidden=!(activeTab==='characters'&&!!character)}
  if(!visible)return;
  const list=getCharacterMotions(character).filter(m=>!selectedWeaponId||!m.weaponId||m.weaponId===selectedWeaponId);
  if(!list.some(m=>m.id===selectedMotionId))selectedMotionId=list.find(m=>m.motionRole==='idle')?.id||list[0]?.id||null;
