@@ -104,3 +104,12 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
 - Includes 23 independently editable SVG parts and character-level bind-pose / part overrides.
 - Intended for proportion, joint, and SVG-part refinement in the editor; it is not an approved RPG asset-server character.
 - The compressed local bundle is decoded by the browser before the workspace initializes. No server asset or existing character is overwritten.
+
+
+## V14.2 — 裂山造型修订
+
+- 重绘头部轮廓与面部特征，重做双手拳形。
+- 移除独立腕部 SVG 皮肤件；保留腕骨作为手掌挂点。
+- 将左右手骨骼绑定点移至腕关节，手掌掌根从腕点开始。
+- 收窄下腰段并加宽骨盆段，强化下躯干的倒梯形轮廓。
+- 所有改动仅作用于裂山本地角色草稿，不改动通用 Rig。
