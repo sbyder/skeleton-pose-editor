@@ -1168,7 +1168,8 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
       "wrist_r": {
         "rotationDeg": 0
       }
-    }
+    },
+    "defaultWeaponId": "giant_goblin_stone_maul"
   },
   "files": {
     "parts/neck.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-60 -100 120 150\"><defs>\n<linearGradient id=\"skin\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b6bd62\"/><stop offset=\".38\" stop-color=\"#879644\"/><stop offset=\".78\" stop-color=\"#596b36\"/><stop offset=\"1\" stop-color=\"#35452c\"/></linearGradient>\n<linearGradient id=\"light\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#d0cb78\"/><stop offset=\"1\" stop-color=\"#83934a\"/></linearGradient>\n<linearGradient id=\"shadow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#66763b\"/><stop offset=\"1\" stop-color=\"#35452d\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#95613d\"/><stop offset=\".55\" stop-color=\"#65432f\"/><stop offset=\"1\" stop-color=\"#3e3428\"/></linearGradient>\n<linearGradient id=\"metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b4a58a\"/><stop offset=\".45\" stop-color=\"#6e6a5c\"/><stop offset=\"1\" stop-color=\"#373b34\"/></linearGradient>\n</defs><path d=\"M-39 -4 Q-49 -30 -34 -63 Q-16 -85 18 -73 Q42 -61 38 -28 L25 24 Q-1 42 -30 19Z\" fill=\"#879644\" stroke=\"#263027\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-25 -43 Q0 -27 26 -43\" fill=\"none\" stroke=\"#c6bd72\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg>",
@@ -1824,7 +1825,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
       }
     }
   ],
-  "localRevision": 7,
+  "localRevision": 8,
   "localChangeLog": [
     "Redrew head with a stern three-quarter expression, heavier brow, narrower eyes, an angular muzzle and smaller tusks.",
     "Redrew both hands as distinct heavy fists with visible knuckles and thumb wrap.",
@@ -1843,7 +1844,8 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
     "Fixed the actual rendered bounds to match the extended maul SVG viewBox.",
     "Reversed the grip direction so the hammer head faces toward the left hand, placing the second grip on the head-side of the primary hand.",
     "Changed the default character preview to a character-specific two-handed hold pose and added an idle clip.",
-    "Neutralized right-arm attack offsets so the left-hand IK remains within reach while the torso drives the heavy swing."
+    "Neutralized right-arm attack offsets so the left-hand IK remains within reach while the torso drives the heavy swing.",
+    "Aligned the secondary palm's wrist-to-palm vector to the same perpendicular grip orientation as the primary hand and made the maul the default equipped weapon."
   ]
 };
  window.EDITOR_CHARACTER_BUNDLES=window.EDITOR_CHARACTER_BUNDLES||[];
