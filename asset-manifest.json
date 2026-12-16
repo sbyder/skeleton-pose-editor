@@ -75,8 +75,10 @@
       "state": "local_draft",
       "rig_id": "humanoid_biped_3q_right",
       "rig_version": 2,
-      "partCount": 23,
-      "svgCount": 23
+      "partCount": 21,
+      "svgCount": 21,
+      "local_revision": 2,
+      "notes": "Refined head, fists and tapered lower torso; hand pivots coincide with wrist joints; no separate wrist SVG parts."
     }
   ]
 }
