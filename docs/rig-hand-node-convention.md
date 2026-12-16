@@ -37,6 +37,8 @@ edge = pose.p[hand] - pose.p[wrist]
 
 The weapon's authored grip axis is aligned to one of the two perpendicular directions of this edge. Those two directions are opposites; selecting one is an explicit orientation choice, not something to guess independently in every animation frame.
 
+The renderer selects between the two perpendicular directions through the explicit `weaponGripDirection` on the motion or `gripDirection` on the weapon. The default is `outward`; use `inward` when the intended grip/pose requires the opposite direction (for example, a reverse grip or an inward-facing throw pose). This is a bind/motion design choice, not a new angle to guess independently on each frame.
+
 Consequences:
 
 - If wrist and hand occupy the same point, the edge has zero length. Its angle is undefined.
