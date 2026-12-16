@@ -140,6 +140,7 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
      <section id="assetPartControls" class="asset-part-controls" hidden>
       <div class="asset-part-head"><strong>SVG 部件变换</strong><span id="assetPartName">未选择</span></div>
       <div class="asset-fields"><label>部件自身旋转<input id="assetPartRotation" type="number" step="1"></label><label>局部偏移 X<input id="assetPartOffsetX" type="number" step="1"></label><label>局部偏移 Y<input id="assetPartOffsetY" type="number" step="1"></label><label>SVG 横向缩放<input id="assetPartScaleX" type="number" min="0.2" max="3" step="0.01"></label><label>SVG 纵向缩放<input id="assetPartScaleY" type="number" min="0.2" max="3" step="0.01"></label></div>
+      <select id="assetPartDragMode" aria-label="画布手势"><option value="none">关闭 SVG 拖拽</option><option value="move">拖动平移 SVG 图片</option><option value="rotate">拖动旋转 SVG 图片</option></select>
       <div class="asset-part-help">关节旋转属于动作关键帧；SVG 图片平移和旋转属于角色部件校正，对该角色所有动作生效。旋转以部件自身锚点为中心。</div>
       <button id="assetResetPart" class="sm">重置当前 SVG 部件</button>
      </section>
