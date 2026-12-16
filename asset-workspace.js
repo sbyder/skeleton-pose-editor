@@ -207,7 +207,7 @@ function renderList(){
  }
 }
 const humanDisplay={"pelvis":{"rotationDeg":0},"spine_lower":{"rotationDeg":0},"chest":{"rotationDeg":1},"head":{"rotationDeg":-2},"upper_arm_l":{"rotationDeg":25.76},"forearm_l":{"rotationDeg":-27},"wrist_l":{"rotationDeg":6},"upper_arm_r":{"rotationDeg":-16.74},"forearm_r":{"rotationDeg":-43},"wrist_r":{"rotationDeg":4},"thigh_l":{"rotationDeg":8},"thigh_r":{"rotationDeg":-9},"shoulder_r":{"rotationDeg":35},"shoulder_l":{"rotationDeg":-35}};
-function displayFor(rig){return rig.displayPose??(rig.id==='humanoid_biped_3q_right'?humanDisplay:null)}
+function displayFor(rig){return rig.displayPose??((rig.baseRig?.id??rig.id)==='humanoid_biped_3q_right'?humanDisplay:null)}
 const poseBar=document.createElement('div');
 poseBar.className='asset-motion-tools';
 const poseChoice=document.createElement('select');
@@ -236,7 +236,63 @@ capture.onclick=()=>{
  toast('已设为展示姿态 · 在骨架页导出 Rig JSON 后保留');
 };
 const hint=document.createElement('span');
-poseBar.append(poseChoice,capture,hint);els.motionTools.before(poseBar);
+function shapedBones(rig,skin){
+ return rig.bones.map(b=>{
+  const bind=skin?.bindPose?.[b.id],o=skin?.boneOverrides?.[b.id]||{};
+  const [u,v]=bind?.restOffset??[b.bindOffset?.x,b.bindOffset?.y];
+  const x=u*(o.lengthScale??1)+(o.offsetX??0),y=v*(o.lengthScale??1)+(o.offsetY??0);
+  if(!Number.isFinite(x)||!Number.isFinite(y))throw Error('缺少有效关节坐标 '+b.id);
+  return {...b,bindOffset:{x,y},defaultRotationDeg:(b.defaultRotationDeg??0)+(bind?.rotationDeg??0)+(o.rotationDeg??0)};
+ });
+}
+function extractVariant(rig,skin,id,name){
+ if(!/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,119}$/.test(id)||[rig.id,rig.baseRig?.id].includes(id))throw Error('请输入独立的变体 ID');
+ const baseRig=rig.baseRig??{id:rig.id,version:skin.rig.version};
+ const variant={...rig,id,name,version:'1.0.0',baseRig,bones:shapedBones(rig,skin)};
+ const display=displayFor(rig);
+ if(display)variant.displayPose=display;
+ return variant;
+}
+function adaptClip(motion,source,target,skin,gain=1){
+ const from=new Map(source.bones.map(b=>[b.id,b.bindOffset]));
+ const to=shapedBones(target,skin);
+ const length=(o)=>Math.hypot(o?.x||0,o?.y||0);
+ const factors=new Map(to.map(b=>{
+  const rest=length(from.get(b.id));
+  return [b.id,rest?length(b.bindOffset)/rest:1];
+ }));
+ const clip=structuredClone(motion);
+ for(const t of clip.tracks){
+  // For a rotation, the outgoing segment determines the end point's arc.
+  const children=to.filter(b=>b.parentId===t.boneId);
+  const factor=children.length===1?factors.get(children[0].id):1;
+  const weight=t.channel==='rotationDeg'?gain*Math.min(1.25,Math.max(.65,1/(factor||1))):
+    ['translateX','translateY','offsetX','offsetY'].includes(t.channel)?factors.get(t.boneId)??1:1;
+  for(const k of t.keyframes)k.value=+(k.value*weight).toFixed(5);
+ }
+ return clip;
+}
+const variantButton=document.createElement('button'),fitButton=document.createElement('button');
+variantButton.className=fitButton.className='sm';
+variantButton.textContent='提取骨架变体';
+variantButton.title='将角色的骨长、偏移及基础旋转合并到独立 Rig JSON，不改动当前角色';
+variantButton.onclick=()=>{
+ const skin=getCharacter()?.data;if(!skin)return;
+ const id=prompt('输入新变体 ID',skin.id+'_body');if(!id)return;
+ try{downloadJSON(id+'_rig.json',extractVariant(getRig(),skin,id,skin.name+' · 体型'))}catch(e){toast(e.message)}
+};
+fitButton.textContent='适配为角色动作';
+fitButton.title='按当前体型调整摆幅并创建可撤销的角色动作副本';
+fitButton.onclick=()=>{
+ const skin=getCharacter()?.data,m=getSelectedMotion();if(!skin||!m)return;
+ const copy=adaptClip(stripMeta(m),getRig(),getRig(),skin);
+ pushHistory();playing=false;copy.id=m.id.slice(0,85)+'_fit_'+Date.now();
+ copy.name=m.name+' · '+skin.name;copy.rig=clone(skin.rig);copy.target={type:'character',id:skin.id};
+ copy._meta={state:'local_draft',scope:'character',source:'derived',sourceMotionId:m.id,rigId:activeRigId,characterId:skin.id};
+ localDrafts.push(copy);activeTab='characters';characterSubtab='motions';markChanged();selectMotion(copy.id);
+ toast('已生成角色动作副本，请检查落脚和关节穿插');
+};
+poseBar.append(poseChoice,capture,variantButton,fitButton,hint);els.motionTools.before(poseBar);
 function currentPoseMotion(){
  if(!isMotionMode()&&poseChoice.value!=='idle'){
   const pose=poseChoice.value==='display'?displayFor(getRig()):null;
@@ -388,6 +444,8 @@ function renderTimeline(){
 }
 function renderActions(){els.export.textContent=activeTab==='rig'?'导出 Rig JSON':isCharacterMotionMode()||activeTab==='rigMotions'?'导出 Motion JSON':'导出角色包 JSON'}
 function renderAll(){
+ variantButton.hidden=activeTab!=='characters'||isMotionMode()||!getCharacter();
+ fitButton.hidden=activeTab!=='rigMotions'||!getCharacter()||!getSelectedMotion();
  const animating=isMotionMode();
  poseChoice.hidden=animating;capture.hidden=!animating;capture.disabled=!getSelectedMotion();
  hint.textContent=animating?'空格 播放 / 暂停 · ← → 跳关键帧':poseChoice.value==='display'&&!displayFor(getRig())?'未设置展示姿态，使用绑定姿态':'只影响预览 · Ctrl Z 撤销';
