@@ -77,8 +77,8 @@
       "rig_version": 2,
       "partCount": 21,
       "svgCount": 21,
-      "local_revision": 2,
-      "notes": "Refined head, fists and tapered lower torso; hand pivots coincide with wrist joints; no separate wrist SVG parts."
+      "local_revision": 3,
+      "notes": "Hand SVG parts attach to wrist nodes at the palm root; hand nodes are non-rendering palm-center locators with non-zero offsets, preserving wrist-to-hand weapon alignment."
     }
   ]
 }
