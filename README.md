@@ -113,3 +113,12 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
 - 将左右手骨骼绑定点移至腕关节，手掌掌根从腕点开始。
 - 收窄下腰段并加宽骨盆段，强化下躯干的倒梯形轮廓。
 - 所有改动仅作用于裂山本地角色草稿，不改动通用 Rig。
+
+
+### V14.2 — 巨人哥布林·裂山解剖修订
+
+- Refined the head into a stern three-quarter goblin face with a heavier brow, narrower eyes, an angular muzzle and smaller tusks.
+- Redrew both hands as distinct fists. The hand pivots now sit directly on the wrist joints (zero child offset); wrist joints remain in the skeleton but no separate wrist SVG is drawn.
+- Reshaped the lower torso into a broad-top, narrow-bottom trapezoid.
+- Preserved the existing display-pose placements and the other character-specific joint/part adjustments.
+- The local character bundle now contains 21 SVG parts; this remains a local editor draft and is not uploaded to the RPG asset server.
