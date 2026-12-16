@@ -206,11 +206,48 @@ function renderList(){
   const importButton=document.createElement('button');importButton.className='primary';importButton.textContent='＋ 导入角色包 JSON';importButton.onclick=()=>els.importFile.click();els.actions.appendChild(importButton)
  }
 }
-function currentPoseMotion(){return previewMotion()||{id:'rest_pose',durationMs:1000,loop:true,tracks:[]}}
+const humanDisplay={"pelvis":{"rotationDeg":0},"spine_lower":{"rotationDeg":0},"chest":{"rotationDeg":1},"head":{"rotationDeg":-2},"upper_arm_l":{"rotationDeg":25.76},"forearm_l":{"rotationDeg":-27},"wrist_l":{"rotationDeg":6},"upper_arm_r":{"rotationDeg":-16.74},"forearm_r":{"rotationDeg":-43},"wrist_r":{"rotationDeg":4},"thigh_l":{"rotationDeg":8},"thigh_r":{"rotationDeg":-9},"shoulder_r":{"rotationDeg":35},"shoulder_l":{"rotationDeg":-35}};
+function displayFor(rig){return rig.displayPose??(rig.id==='humanoid_biped_3q_right'?humanDisplay:null)}
+const poseBar=document.createElement('div');
+poseBar.className='asset-motion-tools';
+const poseChoice=document.createElement('select');
+poseChoice.setAttribute('aria-label','静态预览姿态');
+poseChoice.add(new Option('展示姿态','display'));
+poseChoice.add(new Option('绑定姿态','bind'));
+poseChoice.add(new Option('原待机预览','idle'));
+poseChoice.onchange=()=>{playing=false;currentTime=0;cameraCache=null;renderAll()};
+const capture=document.createElement('button');
+capture.className='sm';capture.textContent='设为骨架展示姿态';
+capture.title='仅保存当前帧的关节旋转和位移，不包含角色外观修正。请在骨架页导出 Rig JSON。';
+capture.onclick=()=>{
+ const m=getSelectedMotion();if(!m)return;
+ if(m.tracks.some(t=>['scaleX','scaleY'].includes(t.channel)))return toast('展示姿态仅支持旋转与位移，请选择无缩放的动作');
+ playing=false;
+ const pose={};
+ for(const b of getRig().bones){
+  const row={};
+  for(const k of ['rotationDeg','offsetX','offsetY']){
+   const v=trackValue(m,b.id,k,currentTime);
+   if(v)row[k]=+v.toFixed(4);
+  }
+  if(Object.keys(row).length)pose[b.id]=row;
+ }
+ pushHistory();ensureRigEdit().displayPose=pose;poseChoice.value='display';markChanged();renderAll();
+ toast('已设为展示姿态 · 在骨架页导出 Rig JSON 后保留');
+};
+const hint=document.createElement('span');
+poseBar.append(poseChoice,capture,hint);els.motionTools.before(poseBar);
+function currentPoseMotion(){
+ if(!isMotionMode()&&poseChoice.value!=='idle'){
+  const pose=poseChoice.value==='display'?displayFor(getRig()):null;
+  const tracks=Object.entries(pose||{}).flatMap(([boneId,row])=>Object.entries(row).map(([channel,value])=>({boneId,channel,keyframes:[{timeMs:0,value}]})));
+  return {id:'display_pose',durationMs:1000,tracks};
+ }
+return previewMotion()||{id:'rest_pose',durationMs:1000,loop:true,tracks:[]}}
 function trackValue(motion,boneId,channel,time){
- const track=motion?.tracks?.find(t=>t.boneId===boneId&&t.channel===channel),keys=track?.keyframes||[];if(!keys.length)return 0;
+ const track=motion?.tracks?.find(t=>t.boneId===boneId&&(t.channel===channel||t.channel===({offsetX:'translateX',offsetY:'translateY'})[channel])),keys=track?.keyframes||[];if(!keys.length)return 0;
  const sorted=keys.slice().sort((a,b)=>a.timeMs-b.timeMs);if(time<=sorted[0].timeMs)return sorted[0].value;
- for(let i=0;i<sorted.length-1;i++){const a=sorted[i],b=sorted[i+1];if(time<=b.timeMs){const f=(time-a.timeMs)/Math.max(1,b.timeMs-a.timeMs),s=f*f*(3-2*f);return a.value+(b.value-a.value)*s}}
+ for(let i=0;i<sorted.length-1;i++){const a=sorted[i],b=sorted[i+1];if(time<=b.timeMs){const f=(time-a.timeMs)/Math.max(1,b.timeMs-a.timeMs),s=track.interpolation==="step"?(f===1?1:0):track.interpolation==="linear"?f:track.interpolation==="easeInOut"?(f<.5?2*f*f:1-(-2*f+2)**2/2):f*f*(3-2*f);return a.value+(b.value-a.value)*s}}
  return sorted[sorted.length-1].value
 }
 function baseOffset(bone,character){const bind=character?.data?.bindPose?.[bone.id];if(Array.isArray(bind?.restOffset))return{x:Number(bind.restOffset[0])||0,y:Number(bind.restOffset[1])||0};return bone.bindOffset||{x:0,y:0}}
@@ -351,6 +388,9 @@ function renderTimeline(){
 }
 function renderActions(){els.export.textContent=activeTab==='rig'?'导出 Rig JSON':isCharacterMotionMode()||activeTab==='rigMotions'?'导出 Motion JSON':'导出角色包 JSON'}
 function renderAll(){
+ const animating=isMotionMode();
+ poseChoice.hidden=animating;capture.hidden=!animating;capture.disabled=!getSelectedMotion();
+ hint.textContent=animating?'空格 播放 / 暂停 · ← → 跳关键帧':poseChoice.value==='display'&&!displayFor(getRig())?'未设置展示姿态，使用绑定姿态':'只影响预览 · Ctrl Z 撤销';
  renderTabs();renderRigList();renderOverview();renderList();renderCharacterSubtabs();renderCharacterMotionPicker();renderActions();renderTimeline();renderInspector();drawPreview();
  els.status.textContent='同步自资产服务器 · '+rigRecords.length+' 套骨架 · '+allCharacters().length+' 个已载入角色'+(hasUnsavedChanges?' · 本次会话有未导出修改（刷新会丢失）':'');
  window.__rpgCharacterRepaint=()=>{cameraCache=null;renderAll()}
@@ -536,7 +576,7 @@ function dragBoneTo(target){
  }
  if(dragging.mode==='character'){
   const pose=resolvePose(rig,currentPoseMotion(),currentTime,character),parent=bone.parentId?pose.p[bone.parentId]:{x:0,y:0},local=rotateVector({x:target.x-parent.x,y:target.y-parent.y},-(bone.parentId?pose.r[bone.parentId]||0:0)),base=baseOffset(bone,character),over=character?.data?.boneOverrides?.[bone.id]||{},scale=Number.isFinite(Number(over.lengthScale))&&Number(over.lengthScale)>0?Number(over.lengthScale):1;
-  character.data.boneOverrides=character.data.boneOverrides||{};const current={...(character.data.boneOverrides[bone.id]||{})},x=local.x-base.x*scale,y=local.y-base.y*scale;
+  character.data.boneOverrides=character.data.boneOverrides||{};const current={...(character.data.boneOverrides[bone.id]||{})},x=local.x-base.x*scale-trackValue(currentPoseMotion(),bone.id,'offsetX',currentTime),y=local.y-base.y*scale-trackValue(currentPoseMotion(),bone.id,'offsetY',currentTime);
   if(Math.abs(x)<.001)delete current.offsetX;else current.offsetX=x;if(Math.abs(y)<.001)delete current.offsetY;else current.offsetY=y;
   if(Object.keys(current).length)character.data.boneOverrides[bone.id]=current;else delete character.data.boneOverrides[bone.id];
   drawPreview();renderInspector()
@@ -561,7 +601,7 @@ function exportCharacterBundle(){
 }
 function exportCurrent(){
  const rig=getRig(),character=getCharacter();
- if(activeTab==='rig'){const data=clone(rig);data.assetType='rig_template';data.schemaVersion=data.schemaVersion||'1.0.0';downloadJSON(rig.id+'_rig.json',data);return}
+ if(activeTab==='rig'){const data=clone(rig);if(displayFor(rig))data.displayPose=clone(displayFor(rig));data.assetType='rig_template';data.schemaVersion=data.schemaVersion||'1.0.0';downloadJSON(rig.id+'_rig.json',data);return}
  if(activeTab==='characters'&&!isCharacterMotionMode()){exportCharacterBundle();return}
  const motion=getSelectedMotion();if(!motion)return toast('没有选中的动作');downloadJSON(motion.id+'_motion.json',stripMeta(motion))
 }
@@ -606,9 +646,20 @@ els.time.addEventListener('input',()=>{playing=false;setTime(els.time.value)});e
 els.prevKey.addEventListener('click',()=>navigateKeyframe(-1));els.nextKey.addEventListener('click',()=>navigateKeyframe(1));els.removeKey.addEventListener('click',removeCurrentKey);
 els.undo.addEventListener('click',undo);els.redo.addEventListener('click',redo);els.resetMotion.addEventListener('click',resetCurrentMotion);
 els.importFile.addEventListener('change',e=>{importCharacter(e.target.files?.[0]);e.target.value=''});
+let pendingDrag=null;
+els.canvas.style.touchAction='none';
 els.canvas.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ pendingDrag={pointerId:e.pointerId,clientX:e.clientX,clientY:e.clientY};
+ els.canvas.setPointerCapture(e.pointerId);
+ playing=false;renderTimeline();
+ if(isMotionMode()||activeTab!=='characters'||els.partDragMode.value==='none'||!selectedBoneId){
+  selectedBoneId=nearestBone(pointerPosition(e));renderInspector();drawPreview();
+ }
+});
+function beginDrag(e){
  const screen=pointerPosition(e),character=getCharacter(),gesture=els.partDragMode.value;
- if(activeTab==='characters'&&character&&selectedBoneId&&gesture!=='none'){
+ if(!isMotionMode()&&activeTab==='characters'&&character&&selectedBoneId&&gesture!=='none'){
   const part=character.data.parts?.find(p=>p.boneId===selectedBoneId);
   if(part){
    const result=drawPreview(),world=screenToWorld(screen,result.fit),pose=result.pose,override=character.data.partOverrides?.[part.id]||{},boneRotation=pose.r[selectedBoneId]||0,offsetWorld=rotateVector({x:Number(override.offsetX)||0,y:Number(override.offsetY)||0},boneRotation),pivot=pose.p[selectedBoneId],pivotWorld={x:pivot.x+offsetWorld.x,y:pivot.y+offsetWorld.y};
@@ -619,16 +670,28 @@ els.canvas.addEventListener('pointerdown',e=>{
  const bone=nearestBone(screen);if(!bone){selectedBoneId=null;renderInspector();return}
  selectedBoneId=bone;playing=false;renderInspector();
  if(isMotionMode()){
-  const motion=ensureEditableMotion();if(!motion)return;pushHistory();
+  pushHistory();const motion=ensureEditableMotion();if(!motion)return;
   dragging={boneId:bone,fit:drawPreview().fit,mode:els.motionDragMode.value==='offset'?'motionOffset':'motionIK',motionId:motion.id};els.canvas.setPointerCapture(e.pointerId)
  }else if(activeTab==='characters'){
   pushHistory();dragging={boneId:bone,fit:drawPreview().fit,mode:'character'};els.canvas.setPointerCapture(e.pointerId)
  }
-});
-els.canvas.addEventListener('pointermove',e=>{if(!dragging)return;const target=screenToWorld(pointerPosition(e),dragging.fit);dragBoneTo(target)});
-function stopDrag(){if(!dragging)return;dragging=null;markChanged();renderAll();toast('修改已保留在本次会话；角色部件调整请导出角色包，动作调整请导出 Motion JSON')}
-els.canvas.addEventListener('pointerup',stopDrag);els.canvas.addEventListener('pointercancel',stopDrag);
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){e.preventDefault();(e.shiftKey?redo:undo)()}});
+}
+els.canvas.addEventListener('pointermove',e=>{
+ if(!e.isPrimary)return;
+ if(pendingDrag&&pendingDrag.pointerId===e.pointerId){
+  if(Math.hypot(e.clientX-pendingDrag.clientX,e.clientY-pendingDrag.clientY)<4)return;
+  const start=pendingDrag;pendingDrag=null;beginDrag(start);
+ }
+ if(!dragging)return;const target=screenToWorld(pointerPosition(e),dragging.fit);dragBoneTo(target)});
+function stopDrag(){pendingDrag=null;if(!dragging)return;dragging=null;markChanged();renderAll();toast('修改已保留在本次会话；角色部件调整请导出角色包，动作调整请导出 Motion JSON')}
+els.canvas.addEventListener('lostpointercapture',stopDrag);els.canvas.addEventListener('pointerup',stopDrag);els.canvas.addEventListener('pointercancel',stopDrag);
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+ if(isMotionMode()&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)togglePlayback();return}
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();playing=false;navigateKeyframe(e.key==='ArrowLeft'?-1:1);return}
+ }
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){e.preventDefault();(e.shiftKey?redo:undo)()}});
 activeRigId=rigRecords.find(r=>r.data.id==='humanoid_biped_3q_right')?.data.id||rigRecords[0].data.id;
 selectedCharacterId=getCharacters(activeRigId).find(c=>c.data.id==='hunched_goblin_bentback')?.data.id||getCharacters(activeRigId)[0]?.data.id||null;selectedWeaponId=getWeapons(getCharacter())[0]?.id||null;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';selectedRigMotionId=getRigMotions(getRig())[0]?.id||null;selectedMotionId=selectedRigMotionId;
 renderAll();
