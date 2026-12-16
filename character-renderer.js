@@ -53,36 +53,50 @@ function makeDrawSteps(bundle,motionOrId,weaponId){
  const data=bundle.data,lookup=new Map(data.parts.map(p=>[p.id,p]));
  const order=Array.isArray(data.drawOrder)?data.drawOrder:data.parts.slice().sort((a,b)=>(a.zIndex||0)-(b.zIndex||0)).map(p=>p.id);
  const all=order.map(id=>lookup.get(typeof id==='string'?id:id?.id)).filter(Boolean);
- // Weapons are an overlay layer: resolve them independently of drawOrder so
- // incomplete legacy drawOrder arrays cannot omit the selected weapon.
  const parts=all.filter(p=>!p.weaponId),weapons=data.parts.filter(p=>p.weaponId&&p.weaponId===weaponId);
  const upper=parts.filter(p=>['shoulder_r','upper_arm_r'].includes(p.boneId));
- const forearm=parts.filter(p=>['forearm_r','wrist_r'].includes(p.boneId));
- const hand=parts.filter(p=>p.boneId==='hand_r');
+ const forearm=parts.filter(p=>['forearm_r','wrist_r'].includes(p.boneId)&&p.id!=='hand_r');
+ const hand=parts.filter(p=>p.id==='hand_r'||p.boneId==='hand_r');
  const legs=parts.filter(p=>/^(thigh|shin|foot|toe)_[lr]$/.test(p.boneId));
  const torso=parts.filter(p=>['pelvis','spine_lower','chest','neck','head'].includes(p.boneId));
- const leftArm=parts.filter(p=>/^(shoulder|upper_arm|forearm|wrist|hand)_l$/.test(p.boneId));
+ const leftArm=parts.filter(p=>/^(shoulder|upper_arm|forearm|wrist|hand)_l$/.test(p.boneId)||p.id==='hand_l');
  const known=new Set([...upper,...forearm,...hand,...legs,...torso,...leftArm].map(p=>p.id));
  const extras=parts.filter(p=>!known.has(p.id));
  const rigId=bundle.data.rig?.id||bundle.rig?.id;
  if(rigId&&rigId!=="humanoid_biped_3q_right"){
-  // Non-human rigs keep their authored body order, but the selected weapon
-  // is always the final overlay so it cannot be painted beneath the hand.
   return[{items:[...parts,...weapons],weaponAfter:false}];
  }
  const layers=motionLayers(motionOrId,bundle),steps=[];
- const add=(items,weaponAfter=false)=>{if(items.length)steps.push({items,weaponAfter})};
+ const add=items=>{if(items.length)steps.push({items,weaponAfter:false})};
+ const twoHanded=weapons.some(part=>(data.weapons||[]).find(w=>w.id===part.weaponId)?.twoHandedRender===true);
+ if(twoHanded){
+  // A two-hand haft crosses the torso: paint the weapon over the torso,
+  // then paint both gripping hands over the shaft.
+  if(layers.upperArm==='rear')add(upper);
+  if(layers.forearmWeapon==='rear')add(forearm);
+  add(legs);
+  if(layers.upperArm==='back')add(upper);
+  if(layers.forearmWeapon==='back')add(forearm);
+  add(extras);
+  add(torso);
+  if(layers.forearmWeapon==='front')add(forearm);
+  add(weapons);
+  add(leftArm);
+  add(hand);
+  if(layers.upperArm==='front')add(upper);
+  return steps;
+ }
  const rightArm=()=>[...forearm,...hand,...weapons];
  if(layers.upperArm==='rear')add(upper);
- if(layers.forearmWeapon==='rear')add(rightArm())
+ if(layers.forearmWeapon==='rear')add(rightArm());
  add(legs);
  if(layers.upperArm==='back')add(upper);
- if(layers.forearmWeapon==='back')add(rightArm())
+ if(layers.forearmWeapon==='back')add(rightArm());
  add(extras);
  add(torso);
  add(leftArm);
  if(layers.upperArm==='front')add(upper);
- if(layers.forearmWeapon==='front')add(rightArm())
+ if(layers.forearmWeapon==='front')add(rightArm());
  return steps;
 }
 function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,weaponId){
