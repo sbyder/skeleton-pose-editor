@@ -67,5 +67,16 @@
       "trackCount": 14
     }
   ],
-  "note": "Only approved server assets are marked approved. Local procedural motion previews and editor drafts are browser-local, not server assets."
+  "note": "Only approved server assets are marked approved. Local procedural motion previews and editor drafts are browser-local, not server assets.",
+  "localCharacters": [
+    {
+      "id": "giant_goblin_cragbreaker",
+      "version": 1,
+      "state": "local_draft",
+      "rig_id": "humanoid_biped_3q_right",
+      "rig_version": 2,
+      "partCount": 23,
+      "svgCount": 23
+    }
+  ]
 }
