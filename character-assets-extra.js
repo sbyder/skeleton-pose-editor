@@ -502,7 +502,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
           42,
           145
         ],
-        "rotationDeg": -38
+        "rotationDeg": 0
       },
       "wrist_r": {
         "restOffset": [
@@ -974,10 +974,10 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         "asset": "weapons/giant_goblin_stone_maul.svg",
         "coordinateSpace": "bone_local",
         "bounds": {
-          "x": -118,
-          "y": -292,
-          "width": 236,
-          "height": 528
+          "x": -135,
+          "y": -355,
+          "width": 270,
+          "height": 870
         },
         "zIndex": 231,
         "slot": "weapon",
@@ -1127,9 +1127,48 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             "max": 0.88
           },
           "description": "左手握点必须位于右手主握点的锤头侧；通过双骨段 IK 约束在柄轴上滑动。"
-        }
+        },
+        "gripDirection": "inward"
       }
-    ]
+    ],
+    "defaultPose": {
+      "pelvis": {
+        "rotationDeg": 0
+      },
+      "spine_lower": {
+        "rotationDeg": 0
+      },
+      "chest": {
+        "rotationDeg": 0
+      },
+      "head": {
+        "rotationDeg": 0
+      },
+      "shoulder_l": {
+        "rotationDeg": 0
+      },
+      "upper_arm_l": {
+        "rotationDeg": 0
+      },
+      "forearm_l": {
+        "rotationDeg": 0
+      },
+      "wrist_l": {
+        "rotationDeg": 0
+      },
+      "shoulder_r": {
+        "rotationDeg": 0
+      },
+      "upper_arm_r": {
+        "rotationDeg": 0
+      },
+      "forearm_r": {
+        "rotationDeg": 0
+      },
+      "wrist_r": {
+        "rotationDeg": 0
+      }
+    }
   },
   "files": {
     "parts/neck.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-60 -100 120 150\"><defs>\n<linearGradient id=\"skin\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b6bd62\"/><stop offset=\".38\" stop-color=\"#879644\"/><stop offset=\".78\" stop-color=\"#596b36\"/><stop offset=\"1\" stop-color=\"#35452c\"/></linearGradient>\n<linearGradient id=\"light\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#d0cb78\"/><stop offset=\"1\" stop-color=\"#83934a\"/></linearGradient>\n<linearGradient id=\"shadow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#66763b\"/><stop offset=\"1\" stop-color=\"#35452d\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#95613d\"/><stop offset=\".55\" stop-color=\"#65432f\"/><stop offset=\"1\" stop-color=\"#3e3428\"/></linearGradient>\n<linearGradient id=\"metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b4a58a\"/><stop offset=\".45\" stop-color=\"#6e6a5c\"/><stop offset=\"1\" stop-color=\"#373b34\"/></linearGradient>\n</defs><path d=\"M-39 -4 Q-49 -30 -34 -63 Q-16 -85 18 -73 Q42 -61 38 -28 L25 24 Q-1 42 -30 19Z\" fill=\"#879644\" stroke=\"#263027\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-25 -43 Q0 -27 26 -43\" fill=\"none\" stroke=\"#c6bd72\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg>",
@@ -1159,6 +1198,43 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
     {
       "assetType": "motion_clip",
       "schemaVersion": "1.0.0",
+      "id": "giant_goblin_stone_maul_idle_v1",
+      "name": "裂山重锤 · 双手持握待机",
+      "target": {
+        "type": "character",
+        "id": "giant_goblin_cragbreaker"
+      },
+      "rig": {
+        "id": "humanoid_biped_3q_right",
+        "version": 2
+      },
+      "durationMs": 1000,
+      "loop": true,
+      "layer": "primary",
+      "blendMode": "override",
+      "weaponId": "giant_goblin_stone_maul",
+      "weaponType": "hammer",
+      "motionRole": "idle",
+      "weaponGripDirection": "inward",
+      "tracks": [],
+      "secondaryGripTrack": {
+        "boneId": "wrist_l",
+        "mode": "two_bone_ik_sliding",
+        "shaftParameterKeyframes": [
+          {
+            "timeMs": 0,
+            "value": 0.4
+          },
+          {
+            "timeMs": 1000,
+            "value": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "assetType": "motion_clip",
+      "schemaVersion": "1.0.0",
       "id": "giant_goblin_stone_maul_slam_v2",
       "name": "裂山重锤 · 双手蓄力砸击",
       "target": {
@@ -1176,7 +1252,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
       "weaponId": "giant_goblin_stone_maul",
       "weaponType": "hammer",
       "motionRole": "attack",
-      "weaponGripDirection": "outward",
+      "weaponGripDirection": "inward",
       "tracks": [
         {
           "boneId": "pelvis",
@@ -1329,23 +1405,23 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 180,
-              "value": -12
+              "value": 0
             },
             {
               "timeMs": 380,
-              "value": -30.124
+              "value": 0
             },
             {
               "timeMs": 560,
-              "value": -19.833
+              "value": 0
             },
             {
               "timeMs": 660,
-              "value": -31.349
+              "value": 0
             },
             {
               "timeMs": 780,
-              "value": -31.587
+              "value": 0
             },
             {
               "timeMs": 1040,
@@ -1364,23 +1440,23 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 180,
-              "value": -24
+              "value": 0
             },
             {
               "timeMs": 380,
-              "value": -75.79
+              "value": 0
             },
             {
               "timeMs": 560,
-              "value": -70
+              "value": 0
             },
             {
               "timeMs": 660,
-              "value": 24.353
+              "value": 0
             },
             {
               "timeMs": 780,
-              "value": 15.599
+              "value": 0
             },
             {
               "timeMs": 1040,
@@ -1399,23 +1475,23 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 180,
-              "value": -18
+              "value": 0
             },
             {
               "timeMs": 380,
-              "value": -36.288
+              "value": 0
             },
             {
               "timeMs": 560,
-              "value": -74.007
+              "value": 0
             },
             {
               "timeMs": 660,
-              "value": -3.773
+              "value": 0
             },
             {
               "timeMs": 780,
-              "value": -1.392
+              "value": 0
             },
             {
               "timeMs": 1040,
@@ -1434,23 +1510,23 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 180,
-              "value": -8
+              "value": 0
             },
             {
               "timeMs": 380,
-              "value": -25.989
+              "value": 0
             },
             {
               "timeMs": 560,
-              "value": -5.554
+              "value": 0
             },
             {
               "timeMs": 660,
-              "value": 1.951
+              "value": 0
             },
             {
               "timeMs": 780,
-              "value": -8.885
+              "value": 0
             },
             {
               "timeMs": 1040,
@@ -1744,11 +1820,11 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             "value": 0.4
           }
         ],
-        "note": "Left wrist is solved onto the head-side section of the haft throughout the motion."
+        "note": "The left wrist is constrained to the rendered haft transform. The IK solver may adjust the parameter within the allowed shaft range to keep the target reachable."
       }
     }
   ],
-  "localRevision": 6,
+  "localRevision": 7,
   "localChangeLog": [
     "Redrew head with a stern three-quarter expression, heavier brow, narrower eyes, an angular muzzle and smaller tusks.",
     "Redrew both hands as distinct heavy fists with visible knuckles and thumb wrap.",
@@ -1763,7 +1839,11 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
     "Added a 1040 ms heavy two-arm overhead slam with anticipation, impact recoil, and recovery.",
     "Lengthened the maul haft and added a dedicated second-hand grip region.",
     "Based the attack clip on the user's edited motion; the left arm tracks reposition the second hand along the haft. Added explicit slide guide metadata; renderer IK support remains future work.",
-    "Corrected the grip order and added a two-bone IK constraint for the left hand; the default bind pose is now two-handed."
+    "Corrected the grip order and added a two-bone IK constraint for the left hand; the default bind pose is now two-handed.",
+    "Fixed the actual rendered bounds to match the extended maul SVG viewBox.",
+    "Reversed the grip direction so the hammer head faces toward the left hand, placing the second grip on the head-side of the primary hand.",
+    "Changed the default character preview to a character-specific two-handed hold pose and added an idle clip.",
+    "Neutralized right-arm attack offsets so the left-hand IK remains within reach while the torso drives the heavy swing."
   ]
 };
  window.EDITOR_CHARACTER_BUNDLES=window.EDITOR_CHARACTER_BUNDLES||[];
