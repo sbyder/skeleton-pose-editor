@@ -24,15 +24,10 @@ const rigEdits={};
 let hasUnsavedChanges=false;
 let activeRigId='humanoid_biped_3q_right',activeTab='rig',characterSubtab='profile',selectedCharacterId=null,selectedWeaponId=null,selectedMotionId=null,selectedRigMotionId=null,selectedBoneId=null,currentTime=0,playing=false,raf=0,lastTick=0,dragging=null,showBones=true,showLabels=false,cameraCache=null;
 const undoStack=[],redoStack=[];
-const profileGestureRow=document.getElementById('assetProfileGestureRow');
-const partGestureLabel=document.createElement('label');
-partGestureLabel.className='asset-part-drag';
-partGestureLabel.append('画布手势 ');
-const partGestureSelect=document.getElementById('assetPartDragMode');
-partGestureLabel.appendChild(partGestureSelect);
-
 const $=id=>document.getElementById(id);
-const els={rigList:$('assetRigList'),rigTitle:$('assetRigTitle'),rigSubtitle:$('assetRigSubtitle'),rigMeta:$('assetRigMeta'),tabs:Array.from(document.querySelectorAll('[data-asset-tab]')),characterSubtabs:$('assetCharacterSubtabs'),characterSubtabButtons:Array.from(document.querySelectorAll('[data-character-subtab]')),characterMotionBar:$('assetCharacterMotionBar'),characterMotionList:$('assetCharacterMotionList'),deriveMotionSelect:$('assetDeriveMotionSelect'),createCharacterMotion:$('assetCreateCharacterMotion'),exportCharacterBundle:$('assetExportCharacterBundle'),motionTools:$('assetMotionTools'),motionDragMode:$('assetMotionDragMode'),groundLock:$('assetGroundLock'),prevKey:$('assetPrevKey'),nextKey:$('assetNextKey'),removeKey:$('assetRemoveKey'),undo:$('assetUndo'),redo:$('assetRedo'),resetMotion:$('assetResetMotion'),keyframes:$('assetKeyframes'),listHeading:$('assetListHeading'),items:$('assetItems'),actions:$('assetListActions'),previewName:$('assetPreviewName'),previewBadge:$('assetPreviewBadge'),canvas:$('assetCanvas'),showBones:$('assetShowBones'),showLabels:$('assetShowLabels'),weaponControl:$('assetWeaponControl'),weaponSelect:$('assetWeaponSelect'),timeline:$('assetTimeline'),play:$('assetPlay'),time:$('assetTime'),timeLabel:$('assetTimeLabel'),addKey:$('assetAddKey'),inspectorTitle:$('assetInspectorTitle'),boneSelect:$('assetBoneSelect'),boneInfo:$('assetBoneInfo'),hierarchyControls:$('assetHierarchyControls'),parentSelect:$('assetBoneParent'),applyParent:$('assetApplyParent'),rotation:$('assetBoneRotation'),offsetX:$('assetBoneOffsetX'),offsetY:$('assetBoneOffsetY'),lengthScale:$('assetBoneLengthScale'),partControls:$('assetPartControls'),partName:$('assetPartName'),partRotation:$('assetPartRotation'),partOffsetX:$('assetPartOffsetX'),partOffsetY:$('assetPartOffsetY'),partScaleX:$('assetPartScaleX'),partScaleY:$('assetPartScaleY'),partDragMode:$('assetPartDragMode'),resetPart:$('assetResetPart'),resetBone:$('assetResetBone'),preset:$('assetBodyPreset'),applyPreset:$('assetApplyPreset'),export:$('assetExport'),importFile:$('assetCharacterImport'),status:$('assetWorkspaceStatus')};
+const els={rigList:$('assetRigList'),rigTitle:$('assetRigTitle'),rigSubtitle:$('assetRigSubtitle'),rigMeta:$('assetRigMeta'),tabs:Array.from(document.querySelectorAll('[data-asset-tab]')),characterSubtabs:$('assetCharacterSubtabs'),characterSubtabButtons:Array.from(document.querySelectorAll('[data-character-subtab]')),characterMotionBar:$('assetCharacterMotionBar'),characterMotionList:$('assetCharacterMotionList'),deriveMotionSelect:$('assetDeriveMotionSelect'),createCharacterMotion:$('assetCreateCharacterMotion'),exportCharacterBundle:$('assetExportCharacterBundle'),motionTools:$('assetMotionTools'),motionDragMode:$('assetMotionDragMode'),groundLock:$('assetGroundLock'),prevKey:$('assetPrevKey'),nextKey:$('assetNextKey'),removeKey:$('assetRemoveKey'),undo:$('assetUndo'),redo:$('assetRedo'),resetMotion:$('assetResetMotion'),keyframes:$('assetKeyframes'),listHeading:$('assetListHeading'),items:$('assetItems'),actions:$('assetListActions'),previewName:$('assetPreviewName'),previewBadge:$('assetPreviewBadge'),canvas:$('assetCanvas'),showBones:$('assetShowBones'),showLabels:$('assetShowLabels'),weaponControl:$('assetWeaponControl'),weaponSelect:$('assetWeaponSelect'),timeline:$('assetTimeline'),play:$('assetPlay'),time:$('assetTime'),timeLabel:$('assetTimeLabel'),addKey:$('assetAddKey'),inspectorTitle:$('assetInspectorTitle'),boneSelect:$('assetBoneSelect'),boneInfo:$('assetBoneInfo'),hierarchyControls:$('assetHierarchyControls'),parentSelect:$('assetBoneParent'),applyParent:$('assetApplyParent'),rotation:$('assetBoneRotation'),offsetX:$('assetBoneOffsetX'),offsetY:$('assetBoneOffsetY'),lengthScale:$('assetBoneLengthScale'),partControls:$('assetPartControls'),partName:$('assetPartName'),partRotation:$('assetPartRotation'),partOffsetX:$('assetPartOffsetX'),partOffsetY:$('assetPartOffsetY'),partScaleX:$('assetPartScaleX'),partScaleY:$('assetPartScaleY'),partDragModeProfile:$('assetPartDragModeProfile'),partDragModeMotion:$('assetPartDragModeMotion'),resetPart:$('assetResetPart'),resetBone:$('assetResetBone'),preset:$('assetBodyPreset'),applyPreset:$('assetApplyPreset'),export:$('assetExport'),importFile:$('assetCharacterImport'),status:$('assetWorkspaceStatus')};
+els.partDragModeProfile.addEventListener('change',()=>{els.partDragModeMotion.value=els.partDragModeProfile.value});
+els.partDragModeMotion.addEventListener('change',()=>{els.partDragModeProfile.value=els.partDragModeMotion.value});
 function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',3200)}
 function allCharacters(){return [...serverBundles,...importedBundles]}
 function markChanged(){cameraCache=null;hasUnsavedChanges=true}
@@ -162,8 +157,6 @@ function renderCharacterSubtabs(){
 }
 function renderCharacterMotionPicker(){
  const visible=isCharacterMotionMode(),character=getCharacter();els.characterMotionBar.hidden=!visible;els.motionTools.hidden=!visible;
- if(visible){els.motionTools.appendChild(partGestureLabel);profileGestureRow.hidden=true}
- else{profileGestureRow.appendChild(partGestureLabel);profileGestureRow.hidden=!(activeTab==='characters'&&!!character)}
  if(!visible)return;
  const list=getCharacterMotions(character).filter(m=>!selectedWeaponId||!m.weaponId||m.weaponId===selectedWeaponId);
  if(!list.some(m=>m.id===selectedMotionId))selectedMotionId=list.find(m=>m.motionRole==='idle')?.id||list[0]?.id||null;
@@ -428,7 +421,7 @@ function renderInspector(){
  els.partControls.hidden=!showCharacterParts||!part;els.partName.textContent=part?(jointLabel(bone.id)+' · '+part.id):'无对应 SVG';
  els.partRotation.value=String(Number(partOverride.rotationDeg)||0);els.partOffsetX.value=String(Number(partOverride.offsetX)||0);els.partOffsetY.value=String(Number(partOverride.offsetY)||0);els.partScaleX.value=String(Number(partOverride.scaleX??1));els.partScaleY.value=String(Number(partOverride.scaleY??1));
  for(const input of [els.partRotation,els.partOffsetX,els.partOffsetY,els.partScaleX,els.partScaleY])input.disabled=!showCharacterParts||!part;
- els.partDragMode.disabled=!showCharacterParts||!part;els.resetPart.disabled=!showCharacterParts||!part||!Object.keys(partOverride).length;
+ els.partDragModeProfile.disabled=!showCharacterParts||!part;els.partDragModeMotion.disabled=!showCharacterParts||!part;els.resetPart.disabled=!showCharacterParts||!part||!Object.keys(partOverride).length;
  els.resetBone.disabled=!(isCharacter||isMotion);els.preset.disabled=!isCharacter||rig.id!=='humanoid_biped_3q_right';els.applyPreset.disabled=els.preset.disabled;
  els.resetBone.textContent=isCharacter?'重置此关节微调':'清除当前关节在此时间的关键帧';
  const hierarchyMode=activeTab==='rig';els.hierarchyControls.hidden=!hierarchyMode;els.parentSelect.replaceChildren();const blocked=descendantIds(rig,bone.id);
@@ -750,7 +743,7 @@ els.canvas.addEventListener('pointerdown',e=>{
  selectedBoneId=nearestBone(pointerPosition(e));renderInspector();drawPreview();
 });
 function beginDrag(e){
- const screen=pointerPosition(e),character=getCharacter(),gesture=els.partDragMode.value;
+ const screen=pointerPosition(e),character=getCharacter(),gesture=(isCharacterMotionMode()?els.partDragModeMotion:els.partDragModeProfile).value;
  if(!isMotionMode()&&activeTab==='characters'&&character&&selectedBoneId&&gesture!=='none'){
   const part=character.data.parts?.find(p=>p.boneId===selectedBoneId);
   if(!part){toast('当前关节没有对应 SVG 部件');return}
