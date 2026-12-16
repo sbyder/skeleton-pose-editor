@@ -38,9 +38,12 @@ function partBounds(part,svg){
  if(match)return{x:Number(match[1]),y:Number(match[2]),width:Number(match[3]),height:Number(match[4])};
  return{x:-100,y:-115,width:210,height:240};
 }
+function resolveMotion(motionOrId,bundle){
+ return motionOrId&&typeof motionOrId==='object'?motionOrId:
+  (window.EDITOR_DATA.motions||[]).find(x=>x.id===motionOrId)||(bundle.weaponMotions||[]).find(x=>x.id===motionOrId)||null;
+}
 function motionLayers(motionOrId,bundle){
- const m=motionOrId&&typeof motionOrId==='object'?motionOrId:
-  (window.EDITOR_DATA.motions||[]).find(x=>x.id===motionOrId)||(bundle.weaponMotions||[]).find(x=>x.id===motionOrId);
+ const m=resolveMotion(motionOrId,bundle);
  const base=window.EDITOR_DATA.renderDefaults?.rightArm||{upperArm:'rear',forearmWeapon:'rear'};
  const custom=m?.renderOrder?.rightArm||{};
  const valid=x=>['rear','back','front'].includes(x)?x:'rear';
@@ -108,7 +111,11 @@ function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,w
     if(grip?.mode==='perpendicular_to_attachment_edge'&&edgeA&&edgeB&&axisA&&axisB){
      const edgeAngle=Math.atan2(edgeB.y-edgeA.y,edgeB.x-edgeA.x)*180/Math.PI;
      const localAxisAngle=Math.atan2(axisB.y-axisA.y,axisB.x-axisA.x)*180/Math.PI;
-     const offsetAngle=Number(spec.gripAngleOffsetDeg??-90);
+     const baseOffsetAngle=Number(spec.gripAngleOffsetDeg??-90);
+     // The hand-edge relation determines the perpendicular axis; the motion
+     // chooses which of its two directions the weapon points toward.
+     const gripDirection=resolveMotion(motionOrId,bundle)?.weaponGripDirection||weapon?.gripDirection||'outward';
+     const offsetAngle=baseOffsetAngle+(gripDirection==='inward'?180:0);
      const correction=(edgeAngle+offsetAngle-localAxisAngle-(pose.r[part.boneId]||0))*Math.PI/180;
      const point=grip.point||{x:0,y:0},anchor=grip.handAnchor||{x:0,y:0};
      const sx=(Number.isFinite(Number(o.scaleX))?Number(o.scaleX):1)*partScaleX;
