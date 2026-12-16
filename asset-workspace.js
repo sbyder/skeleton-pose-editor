@@ -298,7 +298,8 @@ fitButton.onclick=()=>{
 poseBar.append(poseChoice,capture,variantButton,fitButton,hint);els.motionTools.before(poseBar);
 function currentPoseMotion(){
  if(!isMotionMode()&&poseChoice.value!=='idle'){
-  const pose=poseChoice.value==='display'?displayFor(getRig()):null;
+  const character=activeTab==='characters'?getCharacter():null;
+  const pose=poseChoice.value==='display'?(character?.data?.defaultPose||displayFor(getRig())):null;
   const tracks=Object.entries(pose||{}).flatMap(([boneId,row])=>Object.entries(row).map(([channel,value])=>({boneId,channel,keyframes:[{timeMs:0,value}]})));
   return {id:'display_pose',durationMs:1000,tracks};
  }
@@ -316,43 +317,82 @@ function bindPoseOffset(character,boneId,rig){
  return bone?.bindOffset||{x:0,y:0};
 }
 function solveTwoHandWeaponIK(rig,character,motion,time,p,r){
- const weapons=character?.data?.weapons||[],weapon=weapons.find(w=>w.secondaryGrip&&w.id===(character.data.defaultWeaponId||weapons[0]?.id));
+ const weapons=character?.data?.weapons||[];
+ const weapon=weapons.find(w=>w.secondaryGrip&&w.id===(character.data.defaultWeaponId||weapons[0]?.id));
  if(!weapon)return;
- const grip=weapon.grip||{},secondary=weapon.secondaryGrip,edge=grip.attachmentEdge||['wrist_r','hand_r'];
- const a=p[edge[0]],b=p[edge[1]],attach=weapon.attachBoneId||'wrist_r',pivot=p[attach];
- if(!a||!b||!pivot||!p.upper_arm_l||!p.forearm_l||!p.wrist_l)return;
- const edgeAngle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+ const grip=weapon.grip||{},secondary=weapon.secondaryGrip,attach=weapon.attachBoneId||'wrist_r';
+ const edge=grip.attachmentEdge||['wrist_r','hand_r'],edgeA=p[edge[0]],edgeB=p[edge[1]],pivot=p[attach];
+ const shoulder=p.upper_arm_l,elbow=p.forearm_l;
+ if(!edgeA||!edgeB||!pivot||!shoulder||!elbow||!p.wrist_l)return;
+ const edgeAngle=Math.atan2(edgeB.y-edgeA.y,edgeB.x-edgeA.x)*180/Math.PI;
  const axisA=grip.axisStart||{x:0,y:0},axisB=grip.axisEnd||{x:0,y:-1};
  const localAxisAngle=Math.atan2(axisB.y-axisA.y,axisB.x-axisA.x)*180/Math.PI;
- const dir=(motion?.weaponGripDirection||weapon.gripDirection||'outward')==='inward'?180:0;
- const correction=(edgeAngle-90+dir-localAxisAngle-(r[attach]||0))*Math.PI/180;
+ const direction=(motion?.weaponGripDirection||weapon.gripDirection||'outward')==='inward'?180:0;
+ const spec=window.EDITOR_DATA?.weapon||{},baseAngle=Number(spec.gripAngleOffsetDeg??-90);
  const o=weapon.offset||{},point=grip.point||{x:0,y:0},anchor=grip.handAnchor||{x:0,y:0};
  const sx=Number.isFinite(Number(o.scaleX))?Number(o.scaleX):1,sy=Number.isFinite(Number(o.scaleY))?Number(o.scaleY):1;
- const keys=motion?.secondaryGripTrack?.shaftParameterKeyframes||secondary.slideTrack||[];
- let t=Number(secondary.defaultParameter??.38);
- if(keys.length){const ks=keys.slice().sort((x,y)=>x.timeMs-y.timeMs);if(time<=ks[0].timeMs)t=ks[0].value;else if(time>=ks[ks.length-1].timeMs)t=ks[ks.length-1].value;else for(let i=0;i<ks.length-1;i++)if(time<=ks[i+1].timeMs){const u=(time-ks[i].timeMs)/Math.max(1,ks[i+1].timeMs-ks[i].timeMs);t=ks[i].value+(ks[i+1].value-ks[i].value)*u;break}}
- t=Math.max(Number(secondary.allowedRange?.min??.18),Math.min(Number(secondary.allowedRange?.max??.82),t));
- const sa=secondary.shaftAxis?.start||{x:0,y:80},sb=secondary.shaftAxis?.end||{x:0,y:330};
- const q={x:sa.x+(sb.x-sa.x)*t,y:sa.y+(sb.y-sa.y)*t};
- const ca=Math.cos(correction),sn=Math.sin(correction),wa=(r[attach]||0)*Math.PI/180,cw=Math.cos(wa),sw=Math.sin(wa);
- const lx=(Number(o.x)||0)+(Number(anchor.x)||0)+(q.x-point.x)*sx*ca-(q.y-point.y)*sy*sn;
- const ly=(Number(o.y)||0)+(Number(anchor.y)||0)+(q.x-point.x)*sx*sn+(q.y-point.y)*sy*ca;
- const target={x:pivot.x+lx*cw-ly*sw,y:pivot.y+lx*sw+ly*cw};
- const shoulder=p.upper_arm_l,elbow=p.forearm_l,wrist=p.wrist_l;
- const l1=Math.hypot(elbow.x-shoulder.x,elbow.y-shoulder.y),l2=Math.hypot(wrist.x-elbow.x,wrist.y-elbow.y);
- if(l1<1||l2<1)return;
- let dx=target.x-shoulder.x,dy=target.y-shoulder.y,d=Math.hypot(dx,dy);if(d<1e-4)return;
- const reach=Math.max(Math.abs(l1-l2)+.01,Math.min(l1+l2-.01,d)),ratio=reach/d;dx*=ratio;dy*=ratio;d=reach;
- const ux=dx/d,uy=dy/d,along=(l1*l1-l2*l2+d*d)/(2*d),height=Math.sqrt(Math.max(0,l1*l1-along*along));
- const cross=(elbow.x-shoulder.x)*(target.y-shoulder.y)-(elbow.y-shoulder.y)*(target.x-shoulder.x),sign=cross>=0?1:-1;
- const ex=shoulder.x+ux*along-sign*uy*height,ey=shoulder.y+uy*along+sign*ux*height;
- const upperBone=rig.bones.find(x=>x.id==='upper_arm_l'),foreBone=rig.bones.find(x=>x.id==='forearm_l');
+ const attachRotation=(r[attach]||0)*Math.PI/180;
+ const correction=(edgeAngle+baseAngle+direction-localAxisAngle-(r[attach]||0))*Math.PI/180;
+ const weaponRotation=correction+(Number(o.rotationDeg)||0)*Math.PI/180;
+ const ca=Math.cos(weaponRotation),sa=Math.sin(weaponRotation),cw=Math.cos(attachRotation),sw=Math.sin(attachRotation);
+ const slideKeys=motion?.secondaryGripTrack?.shaftParameterKeyframes||secondary.slideTrack||[];
+ let requested=Number(secondary.defaultParameter??.4);
+ if(slideKeys.length){
+  const keys=slideKeys.slice().sort((a,b)=>a.timeMs-b.timeMs);
+  if(time<=keys[0].timeMs)requested=Number(keys[0].value);
+  else if(time>=keys[keys.length-1].timeMs)requested=Number(keys[keys.length-1].value);
+  else for(let i=0;i<keys.length-1;i++)if(time<=keys[i+1].timeMs){
+   const f=(time-keys[i].timeMs)/Math.max(1,keys[i+1].timeMs-keys[i].timeMs);
+   requested=Number(keys[i].value)+(Number(keys[i+1].value)-Number(keys[i].value))*f;break;
+  }
+ }
+ const minT=Number(secondary.allowedRange?.min??.12),maxT=Number(secondary.allowedRange?.max??.88);
+ requested=Math.max(minT,Math.min(maxT,requested));
+ const shaftA=secondary.shaftAxis?.start||{x:0,y:80},shaftB=secondary.shaftAxis?.end||{x:0,y:330};
+ const targetAt=t=>{
+  const qx=shaftA.x+(shaftB.x-shaftA.x)*t,qy=shaftA.y+(shaftB.y-shaftA.y)*t;
+  const dx=(qx-(Number(point.x)||0))*sx,dy=(qy-(Number(point.y)||0))*sy;
+  const lx=(Number(o.x)||0)+(Number(anchor.x)||0)+dx*ca-dy*sa;
+  const ly=(Number(o.y)||0)+(Number(anchor.y)||0)+dx*sa+dy*ca;
+  return{x:pivot.x+lx*cw-ly*sw,y:pivot.y+lx*sw+ly*cw};
+ };
  const upperVec=bindPoseOffset(character,'forearm_l',rig),foreVec=bindPoseOffset(character,'wrist_l',rig);
- r.upper_arm_l=(r[upperBone.parentId]||0)+(Math.atan2(ey-shoulder.y,ex-shoulder.x)-Math.atan2(upperVec.y,upperVec.x))*180/Math.PI;
- r.forearm_l=r.upper_arm_l+(Math.atan2(target.y-ey,target.x-ex)-Math.atan2(foreVec.y,foreVec.x))*180/Math.PI;
- p.forearm_l={x:ex,y:ey};p.wrist_l={x:target.x,y:target.y};
- const hand=bindPoseOffset(character,'hand_l',rig),hr=(r.wrist_l+(Number(character.data.bindPose?.hand_l?.rotationDeg)||0))*Math.PI/180;
- p.hand_l={x:target.x+hand.x*Math.cos(hr)-hand.y*Math.sin(hr),y:target.y+hand.x*Math.sin(hr)+hand.y*Math.cos(hr)};r.hand_l=hr*180/Math.PI;
+ const l1=Math.hypot(upperVec.x,upperVec.y),l2=Math.hypot(foreVec.x,foreVec.y);
+ if(l1<1||l2<1)return;
+ const minReach=Math.abs(l1-l2)+2,maxReach=l1+l2-3;
+ let chosenT=requested,chosenTarget=targetAt(requested),bestScore=Infinity;
+ for(let i=0;i<=96;i++){
+  const t=minT+(maxT-minT)*i/96,target=targetAt(t),d=Math.hypot(target.x-shoulder.x,target.y-shoulder.y);
+  if(d<minReach||d>maxReach)continue;
+  const score=Math.abs(t-requested);
+  if(score<bestScore){bestScore=score;chosenT=t;chosenTarget=target}
+ }
+ if(!Number.isFinite(bestScore)){
+  let bestError=Infinity;
+  for(let i=0;i<=192;i++){
+   const t=minT+(maxT-minT)*i/192,target=targetAt(t),d=Math.hypot(target.x-shoulder.x,target.y-shoulder.y);
+   const error=d<minReach?minReach-d:d>maxReach?d-maxReach:0;
+   if(error<bestError){bestError=error;chosenT=t;chosenTarget=target}
+  }
+ }
+ const dx=chosenTarget.x-shoulder.x,dy=chosenTarget.y-shoulder.y,d=Math.hypot(dx,dy);
+ if(d<1e-4)return;
+ const ux=dx/d,uy=dy/d,along=(l1*l1-l2*l2+d*d)/(2*d),height=Math.sqrt(Math.max(0,l1*l1-along*along));
+ const cross=(elbow.x-shoulder.x)*(chosenTarget.y-shoulder.y)-(elbow.y-shoulder.y)*(chosenTarget.x-shoulder.x);
+ const bendSign=cross>=0?1:-1;
+ const ex=shoulder.x+ux*along-bendSign*uy*height,ey=shoulder.y+uy*along+bendSign*ux*height;
+ const upperBone=rig.bones.find(x=>x.id==='upper_arm_l'),parentAngle=r[upperBone.parentId]||0;
+ r.upper_arm_l=parentAngle+(Math.atan2(ey-shoulder.y,ex-shoulder.x)-Math.atan2(upperVec.y,upperVec.x))*180/Math.PI;
+ r.forearm_l=r.upper_arm_l+(Math.atan2(chosenTarget.y-ey,chosenTarget.x-ex)-Math.atan2(foreVec.y,foreVec.x))*180/Math.PI;
+ p.forearm_l={x:ex,y:ey};p.wrist_l={x:chosenTarget.x,y:chosenTarget.y};
+ const handVec=bindPoseOffset(character,'hand_l',rig);
+ const desiredShaftAngle=edgeAngle+baseAngle+direction+(Number(o.rotationDeg)||0);
+ const handEdgeAngle=desiredShaftAngle+90;
+ r.wrist_l=handEdgeAngle-Math.atan2(handVec.y,handVec.x)*180/Math.PI;
+ const wristRad=r.wrist_l*Math.PI/180;
+ p.hand_l={x:chosenTarget.x+handVec.x*Math.cos(wristRad)-handVec.y*Math.sin(wristRad),y:chosenTarget.y+handVec.x*Math.sin(wristRad)+handVec.y*Math.cos(wristRad)};
+ const handBone=rig.bones.find(x=>x.id==='hand_l'),handBind=character.data.bindPose?.hand_l||{};
+ r.hand_l=r.wrist_l+(Number(handBone?.defaultRotationDeg)||0)+(Number(handBind.rotationDeg)||0);
 }
 function resolvePose(rig,motion,time,character,applyGroundLock=true){
  const p={},r={},overrides=character?.data?.boneOverrides||{},bindPose=character?.data?.bindPose||{};
