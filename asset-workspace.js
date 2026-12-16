@@ -641,6 +641,30 @@ function dragBoneTo(target){
   drawPreview();renderInspector()
  }
 }
+async function loadRepoCharacterLibrary(){
+ try{
+  const response=await fetch('https://api.github.com/repos/sbyder/skeleton-pose-editor/contents/assets/characters?ref=main');
+  if(!response.ok)throw new Error('GitHub 资产目录读取失败：HTTP '+response.status);
+  const entries=await response.json();
+  const files=entries.filter(x=>x.type==='file'&&x.name.endsWith('.json'));
+  const bundles=await Promise.all(files.map(async entry=>{
+   const res=await fetch(entry.download_url);if(!res.ok)throw new Error(entry.name+' 下载失败');
+   return JSON.parse(await res.text());
+  }));
+  let added=0;
+  for(const raw of bundles){
+   const x=raw.structuredContent||raw,data=x.data||x.character?.data,files=x.files||x.character?.files;
+   if(!data?.id||data.rig?.id==null||!Array.isArray(data.parts)||!files)continue;
+   const rig=rigMap.get(data.rig.id)?.data;
+   if(!rig||major(data.rig.version)!==major(rig.version))continue;
+   if(data.parts.some(p=>!rig.bones.some(b=>b.id===p.boneId)||typeof files[p.asset]!=='string'))continue;
+   if(allCharacters().some(b=>b.data.id===data.id))continue;
+   const bundle={format:'rpg-character-bundle-v1',serverAsset:x.serverAsset||{id:data.id,version:1,state:'local_library',name:data.name,rig_id:rig.id,rig_version:rig.version},rig:x.rig||rig,data,files,weaponMotions:Array.isArray(x.weaponMotions)?x.weaponMotions:[]};
+   migratePartOverrides(data);importedBundles.push(bundle);characterBindPoseBase[data.id]=clone(data.bindPose||{});added++;
+  }
+  if(added){cameraCache=null;renderAll();toast('从 GitHub 资产库载入 '+added+' 个角色')}
+ }catch(error){console.warn('GitHub character library unavailable:',error);toast('GitHub 角色库暂不可用，可继续手动导入')}
+}
 function importCharacter(file){
  if(!file)return;const reader=new FileReader();reader.onload=()=>{
   try{const raw=JSON.parse(String(reader.result)),x=raw.structuredContent||raw,data=x.data||x.character?.data,files=x.files||x.character?.files,rig=getRig();
@@ -712,14 +736,15 @@ els.canvas.addEventListener('pointerdown',e=>{
  pendingDrag={pointerId:e.pointerId,clientX:e.clientX,clientY:e.clientY};
  els.canvas.setPointerCapture(e.pointerId);
  playing=false;renderTimeline();
- if(isMotionMode()||activeTab!=='characters'||els.partDragMode.value==='none'||!selectedBoneId){
-  selectedBoneId=nearestBone(pointerPosition(e));renderInspector();drawPreview();
- }
+ // Always resolve the joint under the pointer. Keeping the previously selected joint
+ // made SVG move/rotate gestures silently operate on the old part.
+ selectedBoneId=nearestBone(pointerPosition(e));renderInspector();drawPreview();
 });
 function beginDrag(e){
  const screen=pointerPosition(e),character=getCharacter(),gesture=els.partDragMode.value;
  if(!isMotionMode()&&activeTab==='characters'&&character&&selectedBoneId&&gesture!=='none'){
   const part=character.data.parts?.find(p=>p.boneId===selectedBoneId);
+  if(!part){toast('当前关节没有对应 SVG 部件');return}
   if(part){
    const result=drawPreview(),world=screenToWorld(screen,result.fit),pose=result.pose,override=character.data.partOverrides?.[part.id]||{},boneRotation=pose.r[selectedBoneId]||0,offsetWorld=rotateVector({x:Number(override.offsetX)||0,y:Number(override.offsetY)||0},boneRotation),pivot=pose.p[selectedBoneId],pivotWorld={x:pivot.x+offsetWorld.x,y:pivot.y+offsetWorld.y};
    pushHistory();playing=false;dragging={boneId:selectedBoneId,partId:part.id,mode:gesture==='move'?'partMove':'partRotate',fit:result.fit,pointerStart:world,boneRotation,startPartOverride:{...override},pivotWorld,startPointerAngle:Math.atan2(world.y-pivotWorld.y,world.x-pivotWorld.x)};
@@ -754,6 +779,7 @@ document.addEventListener('keydown',e=>{
 activeRigId=rigRecords.find(r=>r.data.id==='humanoid_biped_3q_right')?.data.id||rigRecords[0].data.id;
 selectedCharacterId=getCharacters(activeRigId).find(c=>c.data.id==='hunched_goblin_bentback')?.data.id||getCharacters(activeRigId)[0]?.data.id||null;selectedWeaponId=getWeapons(getCharacter())[0]?.id||null;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';selectedRigMotionId=getRigMotions(getRig())[0]?.id||null;selectedMotionId=selectedRigMotionId;
 renderAll();
+loadRepoCharacterLibrary();
 window.__rpgCharacterRepaint=()=>{cameraCache=null;renderAll()};
 window.AssetWorkspace={selectRig,selectCharacter,setCharacterSubtab,selectMotion,refresh:renderAll,getActiveCharacter:getCharacter,getActiveRig:getRig,getWeapons,getActiveWeapon:()=>getWeapons(getCharacter()).find(w=>w.id===selectedWeaponId)||null,getCharacterMotions,getSelectedMotion,isCharacterMotionMode,undo,redo,reparentBone,resetRigHierarchy,clearCharacterAdjustments};
 })();
