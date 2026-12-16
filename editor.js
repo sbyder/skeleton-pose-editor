@@ -22,7 +22,7 @@ const characterRegistry=new Map();
 let activeCharacterId=null;
 function rigVersionMajor(v){const m=String(v??'').match(/\d+/);return m?Number(m[0]):NaN}
 function migratePartOverrides(data){
- migratePartOverrides(data);const legacy=data.boneOverrides||{};
+ data.partOverrides=data.partOverrides||{};const legacy=data.boneOverrides||{};
  for(const part of data.parts||[]){const old=legacy[part.boneId];if(!old)continue;const current={...(data.partOverrides[part.id]||{})};
   if(current.scaleX==null&&old.partScaleX!=null&&Number.isFinite(Number(old.partScaleX)))current.scaleX=Number(old.partScaleX);
   if(current.scaleY==null&&old.partScaleY!=null&&Number.isFinite(Number(old.partScaleY)))current.scaleY=Number(old.partScaleY);
