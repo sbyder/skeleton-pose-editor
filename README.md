@@ -93,7 +93,7 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
 - Defensive clips may selectively place only the right forearm and below in front while keeping the upper arm behind.
 - Character-specific motion objects are passed to the renderer directly so local draft clips retain their render-order metadata.
 - Weapon artwork is rendered immediately after the right hand, placing the weapon visually above the hand and grip. Weapon parts are resolved from the canonical parts list rather than relying on drawOrder to include them.
-- Weapon artwork is anchored at its grip point and its authored weapon axis is aligned perpendicular to the wrist-to-hand attachment edge using the fixed bind offset. The blade direction therefore follows the hand continuously rather than being guessed independently per frame.
+- Weapon artwork is anchored at its grip point and its authored weapon axis is aligned perpendicular to the live wrist-to-hand locator vector. The hand node may be a non-rendering palm-center locator; inward/outward selects the two opposite perpendicular directions.
 - The dagger close-stab preview uses a compact forward thrust with the right hand kept clear of the face.
 
 
@@ -118,7 +118,16 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
 ### V14.2 — 巨人哥布林·裂山解剖修订
 
 - Refined the head into a stern three-quarter goblin face with a heavier brow, narrower eyes, an angular muzzle and smaller tusks.
-- Redrew both hands as distinct fists. The hand pivots now sit directly on the wrist joints (zero child offset); wrist joints remain in the skeleton but no separate wrist SVG is drawn.
+- Redrew both hands as distinct fists. Wrist nodes sit at the palm roots; hand nodes remain non-rendering locators at the palm centers with non-zero offsets. Each complete hand SVG is attached to its wrist node; no separate wrist SVG is drawn.
 - Reshaped the lower torso into a broad-top, narrow-bottom trapezoid.
 - Preserved the existing display-pose placements and the other character-specific joint/part adjustments.
 - The local character bundle now contains 21 SVG parts; this remains a local editor draft and is not uploaded to the RPG asset server.
+
+
+## V14.3 — 裂山手掌挂点与武器方向修正
+
+- The wrist node is the hand SVG pivot at the palm root.
+- The child hand node is a non-rendering locator at the palm center, with a non-zero wrist-local offset (left `[-2, 18]`, right `[2, 18]`).
+- The hand SVG part is attached to `wrist_l` / `wrist_r`; the locator bones `hand_l` / `hand_r` intentionally have no SVG parts.
+- This restores a valid wrist-to-palm vector for the existing perpendicular weapon-axis rule. Inward/outward selects the two opposite perpendicular directions.
+- Added `AGENTS.md` and `docs/rig-hand-node-convention.md` so future AI asset work does not confuse bones with rendered parts.
