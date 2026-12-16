@@ -310,6 +310,50 @@ function trackValue(motion,boneId,channel,time){
  return sorted[sorted.length-1].value
 }
 function baseOffset(bone,character){const bind=character?.data?.bindPose?.[bone.id];if(Array.isArray(bind?.restOffset))return{x:Number(bind.restOffset[0])||0,y:Number(bind.restOffset[1])||0};return bone.bindOffset||{x:0,y:0}}
+function bindPoseOffset(character,boneId,rig){
+ const bind=character?.data?.bindPose?.[boneId],bone=rig.bones.find(x=>x.id===boneId);
+ if(Array.isArray(bind?.restOffset))return{x:Number(bind.restOffset[0])||0,y:Number(bind.restOffset[1])||0};
+ return bone?.bindOffset||{x:0,y:0};
+}
+function solveTwoHandWeaponIK(rig,character,motion,time,p,r){
+ const weapons=character?.data?.weapons||[],weapon=weapons.find(w=>w.secondaryGrip&&w.id===(character.data.defaultWeaponId||weapons[0]?.id));
+ if(!weapon)return;
+ const grip=weapon.grip||{},secondary=weapon.secondaryGrip,edge=grip.attachmentEdge||['wrist_r','hand_r'];
+ const a=p[edge[0]],b=p[edge[1]],attach=weapon.attachBoneId||'wrist_r',pivot=p[attach];
+ if(!a||!b||!pivot||!p.upper_arm_l||!p.forearm_l||!p.wrist_l)return;
+ const edgeAngle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+ const axisA=grip.axisStart||{x:0,y:0},axisB=grip.axisEnd||{x:0,y:-1};
+ const localAxisAngle=Math.atan2(axisB.y-axisA.y,axisB.x-axisA.x)*180/Math.PI;
+ const dir=(motion?.weaponGripDirection||weapon.gripDirection||'outward')==='inward'?180:0;
+ const correction=(edgeAngle-90+dir-localAxisAngle-(r[attach]||0))*Math.PI/180;
+ const o=weapon.offset||{},point=grip.point||{x:0,y:0},anchor=grip.handAnchor||{x:0,y:0};
+ const sx=Number.isFinite(Number(o.scaleX))?Number(o.scaleX):1,sy=Number.isFinite(Number(o.scaleY))?Number(o.scaleY):1;
+ const keys=motion?.secondaryGripTrack?.shaftParameterKeyframes||secondary.slideTrack||[];
+ let t=Number(secondary.defaultParameter??.38);
+ if(keys.length){const ks=keys.slice().sort((x,y)=>x.timeMs-y.timeMs);if(time<=ks[0].timeMs)t=ks[0].value;else if(time>=ks[ks.length-1].timeMs)t=ks[ks.length-1].value;else for(let i=0;i<ks.length-1;i++)if(time<=ks[i+1].timeMs){const u=(time-ks[i].timeMs)/Math.max(1,ks[i+1].timeMs-ks[i].timeMs);t=ks[i].value+(ks[i+1].value-ks[i].value)*u;break}}
+ t=Math.max(Number(secondary.allowedRange?.min??.18),Math.min(Number(secondary.allowedRange?.max??.82),t));
+ const sa=secondary.shaftAxis?.start||{x:0,y:80},sb=secondary.shaftAxis?.end||{x:0,y:330};
+ const q={x:sa.x+(sb.x-sa.x)*t,y:sa.y+(sb.y-sa.y)*t};
+ const ca=Math.cos(correction),sn=Math.sin(correction),wa=(r[attach]||0)*Math.PI/180,cw=Math.cos(wa),sw=Math.sin(wa);
+ const lx=(Number(o.x)||0)+(Number(anchor.x)||0)+(q.x-point.x)*sx*ca-(q.y-point.y)*sy*sn;
+ const ly=(Number(o.y)||0)+(Number(anchor.y)||0)+(q.x-point.x)*sx*sn+(q.y-point.y)*sy*ca;
+ const target={x:pivot.x+lx*cw-ly*sw,y:pivot.y+lx*sw+ly*cw};
+ const shoulder=p.upper_arm_l,elbow=p.forearm_l,wrist=p.wrist_l;
+ const l1=Math.hypot(elbow.x-shoulder.x,elbow.y-shoulder.y),l2=Math.hypot(wrist.x-elbow.x,wrist.y-elbow.y);
+ if(l1<1||l2<1)return;
+ let dx=target.x-shoulder.x,dy=target.y-shoulder.y,d=Math.hypot(dx,dy);if(d<1e-4)return;
+ const reach=Math.max(Math.abs(l1-l2)+.01,Math.min(l1+l2-.01,d)),ratio=reach/d;dx*=ratio;dy*=ratio;d=reach;
+ const ux=dx/d,uy=dy/d,along=(l1*l1-l2*l2+d*d)/(2*d),height=Math.sqrt(Math.max(0,l1*l1-along*along));
+ const cross=(elbow.x-shoulder.x)*(target.y-shoulder.y)-(elbow.y-shoulder.y)*(target.x-shoulder.x),sign=cross>=0?1:-1;
+ const ex=shoulder.x+ux*along-sign*uy*height,ey=shoulder.y+uy*along+sign*ux*height;
+ const upperBone=rig.bones.find(x=>x.id==='upper_arm_l'),foreBone=rig.bones.find(x=>x.id==='forearm_l');
+ const upperVec=bindPoseOffset(character,'forearm_l',rig),foreVec=bindPoseOffset(character,'wrist_l',rig);
+ r.upper_arm_l=(r[upperBone.parentId]||0)+(Math.atan2(ey-shoulder.y,ex-shoulder.x)-Math.atan2(upperVec.y,upperVec.x))*180/Math.PI;
+ r.forearm_l=r.upper_arm_l+(Math.atan2(target.y-ey,target.x-ex)-Math.atan2(foreVec.y,foreVec.x))*180/Math.PI;
+ p.forearm_l={x:ex,y:ey};p.wrist_l={x:target.x,y:target.y};
+ const hand=bindPoseOffset(character,'hand_l',rig),hr=(r.wrist_l+(Number(character.data.bindPose?.hand_l?.rotationDeg)||0))*Math.PI/180;
+ p.hand_l={x:target.x+hand.x*Math.cos(hr)-hand.y*Math.sin(hr),y:target.y+hand.x*Math.sin(hr)+hand.y*Math.cos(hr)};r.hand_l=hr*180/Math.PI;
+}
 function resolvePose(rig,motion,time,character,applyGroundLock=true){
  const p={},r={},overrides=character?.data?.boneOverrides||{},bindPose=character?.data?.bindPose||{};
  function calc(id){if(p[id])return;const bone=rig.bones.find(b=>b.id===id);if(!bone)return;
@@ -319,6 +363,7 @@ function resolvePose(rig,motion,time,character,applyGroundLock=true){
   if(!bone.parentId){p[id]={x,y};r[id]=local;return}calc(bone.parentId);const parent=p[bone.parentId],a=r[bone.parentId]*Math.PI/180,c=Math.cos(a),s=Math.sin(a);p[id]={x:parent.x+x*c-y*s,y:parent.y+x*s+y*c};r[id]=r[bone.parentId]+local;
  }
  for(const b of rig.bones)calc(b.id);
+ solveTwoHandWeaponIK(rig,character,motion,time,p,r);
  let groundOffsetY=0;
  if(applyGroundLock&&els.groundLock?.checked){
   const contacts=(rig.floor?.contactBones||['foot_l','toe_l','foot_r','toe_r']).filter(id=>p[id]);
