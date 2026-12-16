@@ -22,6 +22,7 @@ For the shared `humanoid_biped_3q_right` rig:
 - `hand_l` / `hand_r` are child locator nodes near the palm center. They are normally non-rendering.
 - Preserve a non-zero wrist-to-hand vector. The default local offsets are left `[-2, 18]` and right `[2, 18]`, subject to the rig's coordinate convention.
 - Weapon alignment uses the wrist-to-hand edge. Coincident wrist and hand nodes make that edge degenerate and cause unstable or meaningless orientation.
+- Perpendicularity does not determine which way the weapon points: the two normals are opposites. The default is `outward`; select `inward` explicitly for a reverse-grip or inward-facing pose. Keep that choice in the motion/weapon data; do not guess a new direction frame by frame.
 
 Do not change this convention casually. If a character needs a different hand anatomy, document the character-specific convention and verify every affected weapon and motion.
 
