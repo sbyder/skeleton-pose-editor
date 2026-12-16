@@ -1066,7 +1066,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
     "weapons": [
       {
         "id": "giant_goblin_stone_maul",
-        "name": "裂山重锤",
+        "name": "裂山重锤 · 双手长柄",
         "type": "hammer",
         "asset": "weapons/giant_goblin_stone_maul.svg",
         "attachBoneId": "wrist_r",
@@ -1074,15 +1074,15 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
           "x": -2,
           "y": -5,
           "rotationDeg": 0,
-          "scaleX": 1.12,
-          "scaleY": 1.12
+          "scaleX": 1.08,
+          "scaleY": 1.08
         },
-        "description": "整块灰岩锻成的巨型战锤，粗木柄缠有皮革握带；挥击缓慢但势大。",
+        "description": "加长粗木柄，双手握持；右手为主握点，左手沿柄身调整距离。",
         "bounds": {
-          "x": -118,
-          "y": -292,
-          "width": 236,
-          "height": 528
+          "x": -130,
+          "y": -350,
+          "width": 260,
+          "height": 760
         },
         "grip": {
           "mode": "perpendicular_to_attachment_edge",
@@ -1092,7 +1092,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
           ],
           "point": {
             "x": 0,
-            "y": 150
+            "y": 215
           },
           "handAnchor": {
             "x": 0,
@@ -1100,12 +1100,33 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
           },
           "axisStart": {
             "x": 0,
-            "y": 160
+            "y": 225
           },
           "axisEnd": {
             "x": 0,
-            "y": -210
+            "y": -290
           }
+        },
+        "secondaryGrip": {
+          "boneId": "wrist_l",
+          "locatorBoneId": "hand_l",
+          "mode": "pose_driven_sliding",
+          "shaftAxis": {
+            "start": {
+              "x": 0,
+              "y": 205
+            },
+            "end": {
+              "x": 0,
+              "y": 405
+            }
+          },
+          "allowedRange": {
+            "min": 0.18,
+            "max": 0.82
+          },
+          "slideSource": "left_arm_joint_chain",
+          "description": "左手沿长柄滑动；当前动作由左肩、上臂、前臂和腕部轨道驱动。"
         }
       }
     ]
@@ -1132,14 +1153,14 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
     "parts/forearm_l.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-79 -20 158 180\"><defs>\n<linearGradient id=\"skin\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b6bd62\"/><stop offset=\".38\" stop-color=\"#879644\"/><stop offset=\".78\" stop-color=\"#596b36\"/><stop offset=\"1\" stop-color=\"#35452c\"/></linearGradient>\n<linearGradient id=\"light\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#d0cb78\"/><stop offset=\"1\" stop-color=\"#83934a\"/></linearGradient>\n<linearGradient id=\"shadow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#66763b\"/><stop offset=\"1\" stop-color=\"#35452d\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#95613d\"/><stop offset=\".55\" stop-color=\"#65432f\"/><stop offset=\"1\" stop-color=\"#3e3428\"/></linearGradient>\n<linearGradient id=\"metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b4a58a\"/><stop offset=\".45\" stop-color=\"#6e6a5c\"/><stop offset=\"1\" stop-color=\"#373b34\"/></linearGradient>\n</defs><path d=\"M-35.2 -9 Q-51.2 4 -46.08 56.699999999999996 L-39.68 105.3 Q-32.0 143 0 145 Q35.2 141 37.12 97.2 L46.08 47.25 Q41.6 4 28.8 -9Z\" fill=\"#879644\" stroke=\"#263027\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-24.32 6 Q-32.0 43.2 -14.08 97.2 L-7.68 121.5 Q6.4 101.25 11.52 40.5 L14.08 5Z\" fill=\"#b6bd62\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M17.92 16 Q3.2 56.699999999999996 19.2 97.2\" fill=\"none\" stroke=\"#52643a\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M-54.4 5 L-51.2 29.7 Q0 45.900000000000006 51.2 27.0 L48.0 2 Q0 -12 -54.4 5Z\" fill=\"#7e7b70\" stroke=\"#263027\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-41.6 10 L35.2 4 L41.6 20.25 L-35.2 29.7Z\" fill=\"#8e8572\" stroke=\"#263027\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></svg>",
     "parts/chest.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-145 -170 290 240\"><defs>\n<linearGradient id=\"skin\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b6bd62\"/><stop offset=\".38\" stop-color=\"#879644\"/><stop offset=\".78\" stop-color=\"#596b36\"/><stop offset=\"1\" stop-color=\"#35452c\"/></linearGradient>\n<linearGradient id=\"light\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#d0cb78\"/><stop offset=\"1\" stop-color=\"#83934a\"/></linearGradient>\n<linearGradient id=\"shadow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#66763b\"/><stop offset=\"1\" stop-color=\"#35452d\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#95613d\"/><stop offset=\".55\" stop-color=\"#65432f\"/><stop offset=\"1\" stop-color=\"#3e3428\"/></linearGradient>\n<linearGradient id=\"metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b4a58a\"/><stop offset=\".45\" stop-color=\"#6e6a5c\"/><stop offset=\"1\" stop-color=\"#373b34\"/></linearGradient>\n</defs><path d=\"M-112 6 Q-133 -28 -111 -84 Q-86 -132 -35 -137 Q15 -151 75 -123 Q126 -93 122 -38 L102 16 Q67 54 12 49 Q-56 52 -96 27Z\" fill=\"#879644\" stroke=\"#263027\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-102 -79 Q-72 -125 -27 -120 Q-5 -107 -8 -75 Q-37 -42 -79 -41Z\" fill=\"#b6bd62\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M13 -119 Q60 -139 97 -91 Q112 -57 81 -33 Q43 -24 19 -53Z\" fill=\"#9eaa50\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-95 -28 Q-50 -57 -13 -30 Q-8 0 -50 18 Q-83 11 -95 -28Z\" fill=\"#75883e\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M13 -35 Q53 -60 96 -28 Q83 11 46 20 Q13 6 13 -35Z\" fill=\"#73833c\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-78 -68 Q-54 -84 -30 -75 M25 -89 Q57 -99 80 -77 M-47 -8 Q-10 9 14 -4\" fill=\"none\" stroke=\"#d1c77a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M-70 -119 Q-25 -153 23 -139 L52 -120 L20 -105 L-39 -99Z\" fill=\"#76503a\" stroke=\"#263027\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-73 -104 L-42 -124 L77 20 L49 34Z\" fill=\"#76503a\" stroke=\"#263027\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-43 -117 L-31 -124 L88 16 L76 23Z\" fill=\"#bd9360\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M8 -55 Q24 -70 41 -54 L44 -34 Q26 -20 10 -36Z\" fill=\"#7e7b70\" stroke=\"#263027\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M17 -51 L33 -57 L36 -39 L20 -32Z\" fill=\"#c0b398\" stroke=\"#263027\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></svg>",
     "parts/pelvis.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-90 -60 180 230\"><defs>\n<linearGradient id=\"skin\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b6bd62\"/><stop offset=\".38\" stop-color=\"#879644\"/><stop offset=\".78\" stop-color=\"#596b36\"/><stop offset=\"1\" stop-color=\"#35452c\"/></linearGradient>\n<linearGradient id=\"light\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#d0cb78\"/><stop offset=\"1\" stop-color=\"#83934a\"/></linearGradient>\n<linearGradient id=\"shadow\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#66763b\"/><stop offset=\"1\" stop-color=\"#35452d\"/></linearGradient>\n<linearGradient id=\"leather\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#95613d\"/><stop offset=\".55\" stop-color=\"#65432f\"/><stop offset=\"1\" stop-color=\"#3e3428\"/></linearGradient>\n<linearGradient id=\"metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#b4a58a\"/><stop offset=\".45\" stop-color=\"#6e6a5c\"/><stop offset=\"1\" stop-color=\"#373b34\"/></linearGradient>\n</defs><path d=\"M-70 -20 Q-42 -48 0 -42 Q45 -49 74 -16 L63 37 Q32 60 0 51 Q-39 61 -67 31Z\" fill=\"#76503a\" stroke=\"#263027\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-66 -15 Q-25 -33 10 -24 Q48 -32 68 -10 L55 15 Q4 30 -58 15Z\" fill=\"#6b4932\" stroke=\"#263027\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-59 18 Q-20 31 2 20 L13 144 L-16 120 L-35 148 L-47 105 L-69 125Z\" fill=\"#744632\" stroke=\"#263027\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-5 21 L-2 126 L17 102 L28 140 L39 111 L31 23Z\" fill=\"#87543a\" stroke=\"#263027\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-65 -8 Q-5 11 67 -8 L66 10 Q-2 31 -64 10Z\" fill=\"#b18a55\" stroke=\"#263027\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-10 -7 Q-2 -22 9 -8 L14 23 L0 42 L-15 21Z\" fill=\"#d4c08b\" stroke=\"#263027\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></svg>",
-    "weapons/giant_goblin_stone_maul.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-105 -260 210 470\"><defs>\n<linearGradient id=\"haft\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#34291f\"/><stop offset=\".28\" stop-color=\"#795332\"/><stop offset=\".55\" stop-color=\"#b18a53\"/><stop offset=\".82\" stop-color=\"#60432c\"/><stop offset=\"1\" stop-color=\"#2d2923\"/></linearGradient>\n<linearGradient id=\"stone\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#aaa99a\"/><stop offset=\".35\" stop-color=\"#74776d\"/><stop offset=\".72\" stop-color=\"#484e49\"/><stop offset=\"1\" stop-color=\"#292f2d\"/></linearGradient>\n<linearGradient id=\"edge\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#d0c8aa\"/><stop offset=\".45\" stop-color=\"#85877c\"/><stop offset=\"1\" stop-color=\"#424943\"/></linearGradient></defs>\n<path d=\"M-13 181L-17 -130Q-17 -145 0 -148Q17 -145 17 -130L13 181Q10 194 0 196Q-10 194 -13 181Z\" fill=\"#1f2723\" stroke=\"#202821\" stroke-width=\"8\"/>\n<path d=\"M-7 177L-10 -128Q-9 -137 0 -139Q9 -137 10 -128L7 177Q5 184 0 185Q-5 184 -7 177Z\" fill=\"url(#haft)\"/>\n<g fill=\"none\" stroke-linecap=\"round\"><path d=\"M-12 111L12 96M-12 128L12 113M-11 145L11 130\" stroke=\"#33291f\" stroke-width=\"12\"/><path d=\"M-10 110L10 98M-10 127L10 115M-9 144L9 132\" stroke=\"#a77a49\" stroke-width=\"4\"/></g>\n<path d=\"M-28 -127L-34 -153L-25 -169L25 -169L34 -153L28 -127Z\" fill=\"#454b45\" stroke=\"#202821\" stroke-width=\"7\"/><path d=\"M-29 -151L29 -151L25 -137L-25 -137Z\" fill=\"url(#edge)\"/>\n<path d=\"M-35 -157Q-72 -177 -88 -211L-82 -244Q-67 -260 -38 -249L-9 -229L8 -245Q29 -260 65 -248L91 -227L98 -194Q91 -164 61 -151L24 -145L-8 -154Z\" fill=\"url(#stone)\" stroke=\"#202821\" stroke-width=\"9\" stroke-linejoin=\"round\"/>\n<path d=\"M-77 -218L-49 -239L-22 -222L-27 -183L-60 -178Z\" fill=\"#a6a394\" opacity=\".65\"/><path d=\"M21 -226L57 -241L81 -218L75 -186L42 -169L15 -187Z\" fill=\"#343d39\" opacity=\".8\"/>\n<path d=\"M-62 -204L-39 -211L-21 -193M22 -211L49 -222L71 -202M-14 -174L8 -189L30 -169\" fill=\"none\" stroke=\"#c2bda5\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".7\"/>\n<path d=\"M-89 -207L-98 -222L-82 -218M87 -226L101 -235L95 -211\" fill=\"#d0c8aa\" stroke=\"#202821\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n<g fill=\"#c7bda0\" stroke=\"#252c27\" stroke-width=\"4\"><circle cx=\"-42\" cy=\"-169\" r=\"7\"/><circle cx=\"48\" cy=\"-166\" r=\"7\"/></g></svg>"
+    "weapons/giant_goblin_stone_maul.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-130 -350 260 760\"><defs><linearGradient id=\"wood\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#33271e\"/><stop offset=\".22\" stop-color=\"#75502f\"/><stop offset=\".5\" stop-color=\"#b18a54\"/><stop offset=\".78\" stop-color=\"#63452d\"/><stop offset=\"1\" stop-color=\"#292820\"/></linearGradient><linearGradient id=\"rock\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#c0bca8\"/><stop offset=\".28\" stop-color=\"#8b8c80\"/><stop offset=\".68\" stop-color=\"#555d56\"/><stop offset=\"1\" stop-color=\"#303a35\"/></linearGradient><linearGradient id=\"edge\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#d9d1b6\"/><stop offset=\".5\" stop-color=\"#8d9085\"/><stop offset=\"1\" stop-color=\"#414a43\"/></linearGradient></defs><path d=\"M-13 345L-17 -202Q-17 -218 0 -221Q17 -218 17 -202L13 345Q10 359 0 361Q-10 359 -13 345Z\" fill=\"#202722\" stroke=\"#1b211d\" stroke-width=\"8\"/><path d=\"M-7 344L-10 -200Q-9 -211 0 -213Q9 -211 10 -200L7 344Q5 350 0 351Q-5 350 -7 344Z\" fill=\"url(#wood)\"/><g fill=\"none\" stroke-linecap=\"round\"><path d=\"M-13 128L13 108M-13 149L13 129M-13 170L13 150M-13 191L13 171M-13 212L13 192\" stroke=\"#33271e\" stroke-width=\"13\"/><path d=\"M-10 127L10 111M-10 148L10 132M-10 169L10 153M-10 190L10 174M-10 211L10 195\" stroke=\"#bd9560\" stroke-width=\"4\"/></g><path d=\"M-28 -206L-35 -239L-24 -260L24 -260L35 -239L28 -206Z\" fill=\"#454d46\" stroke=\"#1c241f\" stroke-width=\"8\"/><path d=\"M-30 -241L30 -241L25 -220L-25 -220Z\" fill=\"url(#edge)\"/><path d=\"M-36 -247Q-78 -267 -104 -308L-94 -341Q-77 -357 -43 -342L-10 -318L10 -344Q31 -359 69 -344L104 -319L111 -282Q101 -248 68 -231L24 -223L-12 -236Z\" fill=\"url(#rock)\" stroke=\"#202722\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M-93 -314L-62 -337L-27 -315L-31 -273L-72 -260Z\" fill=\"#c2bda8\" opacity=\".7\"/><path d=\"M25 -320L67 -340L94 -311L86 -274L44 -251L16 -276Z\" fill=\"#353e39\" opacity=\".85\"/><path d=\"M-80 -301L-48 -315L-22 -289M20 -313L54 -327L83 -300M-17 -264L8 -286L34 -260\" fill=\"none\" stroke=\"#d0c8ae\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".75\"/><path d=\"M-104 -306L-119 -329L-96 -320M103 -320L120 -338L113 -306\" fill=\"#d5ccb2\" stroke=\"#202722\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-19 330L19 330L17 348L-17 348Z\" fill=\"#55594e\" stroke=\"#252b25\" stroke-width=\"4\"/></svg>"
   },
   "weaponMotions": [
     {
       "assetType": "motion_clip",
       "schemaVersion": "1.0.0",
-      "id": "giant_goblin_stone_maul_slam_v1",
-      "name": "裂山重锤 · 双臂蓄力砸击",
+      "id": "giant_goblin_stone_maul_slam_v2",
+      "name": "裂山重锤 · 双手蓄力砸击",
       "target": {
         "type": "character",
         "id": "giant_goblin_cragbreaker"
@@ -1156,16 +1177,11 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
       "weaponType": "hammer",
       "motionRole": "attack",
       "weaponGripDirection": "outward",
-      "renderOrder": {
-        "rightArm": {
-          "upperArm": "rear",
-          "forearmWeapon": "rear"
-        }
-      },
       "tracks": [
         {
           "boneId": "pelvis",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1181,11 +1197,11 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 560,
-              "value": 10
+              "value": 7.214
             },
             {
               "timeMs": 660,
-              "value": 14
+              "value": 24.337
             },
             {
               "timeMs": 780,
@@ -1200,6 +1216,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "spine_lower",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1215,11 +1232,11 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 560,
-              "value": 28
+              "value": 9.702
             },
             {
               "timeMs": 660,
-              "value": 34
+              "value": 19.711
             },
             {
               "timeMs": 780,
@@ -1234,6 +1251,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "chest",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1249,11 +1267,11 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 560,
-              "value": 42
+              "value": 15.012
             },
             {
               "timeMs": 660,
-              "value": 48
+              "value": -23.199
             },
             {
               "timeMs": 780,
@@ -1268,6 +1286,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "head",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1302,6 +1321,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "shoulder_r",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1313,19 +1333,19 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 380,
-              "value": -26
+              "value": -30.124
             },
             {
               "timeMs": 560,
-              "value": 28
+              "value": -19.833
             },
             {
               "timeMs": 660,
-              "value": 34
+              "value": -31.349
             },
             {
               "timeMs": 780,
-              "value": 10
+              "value": -31.587
             },
             {
               "timeMs": 1040,
@@ -1336,6 +1356,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "upper_arm_r",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1347,19 +1368,19 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 380,
-              "value": -68
+              "value": -75.79
             },
             {
               "timeMs": 560,
-              "value": 42
+              "value": -70
             },
             {
               "timeMs": 660,
-              "value": 56
+              "value": 24.353
             },
             {
               "timeMs": 780,
-              "value": 18
+              "value": 15.599
             },
             {
               "timeMs": 1040,
@@ -1370,6 +1391,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "forearm_r",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1381,19 +1403,19 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 380,
-              "value": -42
+              "value": -36.288
             },
             {
               "timeMs": 560,
-              "value": 34
+              "value": -74.007
             },
             {
               "timeMs": 660,
-              "value": 44
+              "value": -3.773
             },
             {
               "timeMs": 780,
-              "value": 12
+              "value": -1.392
             },
             {
               "timeMs": 1040,
@@ -1404,6 +1426,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "wrist_r",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1415,19 +1438,54 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 380,
-              "value": -18
+              "value": -25.989
             },
             {
               "timeMs": 560,
-              "value": 20
+              "value": -5.554
             },
             {
               "timeMs": 660,
-              "value": 26
+              "value": 1.951
             },
             {
               "timeMs": 780,
-              "value": 8
+              "value": -8.885
+            },
+            {
+              "timeMs": 1040,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "boneId": "shoulder_l",
+          "channel": "rotationDeg",
+          "interpolation": "easeInOut",
+          "keyframes": [
+            {
+              "timeMs": 0,
+              "value": 0
+            },
+            {
+              "timeMs": 180,
+              "value": -30.834
+            },
+            {
+              "timeMs": 380,
+              "value": -35
+            },
+            {
+              "timeMs": 560,
+              "value": -35
+            },
+            {
+              "timeMs": 660,
+              "value": -35
+            },
+            {
+              "timeMs": 780,
+              "value": -12
             },
             {
               "timeMs": 1040,
@@ -1438,6 +1496,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "upper_arm_l",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1445,19 +1504,19 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 180,
-              "value": 18
+              "value": -22.061
             },
             {
               "timeMs": 380,
-              "value": 38
+              "value": -110
             },
             {
               "timeMs": 560,
-              "value": -8
+              "value": -110
             },
             {
               "timeMs": 660,
-              "value": -12
+              "value": -1.007
             },
             {
               "timeMs": 780,
@@ -1472,6 +1531,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "forearm_l",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1479,19 +1539,19 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 180,
-              "value": 10
+              "value": -41.7
             },
             {
               "timeMs": 380,
-              "value": 18
+              "value": -10.589
             },
             {
               "timeMs": 560,
-              "value": -12
+              "value": 0.858
             },
             {
               "timeMs": 660,
-              "value": -16
+              "value": -2.638
             },
             {
               "timeMs": 780,
@@ -1506,6 +1566,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "wrist_l",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1517,7 +1578,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             },
             {
               "timeMs": 380,
-              "value": 10
+              "value": 8.828
             },
             {
               "timeMs": 560,
@@ -1540,6 +1601,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "thigh_l",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1574,6 +1636,7 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
         {
           "boneId": "thigh_r",
           "channel": "rotationDeg",
+          "interpolation": "smooth",
           "keyframes": [
             {
               "timeMs": 0,
@@ -1604,6 +1667,41 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
               "value": 0
             }
           ]
+        },
+        {
+          "boneId": "root",
+          "channel": "rotationDeg",
+          "interpolation": "easeInOut",
+          "keyframes": [
+            {
+              "timeMs": 0,
+              "value": 0
+            },
+            {
+              "timeMs": 180,
+              "value": 0
+            },
+            {
+              "timeMs": 380,
+              "value": 0
+            },
+            {
+              "timeMs": 560,
+              "value": -5.546
+            },
+            {
+              "timeMs": 660,
+              "value": -3.254
+            },
+            {
+              "timeMs": 780,
+              "value": 0
+            },
+            {
+              "timeMs": 1040,
+              "value": 0
+            }
+          ]
         }
       ],
       "events": [
@@ -1613,16 +1711,44 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
           "name": "heavy_ground_impact"
         }
       ],
-      "_meta": {
-        "state": "local_preview",
-        "scope": "character",
-        "source": "weapon_motion_set",
-        "rigId": "humanoid_biped_3q_right",
-        "characterId": "giant_goblin_cragbreaker"
+      "secondaryGripTrack": {
+        "boneId": "wrist_l",
+        "mode": "joint_chain_follow",
+        "shaftParameterKeyframes": [
+          {
+            "timeMs": 0,
+            "value": 0.62
+          },
+          {
+            "timeMs": 180,
+            "value": 0.74
+          },
+          {
+            "timeMs": 380,
+            "value": 0.78
+          },
+          {
+            "timeMs": 560,
+            "value": 0.36
+          },
+          {
+            "timeMs": 660,
+            "value": 0.31
+          },
+          {
+            "timeMs": 780,
+            "value": 0.48
+          },
+          {
+            "timeMs": 1040,
+            "value": 0.62
+          }
+        ],
+        "note": "Authoring guide for the left hand's changing position along the haft. Current renderer follows the left arm joint tracks; true shaft-constrained IK is not yet implemented."
       }
     }
   ],
-  "localRevision": 4,
+  "localRevision": 5,
   "localChangeLog": [
     "Redrew head with a stern three-quarter expression, heavier brow, narrower eyes, an angular muzzle and smaller tusks.",
     "Redrew both hands as distinct heavy fists with visible knuckles and thumb wrap.",
@@ -1634,7 +1760,9 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
     "Attached each complete hand SVG to its wrist node so the SVG origin remains at the palm root; hand locator nodes intentionally own no SVG part.",
     "Restored hand_l/hand_r offsets to the humanoid rig's palm-center offsets [-2,18] and [2,18], keeping the wrist-to-hand weapon alignment vector non-zero.",
     "Added a giant stone maul with a wrist_r grip calibrated against the wrist_r-to-hand_r attachment edge.",
-    "Added a 1040 ms heavy two-arm overhead slam with anticipation, impact recoil, and recovery."
+    "Added a 1040 ms heavy two-arm overhead slam with anticipation, impact recoil, and recovery.",
+    "Lengthened the maul haft and added a dedicated second-hand grip region.",
+    "Based the attack clip on the user's edited motion; the left arm tracks reposition the second hand along the haft. Added explicit slide guide metadata; renderer IK support remains future work."
   ]
 };
  window.EDITOR_CHARACTER_BUNDLES=window.EDITOR_CHARACTER_BUNDLES||[];
