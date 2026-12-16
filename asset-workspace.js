@@ -387,7 +387,7 @@ function solveTwoHandWeaponIK(rig,character,motion,time,p,r){
  p.forearm_l={x:ex,y:ey};p.wrist_l={x:chosenTarget.x,y:chosenTarget.y};
  const handVec=bindPoseOffset(character,'hand_l',rig);
  const desiredShaftAngle=edgeAngle+baseAngle+direction+(Number(o.rotationDeg)||0);
- const handEdgeAngle=desiredShaftAngle+90;
+ const handEdgeAngle=desiredShaftAngle-90;
  r.wrist_l=handEdgeAngle-Math.atan2(handVec.y,handVec.x)*180/Math.PI;
  const wristRad=r.wrist_l*Math.PI/180;
  p.hand_l={x:chosenTarget.x+handVec.x*Math.cos(wristRad)-handVec.y*Math.sin(wristRad),y:chosenTarget.y+handVec.x*Math.sin(wristRad)+handVec.y*Math.cos(wristRad)};
