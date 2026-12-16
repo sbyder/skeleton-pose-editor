@@ -1,5 +1,6 @@
-(function(){
+(async function(){
 'use strict';
+await (window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY||Promise.resolve());
 const C=window.EDITOR_ASSET_CATALOG;
 if(!C||!Array.isArray(C.rigs))throw new Error('缺少服务器资产目录');
 const clone=o=>JSON.parse(JSON.stringify(o));
