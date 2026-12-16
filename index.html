@@ -100,7 +100,6 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
 .asset-profile-gesture-row{justify-content:flex-end;padding:0 2px;font-size:11px;color:#728096}
 .asset-motion-tools .asset-part-drag,.asset-profile-gesture-row .asset-part-drag{margin:0;white-space:nowrap}
 .asset-motion-tools .asset-part-drag select,.asset-profile-gesture-row .asset-part-drag select{min-width:150px}
-.asset-profile-gesture-row[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -123,8 +122,8 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
      <div class="asset-motion-picker-tools"><label>从通用动作派生<select id="assetDeriveMotionSelect"></select></label><button id="assetCreateCharacterMotion" class="primary sm">＋ 派生角色动作</button><button id="assetExportCharacterBundle" class="sm">导出角色包</button></div>
     </div>
     <div class="asset-preview-heading"><div><strong id="assetPreviewName">骨架预览</strong><div id="assetPreviewBadge" class="asset-preview-badge"></div></div><div class="asset-preview-toggles"><label id="assetWeaponControl" class="asset-weapon-control" hidden>当前武器 <select id="assetWeaponSelect" aria-label="选择角色武器"></select></label><label><input id="assetShowBones" type="checkbox" checked> 骨架连线</label><label><input id="assetShowLabels" type="checkbox"> 关节名称</label></div></div>
-    <div id="assetProfileGestureRow" class="asset-profile-gesture-row"><span>只影响预览 · Ctrl Z 撤销</span></div>
-    <div id="assetMotionTools" class="asset-motion-tools" hidden><label>关节拖拽<select id="assetMotionDragMode"><option value="ik">IK（保持骨长，调整祖先关节）</option><option value="offset">自由移动节点</option></select></label><label><input id="assetGroundLock" type="checkbox"> 脚底贴地锁定</label><span>选择关节后拖动；SVG 平移/旋转在右侧部件面板切换。</span></div>
+    <div id="assetProfileGestureRow" class="asset-profile-gesture-row"><span>只影响预览 · Ctrl Z 撤销</span><label class="asset-part-drag">画布手势 <select id="assetPartDragModeProfile"><option value="none">关闭 SVG 拖拽</option><option value="move">拖动平移 SVG 图片</option><option value="rotate">拖动旋转 SVG 图片</option></select></label></div>
+    <div id="assetMotionTools" class="asset-motion-tools" hidden><label>关节拖拽<select id="assetMotionDragMode"><option value="ik">IK（保持骨长，调整祖先关节）</option><option value="offset">自由移动节点</option></select></label><label class="asset-part-drag">画布手势 <select id="assetPartDragModeMotion"><option value="none">关闭 SVG 拖拽</option><option value="move">拖动平移 SVG 图片</option><option value="rotate">拖动旋转 SVG 图片</option></select></label><label><input id="assetGroundLock" type="checkbox"> 脚底贴地锁定</label><span>选择关节后拖动。</span></div>
     <div class="asset-canvas-wrap"><canvas id="assetCanvas" width="960" height="600"></canvas></div>
     <div id="assetTimeline" class="asset-timeline" hidden>
      <div class="asset-timeline-head"><strong>动作时间轴</strong><span id="assetTimeLabel">0 / 0 ms</span><div class="asset-timeline-spacer"></div><button id="assetPrevKey" class="sm">← 上一关键帧</button><button id="assetNextKey" class="sm">下一关键帧 →</button><button id="assetPlay" class="sm">▶ 播放</button><button id="assetAddKey" class="sm">＋ 添加姿态关键帧</button><button id="assetRemoveKey" class="sm warn">移除当前时间关键帧</button><button id="assetUndo" class="sm">↶ 撤销</button><button id="assetRedo" class="sm">↷ 重做</button><button id="assetResetMotion" class="sm warn">重置当前动作</button></div>
@@ -140,7 +139,6 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
      <section id="assetPartControls" class="asset-part-controls" hidden>
       <div class="asset-part-head"><strong>SVG 部件变换</strong><span id="assetPartName">未选择</span></div>
       <div class="asset-fields"><label>部件自身旋转<input id="assetPartRotation" type="number" step="1"></label><label>局部偏移 X<input id="assetPartOffsetX" type="number" step="1"></label><label>局部偏移 Y<input id="assetPartOffsetY" type="number" step="1"></label><label>SVG 横向缩放<input id="assetPartScaleX" type="number" min="0.2" max="3" step="0.01"></label><label>SVG 纵向缩放<input id="assetPartScaleY" type="number" min="0.2" max="3" step="0.01"></label></div>
-      <select id="assetPartDragMode" aria-label="画布手势"><option value="none">关闭 SVG 拖拽</option><option value="move">拖动平移 SVG 图片</option><option value="rotate">拖动旋转 SVG 图片</option></select>
       <div class="asset-part-help">关节旋转属于动作关键帧；SVG 图片平移和旋转属于角色部件校正，对该角色所有动作生效。旋转以部件自身锚点为中心。</div>
       <button id="assetResetPart" class="sm">重置当前 SVG 部件</button>
      </section>
