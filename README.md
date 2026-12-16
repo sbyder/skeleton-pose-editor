@@ -95,3 +95,12 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
 - Weapon artwork is rendered immediately after the right hand, placing the weapon visually above the hand and grip. Weapon parts are resolved from the canonical parts list rather than relying on drawOrder to include them.
 - Weapon artwork is anchored at its grip point and its authored weapon axis is aligned perpendicular to the wrist-to-hand attachment edge using the fixed bind offset. The blade direction therefore follows the hand continuously rather than being guessed independently per frame.
 - The dagger close-stab preview uses a compact forward thrust with the right hand kept clear of the face.
+
+
+## V14.1 — 巨人哥布林·裂山（本地可编辑角色）
+
+- Added `giant_goblin_cragbreaker` as a local-only character bundle in the human Rig workspace.
+- Uses the approved `humanoid_biped_3q_right` v2 Rig without modifying the shared skeleton.
+- Includes 23 independently editable SVG parts and character-level bind-pose / part overrides.
+- Intended for proportion, joint, and SVG-part refinement in the editor; it is not an approved RPG asset-server character.
+- The compressed local bundle is decoded by the browser before the workspace initializes. No server asset or existing character is overwritten.
