@@ -44,7 +44,7 @@
     if (!weapon || !secondary) return null;
     return {
       weaponId, weapon, grip: weapon.grip, secondary,
-      enabled: typeof explicit?.enabled === 'boolean' ? explicit.enabled : motion.weaponId === weaponId
+      enabled: typeof explicit?.enabled === 'boolean' ? explicit.enabled : motion.weaponId === weaponId && Array.isArray(motion.secondaryGripSlidePx)
     };
   }
   function rangeFrom(value, fallback = [-80, 180]) {
