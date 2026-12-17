@@ -1,0 +1,150 @@
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.EDITOR_WEAPON_GRIP = api;
+})(typeof window !== 'undefined' ? window : null, function () {
+  'use strict';
+  const EPS = 1e-5;
+  const finite = (v, fallback = 0) => Number.isFinite(Number(v)) ? Number(v) : fallback;
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  function rotate(p, degrees) {
+    const a = degrees * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    return { x: p.x * c - p.y * s, y: p.x * s + p.y * c };
+  }
+  function sampleScalar(keys, time, fallback = 0) {
+    if (!Array.isArray(keys) || !keys.length) return fallback;
+    const list = keys.filter(k => Number.isFinite(Number(k.timeMs)) && Number.isFinite(Number(k.value)))
+      .slice().sort((a, b) => Number(a.timeMs) - Number(b.timeMs));
+    if (!list.length) return fallback;
+    if (time <= Number(list[0].timeMs)) return Number(list[0].value);
+    for (let i = 0; i < list.length - 1; i++) {
+      const a = list[i], b = list[i + 1];
+      if (time <= Number(b.timeMs)) {
+        const f = clamp((time - Number(a.timeMs)) / Math.max(EPS, Number(b.timeMs) - Number(a.timeMs)), 0, 1);
+        return Number(a.value) + (Number(b.value) - Number(a.value)) * f;
+      }
+    }
+    return Number(list[list.length - 1].value);
+  }
+  function upsertScalar(keys, time, value) {
+    const list = Array.isArray(keys) ? keys : [], t = Math.max(0, Math.round(finite(time))), v = finite(value);
+    const old = list.find(k => Math.abs(Number(k.timeMs) - t) < 1);
+    if (old) old.value = v; else list.push({ timeMs: t, value: v });
+    list.sort((a, b) => Number(a.timeMs) - Number(b.timeMs));
+    return list;
+  }
+  function resolveBinding(character, motion, selectedWeaponId) {
+    if (!character?.data || !motion) return null;
+    const explicit = motion.gripConstraint;
+    const weaponId = explicit?.weaponId || motion.weaponId || (explicit?.enabled === true ? selectedWeaponId : null);
+    if (!weaponId) return null;
+    const weapon = (character.data.weapons || []).find(w => w.id === weaponId);
+    const secondary = weapon?.grip?.secondary;
+    if (!weapon || !secondary) return null;
+    return {
+      weaponId, weapon, secondary,
+      enabled: typeof explicit?.enabled === 'boolean' ? explicit.enabled : motion.weaponId === weaponId
+    };
+  }
+  function slideRange(binding) {
+    const r = binding?.secondary?.slideRangePx;
+    if (Array.isArray(r) && r.length === 2 && Number.isFinite(Number(r[0])) && Number.isFinite(Number(r[1])))
+      return [Math.min(Number(r[0]), Number(r[1])), Math.max(Number(r[0]), Number(r[1]))];
+    return [-80, 180];
+  }
+  function slideAt(motion, time) { return sampleScalar(motion?.haftSlidePx, time, 0); }
+  function setSlide(motion, time, value, binding) {
+    if (!motion) return 0;
+    const [min, max] = slideRange(binding), next = clamp(finite(value), min, max);
+    motion.haftSlidePx = upsertScalar(motion.haftSlidePx, time, next);
+    return next;
+  }
+  function setSlideFromWorldTarget(motion, time, frame, currentHand, desiredHand, binding) {
+    if (!frame?.axisWorld || !currentHand || !desiredHand) return slideAt(motion, time);
+    const dx = desiredHand.x - currentHand.x, dy = desiredHand.y - currentHand.y;
+    return setSlide(motion, time, frame.slide + dx * frame.axisWorld.x + dy * frame.axisWorld.y, binding);
+  }
+  function defaultStop(id) {
+    const m = String(id || '').match(/^(?:hand|wrist|forearm|upper_arm|shoulder)_([lr])$/);
+    if (m) return 'shoulder_' + m[1];
+    const leg = String(id || '').match(/^(?:toe|foot|shin|thigh)_([lr])$/);
+    return leg ? 'thigh_' + leg[1] : 'root';
+  }
+  function buildChain(rig, endId, stopId) {
+    const byId = new Map((rig.bones || []).map(b => [b.id, b])), end = byId.get(endId);
+    if (!end) return [];
+    const stop = stopId || defaultStop(endId), chain = [];
+    let id = end.parentId, guard = 0;
+    while (id && guard++ < 24) {
+      chain.push(id);
+      if (id === stop) break;
+      id = byId.get(id)?.parentId;
+    }
+    return chain;
+  }
+  function localOffset(bone, character, motion, time, deps) {
+    const bind = character?.data?.bindPose?.[bone.id] || {}, over = character?.data?.boneOverrides?.[bone.id] || {};
+    const base = deps.baseOffset(bone, character), scale = Number.isFinite(Number(over.lengthScale)) && Number(over.lengthScale) > 0 ? Number(over.lengthScale) : 1;
+    return {
+      x: base.x * scale + finite(over.offsetX) + deps.trackValue(motion, bone.id, 'offsetX', time),
+      y: base.y * scale + finite(over.offsetY) + deps.trackValue(motion, bone.id, 'offsetY', time)
+    };
+  }
+  function localRotation(bone, character, motion, time, deps, includeTrack = true) {
+    const bind = character?.data?.bindPose?.[bone.id] || {}, over = character?.data?.boneOverrides?.[bone.id] || {};
+    return finite(bone.defaultRotationDeg) + finite(bind.rotationDeg) + finite(over.rotationDeg)
+      + (includeTrack ? deps.trackValue(motion, bone.id, 'rotationDeg', time) : 0);
+  }
+  function rebuildSubtree(rig, pose, parentId, character, motion, time, runtimeDelta, deps) {
+    for (const child of (rig.bones || []).filter(b => b.parentId === parentId)) {
+      const off = localOffset(child, character, motion, time, deps), parent = pose.p[parentId], v = rotate(off, pose.r[parentId] || 0);
+      pose.p[child.id] = { x: parent.x + v.x, y: parent.y + v.y };
+      pose.r[child.id] = (pose.r[parentId] || 0) + localRotation(child, character, motion, time, deps) + finite(runtimeDelta[child.id]);
+      rebuildSubtree(rig, pose, child.id, character, motion, time, runtimeDelta, deps);
+    }
+  }
+  function solveCCD(rig, pose, endId, target, character, motion, time, deps, stopId) {
+    const chain = buildChain(rig, endId, stopId), byId = new Map((rig.bones || []).map(b => [b.id, b]));
+    if (!chain.length || !pose.p[endId]) return { error: Infinity, chain };
+    const runtimeDelta = Object.create(null), maxIterations = 18;
+    for (let iteration = 0; iteration < maxIterations; iteration++) {
+      for (const jointId of chain) {
+        const center = pose.p[jointId], end = pose.p[endId];
+        if (!center || !end || Math.hypot(end.x - center.x, end.y - center.y) < EPS) continue;
+        const from = Math.atan2(end.y - center.y, end.x - center.x);
+        const to = Math.atan2(target.y - center.y, target.x - center.x);
+        let delta = ((to - from) * 180 / Math.PI + 540) % 360 - 180;
+        delta *= finite(deps.damping, 0.82);
+        const bone = byId.get(jointId), parentWorld = bone?.parentId ? (pose.r[bone.parentId] || 0) : 0;
+        const baseLocal = localRotation(bone, character, motion, time, deps, false);
+        const animated = (pose.r[jointId] || 0) - parentWorld - baseLocal;
+        const next = deps.allowedAngle(rig, jointId, animated + delta), applied = next - animated;
+        if (Math.abs(applied) <= 0.001) continue;
+        runtimeDelta[jointId] = finite(runtimeDelta[jointId]) + applied;
+        pose.r[jointId] = (pose.r[jointId] || 0) + applied;
+        rebuildSubtree(rig, pose, jointId, character, motion, time, runtimeDelta, deps);
+      }
+      const p = pose.p[endId];
+      if (p && Math.hypot(p.x - target.x, p.y - target.y) < 0.75) break;
+    }
+    const actual = pose.p[endId];
+    return { error: actual ? Math.hypot(actual.x - target.x, actual.y - target.y) : Infinity, chain, runtimeDelta };
+  }
+  function applyPose(rig, pose, motion, time, character, selectedWeaponId, renderer, deps) {
+    const binding = resolveBinding(character, motion, selectedWeaponId);
+    if (!binding?.enabled || motion?.gripBaked === true || typeof renderer?.getWeaponGripFrame !== 'function') return null;
+    const frame = renderer.getWeaponGripFrame(pose, character, motion, binding.weaponId);
+    const endId = binding.secondary.boneId || 'hand_l';
+    if (!frame || !pose.p[endId]) return null;
+    const target = frame.pointToWorld(binding.secondary.point || { x: 0, y: 0 });
+    const result = solveCCD(rig, pose, endId, target, character, motion, time, deps, binding.secondary.stopBoneId);
+    const actual = pose.p[endId];
+    return {
+      weaponId: binding.weaponId, boneId: endId,
+      target: { x: target.x, y: target.y }, actual: actual ? { x: actual.x, y: actual.y } : null,
+      error: result.error, chain: result.chain, slide: frame.slide, axisWorld: frame.axisWorld, binding
+    };
+  }
+  return { rotate, sampleScalar, upsertScalar, resolveBinding, slideRange, slideAt, setSlide, setSlideFromWorldTarget, buildChain, solveCCD, applyPose };
+});
