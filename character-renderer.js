@@ -137,6 +137,14 @@ function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,w
      ctx.translate((Number(anchor.x)||0)*scale,(Number(anchor.y)||0)*scale);
      ctx.rotate(((Number(o.rotationDeg)||0)*Math.PI/180)+correction);
      ctx.scale(sx,sy);
+     const slide=resolveMotion(motionOrId,bundle)?.haftSlidePx;
+     if(Array.isArray(slide)&&slide.length && Number.isFinite(pose.timeMs)){
+      const t=pose.timeMs,i=slide.findIndex(k=>k.timeMs>=t);
+      const end=slide[i<0?slide.length-1:i],start=i<=0?end:slide[i-1];
+      const f=end===start?0:(t-start.timeMs)/(end.timeMs-start.timeMs);
+      const distance=start.value+(end.value-start.value)*f;
+      if(Number.isFinite(distance))ctx.translate(Math.cos(localAxisAngle*Math.PI/180)*distance*scale/sx,Math.sin(localAxisAngle*Math.PI/180)*distance*scale/sy);
+     }
      ctx.translate(-(Number(point.x)||0)*scale,-(Number(point.y)||0)*scale);
     }else{
      ctx.rotate((Number(o.rotationDeg)||0)*Math.PI/180);
