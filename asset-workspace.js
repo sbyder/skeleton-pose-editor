@@ -26,7 +26,7 @@ let hasUnsavedChanges=false;
 let activeRigId='humanoid_biped_3q_right',activeTab='rig',characterSubtab='profile',selectedCharacterId=null,selectedWeaponId=null,selectedMotionId=null,selectedRigMotionId=null,selectedBoneId=null,currentTime=0,playing=false,raf=0,lastTick=0,dragging=null,showBones=true,showLabels=false,cameraCache=null;
 const undoStack=[],redoStack=[];
 const $=id=>document.getElementById(id);
-const els={rigList:$('assetRigList'),rigTitle:$('assetRigTitle'),rigSubtitle:$('assetRigSubtitle'),rigMeta:$('assetRigMeta'),tabs:Array.from(document.querySelectorAll('[data-asset-tab]')),characterSubtabs:$('assetCharacterSubtabs'),characterSubtabButtons:Array.from(document.querySelectorAll('[data-character-subtab]')),characterMotionBar:$('assetCharacterMotionBar'),profileGestureRow:$('assetProfileGestureRow'),characterMotionList:$('assetCharacterMotionList'),deriveMotionSelect:$('assetDeriveMotionSelect'),createCharacterMotion:$('assetCreateCharacterMotion'),exportCharacterBundle:$('assetExportCharacterBundle'),motionTools:$('assetMotionTools'),motionDragMode:$('assetMotionDragMode'),groundLock:$('assetGroundLock'),prevKey:$('assetPrevKey'),nextKey:$('assetNextKey'),removeKey:$('assetRemoveKey'),undo:$('assetUndo'),redo:$('assetRedo'),resetMotion:$('assetResetMotion'),keyframes:$('assetKeyframes'),listHeading:$('assetListHeading'),items:$('assetItems'),actions:$('assetListActions'),previewName:$('assetPreviewName'),previewBadge:$('assetPreviewBadge'),canvas:$('assetCanvas'),showBones:$('assetShowBones'),showLabels:$('assetShowLabels'),weaponControl:$('assetWeaponControl'),weaponSelect:$('assetWeaponSelect'),timeline:$('assetTimeline'),play:$('assetPlay'),time:$('assetTime'),timeLabel:$('assetTimeLabel'),addKey:$('assetAddKey'),inspectorTitle:$('assetInspectorTitle'),boneSelect:$('assetBoneSelect'),boneInfo:$('assetBoneInfo'),hierarchyControls:$('assetHierarchyControls'),parentSelect:$('assetBoneParent'),applyParent:$('assetApplyParent'),rotation:$('assetBoneRotation'),offsetX:$('assetBoneOffsetX'),offsetY:$('assetBoneOffsetY'),lengthScale:$('assetBoneLengthScale'),partControls:$('assetPartControls'),partName:$('assetPartName'),partRotation:$('assetPartRotation'),partOffsetX:$('assetPartOffsetX'),partOffsetY:$('assetPartOffsetY'),partScaleX:$('assetPartScaleX'),partScaleY:$('assetPartScaleY'),partDragModeProfile:$('assetPartDragModeProfile'),partDragModeMotion:$('assetPartDragModeMotion'),resetPart:$('assetResetPart'),resetBone:$('assetResetBone'),preset:$('assetBodyPreset'),applyPreset:$('assetApplyPreset'),export:$('assetExport'),gripLockControl:$('assetGripLockControl'),gripLock:$('assetGripLock'),haftSlideControl:$('assetHaftSlideControl'),haftSlide:$('assetHaftSlide'),haftSlideValue:$('assetHaftSlideValue'),importFile:$('assetCharacterImport'),status:$('assetWorkspaceStatus')};
+const els={rigList:$('assetRigList'),rigTitle:$('assetRigTitle'),rigSubtitle:$('assetRigSubtitle'),rigMeta:$('assetRigMeta'),tabs:Array.from(document.querySelectorAll('[data-asset-tab]')),characterSubtabs:$('assetCharacterSubtabs'),characterSubtabButtons:Array.from(document.querySelectorAll('[data-character-subtab]')),characterMotionBar:$('assetCharacterMotionBar'),profileGestureRow:$('assetProfileGestureRow'),characterMotionList:$('assetCharacterMotionList'),deriveMotionSelect:$('assetDeriveMotionSelect'),createCharacterMotion:$('assetCreateCharacterMotion'),exportCharacterBundle:$('assetExportCharacterBundle'),motionTools:$('assetMotionTools'),motionDragMode:$('assetMotionDragMode'),groundLock:$('assetGroundLock'),prevKey:$('assetPrevKey'),nextKey:$('assetNextKey'),removeKey:$('assetRemoveKey'),undo:$('assetUndo'),redo:$('assetRedo'),resetMotion:$('assetResetMotion'),keyframes:$('assetKeyframes'),listHeading:$('assetListHeading'),items:$('assetItems'),actions:$('assetListActions'),previewName:$('assetPreviewName'),previewBadge:$('assetPreviewBadge'),canvas:$('assetCanvas'),showBones:$('assetShowBones'),showLabels:$('assetShowLabels'),weaponControl:$('assetWeaponControl'),weaponSelect:$('assetWeaponSelect'),timeline:$('assetTimeline'),play:$('assetPlay'),time:$('assetTime'),timeLabel:$('assetTimeLabel'),addKey:$('assetAddKey'),inspectorTitle:$('assetInspectorTitle'),boneSelect:$('assetBoneSelect'),boneInfo:$('assetBoneInfo'),hierarchyControls:$('assetHierarchyControls'),parentSelect:$('assetBoneParent'),applyParent:$('assetApplyParent'),rotation:$('assetBoneRotation'),offsetX:$('assetBoneOffsetX'),offsetY:$('assetBoneOffsetY'),lengthScale:$('assetBoneLengthScale'),partControls:$('assetPartControls'),partName:$('assetPartName'),partRotation:$('assetPartRotation'),partOffsetX:$('assetPartOffsetX'),partOffsetY:$('assetPartOffsetY'),partScaleX:$('assetPartScaleX'),partScaleY:$('assetPartScaleY'),partDragModeProfile:$('assetPartDragModeProfile'),partDragModeMotion:$('assetPartDragModeMotion'),resetPart:$('assetResetPart'),resetBone:$('assetResetBone'),preset:$('assetBodyPreset'),applyPreset:$('assetApplyPreset'),export:$('assetExport'),gripLockControl:$('assetGripLockControl'),gripLock:$('assetGripLock'),haftSlideControl:$('assetHaftSlideControl'),haftSlide:$('assetHaftSlide'),haftSlideValue:$('assetHaftSlideValue'),secondaryGripSlideControl:$('assetSecondaryGripSlideControl'),secondaryGripSlide:$('assetSecondaryGripSlide'),secondaryGripSlideValue:$('assetSecondaryGripSlideValue'),importFile:$('assetCharacterImport'),status:$('assetWorkspaceStatus')};
 els.partDragModeProfile.addEventListener('change',()=>{els.partDragModeMotion.value=els.partDragModeProfile.value});
 els.partDragModeMotion.addEventListener('change',()=>{els.partDragModeProfile.value=els.partDragModeMotion.value});
 function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',3200)}
@@ -451,13 +451,15 @@ function renderKeyframes(){
 }
 function renderGripControls(){
  const character=getCharacter(),motion=isCharacterMotionMode()?getSelectedMotion():null,binding=window.EDITOR_WEAPON_GRIP?.resolveBinding(character,motion,selectedWeaponId);
- const visible=isCharacterMotionMode()&&!!binding;
- els.gripLockControl.hidden=!visible;els.haftSlideControl.hidden=!visible||!binding.enabled||!!motion?.gripBaked;
+ const visible=isCharacterMotionMode()&&!!binding,active=!!binding?.enabled&&!motion?.gripBaked;
+ els.gripLockControl.hidden=!visible;els.haftSlideControl.hidden=!visible||!active;els.secondaryGripSlideControl.hidden=!visible||!active;
  if(!visible)return;
- const active=binding.enabled&&!motion?.gripBaked,range=window.EDITOR_WEAPON_GRIP.slideRange(binding),value=window.EDITOR_WEAPON_GRIP.slideAt(motion,currentTime);
+ const api=window.EDITOR_WEAPON_GRIP,primaryRange=api.slideRange(binding),primaryValue=api.slideAt(motion,currentTime),secondaryRange=api.secondarySlideRange(binding),secondaryValue=api.secondarySlideAt(motion,currentTime);
  els.gripLock.checked=active;els.gripLock.disabled=!!motion?.gripBaked;
- els.haftSlide.min=String(range[0]);els.haftSlide.max=String(range[1]);els.haftSlide.value=String(value);els.haftSlide.disabled=!active;
- els.haftSlideValue.textContent=Math.round(value)+' px';
+ els.haftSlide.min=String(primaryRange[0]);els.haftSlide.max=String(primaryRange[1]);els.haftSlide.value=String(primaryValue);els.haftSlide.disabled=!active;
+ els.haftSlideValue.textContent=Math.round(primaryValue)+' px';
+ els.secondaryGripSlide.min=String(secondaryRange[0]);els.secondaryGripSlide.max=String(secondaryRange[1]);els.secondaryGripSlide.value=String(secondaryValue);els.secondaryGripSlide.disabled=!active;
+ els.secondaryGripSlideValue.textContent=Math.round(secondaryValue)+' px';
 }
 function updateHistoryButtons(){els.undo.disabled=!undoStack.length;els.redo.disabled=!redoStack.length}
 function renderTimeline(){
@@ -656,7 +658,7 @@ function dragBoneTo(target){
  if(dragging.mode==='gripSlide'){
   const motion=localDrafts.find(m=>m.id===dragging.motionId)||getCurrentList().find(m=>m.id===dragging.motionId),api=window.EDITOR_WEAPON_GRIP;if(!motion||!api)return;
   const binding=api.resolveBinding(character,motion,selectedWeaponId),pose=resolvePose(rig,motion,currentTime,character,true,true),frame=window.RPGCharacterRenderer?.getWeaponGripFrame(pose,character,motion,binding?.weaponId),current=pose.p[bone.id];
-  if(binding?.enabled&&frame&&current){api.setSlideFromWorldTarget(motion,currentTime,frame,current,target,binding);markChanged();drawPreview();renderGripControls();renderTimeline()}return
+  if(binding?.enabled&&frame&&current){api.setSecondarySlideFromWorldTarget(motion,currentTime,frame,current,target,binding);markChanged();drawPreview();renderGripControls();renderTimeline()}return
  }
  if(dragging.mode==='motionIK'||dragging.mode==='motionOffset'){
   const motion=localDrafts.find(m=>m.id===dragging.motionId)||getCurrentList().find(m=>m.id===dragging.motionId);if(!motion)return;
@@ -716,6 +718,7 @@ function exportMotionWithGrip(motion,rig,character){
  const timesSet=new Set([0,duration]);
  for(const track of motion.tracks||[])for(const key of track.keyframes||[])if(Number.isFinite(Number(key.timeMs)))timesSet.add(Math.max(0,Math.min(duration,Number(key.timeMs))));
  for(const key of motion.haftSlidePx||[])if(Number.isFinite(Number(key.timeMs)))timesSet.add(Math.max(0,Math.min(duration,Number(key.timeMs))));
+ for(const key of motion.secondaryGripSlidePx||[])if(Number.isFinite(Number(key.timeMs)))timesSet.add(Math.max(0,Math.min(duration,Number(key.timeMs))));
  let times=[...timesSet].sort((a,b)=>a-b);
  const localTrackValue=(pose,id)=>{
   const bone=rig.bones.find(b=>b.id===id);if(!bone)return 0;
@@ -792,6 +795,11 @@ els.haftSlide.addEventListener('change',()=>{
  if(!isCharacterMotionMode())return;pushHistory();const motion=ensureEditableMotion();if(!motion)return;
  const binding=window.EDITOR_WEAPON_GRIP?.resolveBinding(getCharacter(),motion,selectedWeaponId);if(!binding?.enabled)return;
  window.EDITOR_WEAPON_GRIP.setSlide(motion,currentTime,Number(els.haftSlide.value),binding);markChanged();renderAll()
+});
+els.secondaryGripSlide.addEventListener('change',()=>{
+ if(!isCharacterMotionMode())return;pushHistory();const motion=ensureEditableMotion();if(!motion)return;
+ const binding=window.EDITOR_WEAPON_GRIP?.resolveBinding(getCharacter(),motion,selectedWeaponId);if(!binding?.enabled)return;
+ window.EDITOR_WEAPON_GRIP.setSecondarySlide(motion,currentTime,Number(els.secondaryGripSlide.value),binding);markChanged();renderAll()
 });
 els.time.addEventListener('input',()=>{playing=false;setTime(els.time.value)});els.play.addEventListener('click',togglePlayback);els.addKey.addEventListener('click',addCurrentKey);
 els.prevKey.addEventListener('click',()=>navigateKeyframe(-1));els.nextKey.addEventListener('click',()=>navigateKeyframe(1));els.removeKey.addEventListener('click',removeCurrentKey);
