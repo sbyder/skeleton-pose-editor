@@ -709,7 +709,7 @@ function importCharacter(file){
 function stripMeta(m){const data=clone(m);delete data._meta;return data}
 function downloadJSON(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportMotionWithGrip(motion,rig,character){
- const data=stripMeta(motion),api=window.EDITOR_WEAPON_GRIP,binding=api?.resolveBinding(character,motion,selectedWeaponId);delete data.gripConstraint;
+ const data=stripMeta(motion),api=window.EDITOR_WEAPON_GRIP,binding=api?.resolveBinding(character,motion,selectedWeaponId);
  if(!binding?.enabled||motion.gripBaked||!api)return data;
  const endId=binding.secondary.boneId||'hand_l',chain=api.buildChain(rig,endId,binding.secondary.stopBoneId),duration=Math.max(0,Number(motion.durationMs)||0);
  if(!chain.length)return data;
@@ -734,7 +734,7 @@ function exportMotionWithGrip(motion,rig,character){
   for(let i=0;i<times.length-1;i++){const mid=(times[i]+times[i+1])/2;if(mid-times[i]<1||times[i+1]-mid<1)continue;const solved=resolvePose(rig,motion,mid,character,false,true),baked=resolvePose(rig,candidate,mid,character,false,false),a=solved.p[endId],b=baked.p[endId];if(a&&b&&Math.hypot(a.x-b.x,a.y-b.y)>2)insert.push(mid)}
   if(!insert.length)break;for(const t of insert){times.push(t);samples.set(t,sampleAt(t))}times.sort((a,b)=>a-b)
  }
- return buildCandidate()
+ const result=buildCandidate();result.gripConstraint={...(motion.gripConstraint||{}),weaponId:binding.weaponId,enabled:false,baked:true};return result
 }
 function exportCharacterBundle(){
  const character=getCharacter();if(!character)return toast('没有选中的角色');const rig=getRig();
