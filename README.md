@@ -171,3 +171,8 @@ For a motion using that weapon, add a time-varying `secondaryGripSlidePx` array.
   "secondaryGripSlidePx": [{ "timeMs": 0, "value": 160 }, { "timeMs": 70, "value": -155 }, { "timeMs": 180, "value": -130 }]
 }
 ```
+Run the focused constraint tests with:
+
+```bash
+node --test tests/weapon-grip-constraints.test.js
+```
