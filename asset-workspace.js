@@ -778,7 +778,17 @@ document.addEventListener('keydown',e=>{
  }
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){e.preventDefault();(e.shiftKey?redo:undo)()}});
 activeRigId=rigRecords.find(r=>r.data.id==='humanoid_biped_3q_right')?.data.id||rigRecords[0].data.id;
-selectedCharacterId=getCharacters(activeRigId).find(c=>c.data.id==='hunched_goblin_bentback')?.data.id||getCharacters(activeRigId)[0]?.data.id||null;selectedWeaponId=getWeapons(getCharacter())[0]?.id||null;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';selectedRigMotionId=getRigMotions(getRig())[0]?.id||null;selectedMotionId=selectedRigMotionId;
+// Prefer the Cragbreaker attack preview on startup when its local bundle is available.
+const cragbreaker=getCharacters(activeRigId).find(c=>c.data.id==='giant_goblin_cragbreaker')||null;
+selectedCharacterId=cragbreaker?.data.id||getCharacters(activeRigId).find(c=>c.data.id==='hunched_goblin_bentback')?.data.id||getCharacters(activeRigId)[0]?.data.id||null;
+selectedWeaponId=cragbreaker?(getWeapons(cragbreaker).find(w=>w.id==='giant_goblin_stone_maul')||getWeapons(cragbreaker)[0])?.id||null:getWeapons(getCharacter())[0]?.id||null;
+selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';
+selectedRigMotionId=getRigMotions(getRig())[0]?.id||null;
+if(cragbreaker){
+ activeTab='characters';characterSubtab='motions';
+ const motions=getCharacterMotions(cragbreaker);
+ selectedMotionId=motions.find(m=>m.id==='cragbreaker_slam_grip_v2')?.id||motions.find(m=>m.weaponId===selectedWeaponId&&m.motionRole==='idle')?.id||motions[0]?.id||null;
+}else selectedMotionId=selectedRigMotionId;
 renderAll();
 loadRepoCharacterLibrary();
 window.__rpgCharacterRepaint=()=>{cameraCache=null;renderAll()};
