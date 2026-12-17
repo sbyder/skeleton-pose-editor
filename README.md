@@ -176,3 +176,15 @@ Run the focused constraint tests with:
 ```bash
 node --test tests/weapon-grip-constraints.test.js
 ```
+
+
+## Cragbreaker — unarmed jump slam
+
+- Added the character-local preview motion `cragbreaker_unarmed_jump_slam_v1` (1.08 s): crouch, leap, overhead wind-up, descending double-fist ground hit, landing compression, and recovery.
+- The motion explicitly selects `weaponId: ""`; the editor now exposes an `空手` option and preserves it when selecting the clip.
+- `allowAirborne: true` prevents the optional ground-lock preview from cancelling the jump.
+- The impact event is authored at 660 ms as `heavy_ground_impact`; visual effects and sound remain separate.
+- Preview registration: `cragbreaker-unarmed-jump-slam.js`.
+- Exportable clip data: `motions/cragbreaker_unarmed_jump_slam_v1.json`.
+
+To preview it, open the Cragbreaker character's **角色动作** tab and select **巨人哥布林 · 空手跃起砸地**. The weapon selector switches to **空手** for this clip.
