@@ -131,3 +131,48 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
 - The hand SVG part is attached to `wrist_l` / `wrist_r`; the locator bones `hand_l` / `hand_r` intentionally have no SVG parts.
 - This restores a valid wrist-to-palm vector for the existing perpendicular weapon-axis rule. Inward/outward selects the two opposite perpendicular directions.
 - Added `AGENTS.md` and `docs/rig-hand-node-convention.md` so future AI asset work does not confuse bones with rendered parts.
+
+## V15.0 — 双手武器握持约束
+
+- Added data-driven secondary grip metadata to weapons: the secondary hand bone, local grip point, IK stop joint and allowed haft-slide range.
+- The primary hand remains anchored to the weapon. The secondary hand is solved against a transformed grip point with a rotation-limited CCD IK chain.
+- `haftSlidePx` describes the weapon sliding through the primary hand; `secondaryGripSlidePx` independently describes the secondary palm sliding along the haft. They are separate tracks and must not be conflated.
+- Dragging the secondary palm projects the drag onto the haft axis and edits `secondaryGripSlidePx`; the hand cannot drift off the weapon. The UI also exposes both slide tracks independently.
+- Added a live binding toggle plus independent primary/secondary slide controls to character-motion editing. Scrubbing and playback keep both controls synchronized. The preview shows the secondary-hand target and residual error.
+- Motion export adaptively bakes the constrained arm rotations into ordinary `rotationDeg` tracks, preserving compatibility with playback systems that do not run editor-side IK.
+- Added `cragbreaker_slam_v5` as the default local preview so the constraint can be checked against the 760 ms / 31-keyframe reference clip.
+- New weapon configuration example:
+
+```json
+{
+  "grip": {
+    "mode": "perpendicular_to_attachment_edge",
+    "point": { "x": 0, "y": 150 },
+    "handAnchor": { "x": 0, "y": 12 },
+    "axisStart": { "x": 0, "y": 160 },
+    "axisEnd": { "x": 0, "y": -210 },
+    "primarySlideRangePx": [-20, 160],
+    "secondary": {
+      "boneId": "hand_l",
+      "point": { "x": -22, "y": 200 },
+      "slideRangePx": [-170, 170],
+      "slideDirection": "toward_axis_start",
+      "stopBoneId": "shoulder_l"
+    }
+  }
+}
+```
+
+For a motion using that weapon, add a time-varying `secondaryGripSlidePx` array. Positive values move the secondary hand toward `axisStart` when `slideDirection` is `toward_axis_start`; `haftSlidePx` remains the independent primary-hand/weapon slide.
+
+```json
+{
+  "haftSlidePx": [{ "timeMs": 0, "value": 0 }, { "timeMs": 180, "value": 115 }],
+  "secondaryGripSlidePx": [{ "timeMs": 0, "value": 160 }, { "timeMs": 70, "value": -155 }, { "timeMs": 180, "value": -130 }]
+}
+```
+Run the focused constraint tests with:
+
+```bash
+node --test tests/weapon-grip-constraints.test.js
+```

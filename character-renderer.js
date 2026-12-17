@@ -99,6 +99,32 @@ function makeDrawSteps(bundle,motionOrId,weaponId){
  if(layers.forearmWeapon==='front')add(rightArm());
  return steps;
 }
+function rotateVector(point,degrees){const a=degrees*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return{x:point.x*c-point.y*s,y:point.x*s+point.y*c}}
+function sampleLinear(keys,time){if(!Array.isArray(keys)||!keys.length)return 0;const list=keys.slice().sort((a,b)=>a.timeMs-b.timeMs);if(time<=list[0].timeMs)return Number(list[0].value)||0;for(let i=0;i<list.length-1;i++){const a=list[i],b=list[i+1];if(time<=b.timeMs){const f=(time-a.timeMs)/Math.max(1,b.timeMs-a.timeMs);return Number(a.value)+(Number(b.value)-Number(a.value))*f}}return Number(list[list.length-1].value)||0}
+function getWeaponGripFrame(pose,bundle,motionOrId,weaponId){
+ const data=bundle?.data||{},part=(data.parts||[]).find(p=>p.weaponId===weaponId),weapon=(data.weapons||[]).find(w=>w.id===weaponId);
+ if(!part||!weapon?.grip)return null;
+ const grip=weapon.grip,o=weapon.offset||{},partOverride=data.partOverrides?.[part.id]||{},spec=window.EDITOR_DATA?.weapon||{};
+ const edge=grip.attachmentEdge||spec.attachmentEdge||['wrist_r',part.boneId],edgeA=pose.p[edge[0]],edgeB=pose.p[edge[1]],axisA=grip.axisStart,axisB=grip.axisEnd,pivot=pose.p[part.boneId];
+ if(grip.mode!=='perpendicular_to_attachment_edge'||!edgeA||!edgeB||!axisA||!axisB||!pivot)return null;
+ const edgeAngle=Math.atan2(edgeB.y-edgeA.y,edgeB.x-edgeA.x)*180/Math.PI;
+ const localAxisAngle=Math.atan2(axisB.y-axisA.y,axisB.x-axisA.x)*180/Math.PI;
+ const baseOffsetAngle=Number(spec.gripAngleOffsetDeg??-90);
+ const motion=resolveMotion(motionOrId,bundle),direction=motion?.weaponGripDirection||weapon.gripDirection||'outward';
+ const offsetAngle=baseOffsetAngle+(direction==='inward'?180:0),boneAngle=pose.r[part.boneId]||0;
+ const partRotation=Number(partOverride.rotationDeg)||0;
+ const angleDeg=partRotation+(Number(o.rotationDeg)||0)+edgeAngle+offsetAngle-localAxisAngle;
+ const sx=(Number.isFinite(Number(o.scaleX))?Number(o.scaleX):1)*(Number.isFinite(Number(partOverride.scaleX))?Number(partOverride.scaleX):1);
+ const sy=(Number.isFinite(Number(o.scaleY))?Number(o.scaleY):1)*(Number.isFinite(Number(partOverride.scaleY))?Number(partOverride.scaleY):1);
+ const anchor=grip.handAnchor||{x:0,y:0},point=grip.point||{x:0,y:0};
+ const rotatedOffset=rotateVector({x:(Number(o.x)||0)+(Number(anchor.x)||0),y:(Number(o.y)||0)+(Number(anchor.y)||0)},partRotation);
+ const originLocal={x:(Number(partOverride.offsetX)||0)+rotatedOffset.x,y:(Number(partOverride.offsetY)||0)+rotatedOffset.y};
+ const originOffset=rotateVector(originLocal,boneAngle),origin={x:pivot.x+originOffset.x,y:pivot.y+originOffset.y};
+ const axisLength=Math.hypot(axisB.x-axisA.x,axisB.y-axisA.y)||1;
+ const axisLocal={x:(axisB.x-axisA.x)/axisLength,y:(axisB.y-axisA.y)/axisLength};
+ const axisWorld=rotateVector(axisLocal,angleDeg),slide=sampleLinear(motion?.haftSlidePx,Number.isFinite(pose.timeMs)?pose.timeMs:0);
+ return{origin,primaryWorld:origin,angleDeg,scaleX:sx,scaleY:sy,axisWorld,slide,pointToWorld(q){const local={x:((Number(q?.x)||0)-(Number(point.x)||0))*sx,y:((Number(q?.y)||0)-(Number(point.y)||0))*sy},rotated=rotateVector(local,angleDeg);return{x:origin.x+rotated.x+axisWorld.x*slide,y:origin.y+rotated.y+axisWorld.y*slide}}}
+}
 function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,weaponId){
  for(const step of makeDrawSteps(bundle,motionOrId,weaponId)){
   for(const part of step.items){
@@ -160,5 +186,5 @@ function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,w
   if(step.weaponAfter&&drawWeapon)drawWeapon();
  }
 }
-window.RPGCharacterRenderer={draw};
+window.RPGCharacterRenderer={draw,getWeaponGripFrame};
 })();
