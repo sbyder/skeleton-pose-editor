@@ -2205,127 +2205,127 @@ window.EDITOR_LOCAL_CHARACTER_MOTIONS.giant_goblin_cragbreaker = [
   "secondaryGripSlidePx": [
     {
       "timeMs": 0,
-      "value": 13.16012
+      "value": 163.16012
     },
     {
       "timeMs": 9,
-      "value": 3.17463
+      "value": 153.17463
     },
     {
       "timeMs": 18,
-      "value": -14.68562
+      "value": 135.31438
     },
     {
       "timeMs": 27,
-      "value": -40.90118
+      "value": 109.09882
     },
     {
       "timeMs": 36,
-      "value": -80.05475
+      "value": 69.94525
     },
     {
       "timeMs": 44,
-      "value": -133.94891
+      "value": 16.05109
     },
     {
       "timeMs": 52,
-      "value": -195.00935
+      "value": -45.00935
     },
     {
       "timeMs": 61,
-      "value": -264.22465
+      "value": -114.22465
     },
     {
       "timeMs": 70,
-      "value": -304.57138
+      "value": -154.57138
     },
     {
       "timeMs": 90,
-      "value": -305.03385
+      "value": -155.03385
     },
     {
       "timeMs": 115,
-      "value": -292.82749
+      "value": -142.82749
     },
     {
       "timeMs": 140,
-      "value": -291.35827
+      "value": -141.35827
     },
     {
       "timeMs": 160,
-      "value": -288.5217
+      "value": -138.5217
     },
     {
       "timeMs": 180,
-      "value": -281.5463
+      "value": -131.5463
     },
     {
       "timeMs": 290,
-      "value": -281.5463
+      "value": -131.5463
     },
     {
       "timeMs": 320,
-      "value": -272.14628
+      "value": -122.14628
     },
     {
       "timeMs": 350,
-      "value": -255.42414
+      "value": -105.42414
     },
     {
       "timeMs": 380,
-      "value": -236.61335
+      "value": -86.61335
     },
     {
       "timeMs": 410,
-      "value": -214.72343
+      "value": -64.72343
     },
     {
       "timeMs": 433,
-      "value": -195.99566
+      "value": -45.99566
     },
     {
       "timeMs": 455,
-      "value": -177.13803
+      "value": -27.13803
     },
     {
       "timeMs": 475,
-      "value": -162.92957
+      "value": -12.92957
     },
     {
       "timeMs": 490,
-      "value": -158.40086
+      "value": -8.40086
     },
     {
       "timeMs": 535,
-      "value": -158.35986
+      "value": -8.35986
     },
     {
       "timeMs": 560,
-      "value": -153.12674
+      "value": -3.12674
     },
     {
       "timeMs": 590,
-      "value": -124.2875
+      "value": 25.7125
     },
     {
       "timeMs": 620,
-      "value": -95.15163
+      "value": 54.84837
     },
     {
       "timeMs": 650,
-      "value": -63.89272
+      "value": 86.10728
     },
     {
       "timeMs": 680,
-      "value": -33.04911
+      "value": 116.95089
     },
     {
       "timeMs": 710,
-      "value": -11.22695
+      "value": 138.77305
     },
     {
       "timeMs": 760,
-      "value": 13.16012
+      "value": 163.16012
     }
   ]
 }
