@@ -737,7 +737,7 @@ function exportMotionWithGrip(motion,rig,character){
   for(let i=0;i<times.length-1;i++){const mid=(times[i]+times[i+1])/2;if(mid-times[i]<1||times[i+1]-mid<1)continue;const solved=resolvePose(rig,motion,mid,character,false,true),baked=resolvePose(rig,candidate,mid,character,false,false),a=solved.p[endId],b=baked.p[endId];if(a&&b&&Math.hypot(a.x-b.x,a.y-b.y)>2)insert.push(mid)}
   if(!insert.length)break;for(const t of insert){times.push(t);samples.set(t,sampleAt(t))}times.sort((a,b)=>a-b)
  }
- const result=buildCandidate();result.gripConstraint={...(motion.gripConstraint||{}),weaponId:binding.weaponId,enabled:false,baked:true};return result
+ const result=buildCandidate();result.gripConstraint={...(motion.gripConstraint||{}),weaponId:binding.weaponId,enabled:false,baked:true};delete result.secondaryGripSlidePx;return result
 }
 function exportCharacterBundle(){
  const character=getCharacter();if(!character)return toast('没有选中的角色');const rig=getRig();
