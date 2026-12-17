@@ -1106,10 +1106,12 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
             "x": 0,
             "y": -210
           },
+          "primarySlideRangePx": [-20, 160],
           "secondary": {
             "boneId": "hand_l",
-            "point": { "x": 0, "y": 340 },
-            "slideRangePx": [-40, 180],
+            "point": { "x": -13, "y": 200 },
+            "slideRangePx": [-170, 170],
+            "slideDirection": "toward_axis_start",
             "stopBoneId": "shoulder_l"
           }
         },
