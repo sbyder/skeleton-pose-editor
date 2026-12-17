@@ -80,10 +80,17 @@
   }
   function setSecondarySlideFromWorldTarget(motion, time, frame, currentHand, desiredHand, binding) {
     if (!frame?.axisWorld || !currentHand || !desiredHand) return secondarySlideAt(motion, time);
-    const sign = binding?.secondary?.slideDirection === 'toward_axis_end' ? 1 : -1;
-    const axis = { x: frame.axisWorld.x * sign, y: frame.axisWorld.y * sign };
+    const start = binding?.grip?.axisStart, end = binding?.grip?.axisEnd;
+    if (!start || !end) return secondarySlideAt(motion, time);
+    const sign = binding.secondary.slideDirection === 'toward_axis_end' ? 1 : -1;
+    const dxAxis = (finite(end.x) - finite(start.x)) * sign, dyAxis = (finite(end.y) - finite(start.y)) * sign;
+    const length = Math.hypot(dxAxis, dyAxis) || 1, localDir = { x: dxAxis / length, y: dyAxis / length };
+    const scaled = { x: localDir.x * finite(frame.scaleX, 1), y: localDir.y * finite(frame.scaleY, 1) };
+    const worldVector = rotate(scaled, finite(frame.angleDeg)), worldLength = Math.hypot(worldVector.x, worldVector.y) || 1;
+    const worldDir = { x: worldVector.x / worldLength, y: worldVector.y / worldLength };
     const dx = desiredHand.x - currentHand.x, dy = desiredHand.y - currentHand.y;
-    return setSecondarySlide(motion, time, secondarySlideAt(motion, time) + dx * axis.x + dy * axis.y, binding);
+    const localDelta = (dx * worldDir.x + dy * worldDir.y) / worldLength;
+    return setSecondarySlide(motion, time, secondarySlideAt(motion, time) + localDelta, binding);
   }
   function defaultStop(id) {
     const m = String(id || '').match(/^(?:hand|wrist|forearm|upper_arm|shoulder)_([lr])$/);
