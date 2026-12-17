@@ -325,7 +325,7 @@ function resolvePose(rig,motion,time,character,applyGroundLock=true){
   const lowest=contacts.length?Math.max(...contacts.map(id=>p[id].y)):Math.max(...Object.values(p).map(point=>point.y));
   if(Number.isFinite(lowest)){groundOffsetY=(rig.floor?.y??0)-lowest;for(const point of Object.values(p))point.y+=groundOffsetY}
  }
- return{p,r,groundOffsetY}
+ return{p,r,groundOffsetY,timeMs:time}
 }
 function partLocalBounds(part,character){
  const b=part.bounds;
