@@ -43,27 +43,47 @@
     const secondary = weapon?.grip?.secondary;
     if (!weapon || !secondary) return null;
     return {
-      weaponId, weapon, secondary,
+      weaponId, weapon, grip: weapon.grip, secondary,
       enabled: typeof explicit?.enabled === 'boolean' ? explicit.enabled : motion.weaponId === weaponId
     };
   }
-  function slideRange(binding) {
-    const r = binding?.secondary?.slideRangePx;
+  function rangeFrom(value, fallback = [-80, 180]) {
+    const r = value;
     if (Array.isArray(r) && r.length === 2 && Number.isFinite(Number(r[0])) && Number.isFinite(Number(r[1])))
       return [Math.min(Number(r[0]), Number(r[1])), Math.max(Number(r[0]), Number(r[1]))];
-    return [-80, 180];
+    return fallback;
   }
+  function slideRange(binding) { return rangeFrom(binding?.grip?.primarySlideRangePx); }
+  function secondarySlideRange(binding) { return rangeFrom(binding?.secondary?.slideRangePx, [-180, 180]); }
   function slideAt(motion, time) { return sampleScalar(motion?.haftSlidePx, time, 0); }
+  function secondarySlideAt(motion, time) { return sampleScalar(motion?.secondaryGripSlidePx, time, 0); }
   function setSlide(motion, time, value, binding) {
     if (!motion) return 0;
     const [min, max] = slideRange(binding), next = clamp(finite(value), min, max);
     motion.haftSlidePx = upsertScalar(motion.haftSlidePx, time, next);
     return next;
   }
-  function setSlideFromWorldTarget(motion, time, frame, currentHand, desiredHand, binding) {
-    if (!frame?.axisWorld || !currentHand || !desiredHand) return slideAt(motion, time);
+  function setSecondarySlide(motion, time, value, binding) {
+    if (!motion) return 0;
+    const [min, max] = secondarySlideRange(binding), next = clamp(finite(value), min, max);
+    motion.secondaryGripSlidePx = upsertScalar(motion.secondaryGripSlidePx, time, next);
+    return next;
+  }
+  function secondaryPointAt(binding, motion, time) {
+    const point = binding?.secondary?.point || { x: 0, y: 0 };
+    const start = binding?.grip?.axisStart, end = binding?.grip?.axisEnd;
+    if (!start || !end) return { x: finite(point.x), y: finite(point.y) };
+    const dx = finite(end.x) - finite(start.x), dy = finite(end.y) - finite(start.y), length = Math.hypot(dx, dy) || 1;
+    const sign = binding.secondary.slideDirection === 'toward_axis_end' ? 1 : -1;
+    const distance = secondarySlideAt(motion, time);
+    return { x: finite(point.x) + sign * dx / length * distance, y: finite(point.y) + sign * dy / length * distance };
+  }
+  function setSecondarySlideFromWorldTarget(motion, time, frame, currentHand, desiredHand, binding) {
+    if (!frame?.axisWorld || !currentHand || !desiredHand) return secondarySlideAt(motion, time);
+    const sign = binding?.secondary?.slideDirection === 'toward_axis_end' ? 1 : -1;
+    const axis = { x: frame.axisWorld.x * sign, y: frame.axisWorld.y * sign };
     const dx = desiredHand.x - currentHand.x, dy = desiredHand.y - currentHand.y;
-    return setSlide(motion, time, frame.slide + dx * frame.axisWorld.x + dy * frame.axisWorld.y, binding);
+    return setSecondarySlide(motion, time, secondarySlideAt(motion, time) + dx * axis.x + dy * axis.y, binding);
   }
   function defaultStop(id) {
     const m = String(id || '').match(/^(?:hand|wrist|forearm|upper_arm|shoulder)_([lr])$/);
@@ -137,7 +157,7 @@
     const frame = renderer.getWeaponGripFrame(pose, character, motion, binding.weaponId);
     const endId = binding.secondary.boneId || 'hand_l';
     if (!frame || !pose.p[endId]) return null;
-    const target = frame.pointToWorld(binding.secondary.point || { x: 0, y: 0 });
+    const target = frame.pointToWorld(secondaryPointAt(binding, motion, time));
     const result = solveCCD(rig, pose, endId, target, character, motion, time, deps, binding.secondary.stopBoneId);
     const actual = pose.p[endId];
     return {
@@ -146,5 +166,5 @@
       error: result.error, chain: result.chain, slide: frame.slide, axisWorld: frame.axisWorld, binding
     };
   }
-  return { rotate, sampleScalar, upsertScalar, resolveBinding, slideRange, slideAt, setSlide, setSlideFromWorldTarget, buildChain, solveCCD, applyPose };
+  return { rotate, sampleScalar, upsertScalar, resolveBinding, slideRange, secondarySlideRange, slideAt, secondarySlideAt, setSlide, setSecondarySlide, secondaryPointAt, setSlideFromWorldTarget, setSecondarySlideFromWorldTarget, buildChain, solveCCD, applyPose };
 });
