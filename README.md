@@ -138,7 +138,7 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
 - The primary hand remains anchored to the weapon. The secondary hand is solved against a transformed grip point with a rotation-limited CCD IK chain.
 - `haftSlidePx` describes the weapon sliding through the primary hand; `secondaryGripSlidePx` independently describes the secondary palm sliding along the haft. They are separate tracks and must not be conflated.
 - Dragging the secondary palm projects the drag onto the haft axis and edits `secondaryGripSlidePx`; the hand cannot drift off the weapon. The UI also exposes both slide tracks independently.
-- Added a live binding toggle and haft-slide control to character-motion editing. The preview shows the secondary-hand target and residual error.
+- Added a live binding toggle plus independent primary/secondary slide controls to character-motion editing. Scrubbing and playback keep both controls synchronized. The preview shows the secondary-hand target and residual error.
 - Motion export adaptively bakes the constrained arm rotations into ordinary `rotationDeg` tracks, preserving compatibility with playback systems that do not run editor-side IK.
 - Added `cragbreaker_slam_v5` as the default local preview so the constraint can be checked against the 760 ms / 31-keyframe reference clip.
 - New weapon configuration example:
@@ -151,6 +151,7 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
     "handAnchor": { "x": 0, "y": 12 },
     "axisStart": { "x": 0, "y": 160 },
     "axisEnd": { "x": 0, "y": -210 },
+    "primarySlideRangePx": [-20, 160],
     "secondary": {
       "boneId": "hand_l",
       "point": { "x": -22, "y": 200 },
@@ -159,5 +160,14 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
       "stopBoneId": "shoulder_l"
     }
   }
+}
+```
+
+For a motion using that weapon, add a time-varying `secondaryGripSlidePx` array. Positive values move the secondary hand toward `axisStart` when `slideDirection` is `toward_axis_start`; `haftSlidePx` remains the independent primary-hand/weapon slide.
+
+```json
+{
+  "haftSlidePx": [{ "timeMs": 0, "value": 0 }, { "timeMs": 180, "value": 115 }],
+  "secondaryGripSlidePx": [{ "timeMs": 0, "value": 160 }, { "timeMs": 70, "value": -155 }, { "timeMs": 180, "value": -130 }]
 }
 ```
