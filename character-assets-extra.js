@@ -1105,6 +1105,12 @@ window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY=Promise.resolve().then(()=>{
           "axisEnd": {
             "x": 0,
             "y": -210
+          },
+          "secondary": {
+            "boneId": "hand_l",
+            "point": { "x": 0, "y": 340 },
+            "slideRangePx": [-40, 180],
+            "stopBoneId": "shoulder_l"
           }
         },
         "gripDirection": "outward",
