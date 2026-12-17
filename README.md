@@ -135,8 +135,9 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
 ## V15.0 — 双手武器握持约束
 
 - Added data-driven secondary grip metadata to weapons: the secondary hand bone, local grip point, IK stop joint and allowed haft-slide range.
-- The primary hand remains anchored to the weapon. The secondary hand is solved against the weapon's transformed grip point with a rotation-limited CCD IK chain.
-- The secondary palm can be dragged along the haft; the editor projects the drag onto the weapon axis and edits the existing `haftSlidePx` keys instead of pulling the hand away from the weapon.
+- The primary hand remains anchored to the weapon. The secondary hand is solved against a transformed grip point with a rotation-limited CCD IK chain.
+- `haftSlidePx` describes the weapon sliding through the primary hand; `secondaryGripSlidePx` independently describes the secondary palm sliding along the haft. They are separate tracks and must not be conflated.
+- Dragging the secondary palm projects the drag onto the haft axis and edits `secondaryGripSlidePx`; the hand cannot drift off the weapon. The UI also exposes both slide tracks independently.
 - Added a live binding toggle and haft-slide control to character-motion editing. The preview shows the secondary-hand target and residual error.
 - Motion export adaptively bakes the constrained arm rotations into ordinary `rotationDeg` tracks, preserving compatibility with playback systems that do not run editor-side IK.
 - Added `cragbreaker_slam_v5` as the default local preview so the constraint can be checked against the 760 ms / 31-keyframe reference clip.
@@ -152,8 +153,9 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
     "axisEnd": { "x": 0, "y": -210 },
     "secondary": {
       "boneId": "hand_l",
-      "point": { "x": 0, "y": 340 },
-      "slideRangePx": [-40, 180],
+      "point": { "x": -22, "y": 200 },
+      "slideRangePx": [-170, 170],
+      "slideDirection": "toward_axis_start",
       "stopBoneId": "shoulder_l"
     }
   }
