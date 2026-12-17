@@ -131,3 +131,31 @@ The hunched goblin now has four selectable right-hand weapons: chipped dagger, e
 - The hand SVG part is attached to `wrist_l` / `wrist_r`; the locator bones `hand_l` / `hand_r` intentionally have no SVG parts.
 - This restores a valid wrist-to-palm vector for the existing perpendicular weapon-axis rule. Inward/outward selects the two opposite perpendicular directions.
 - Added `AGENTS.md` and `docs/rig-hand-node-convention.md` so future AI asset work does not confuse bones with rendered parts.
+
+## V15.0 — 双手武器握持约束
+
+- Added data-driven secondary grip metadata to weapons: the secondary hand bone, local grip point, IK stop joint and allowed haft-slide range.
+- The primary hand remains anchored to the weapon. The secondary hand is solved against the weapon's transformed grip point with a rotation-limited CCD IK chain.
+- The secondary palm can be dragged along the haft; the editor projects the drag onto the weapon axis and edits the existing `haftSlidePx` keys instead of pulling the hand away from the weapon.
+- Added a live binding toggle and haft-slide control to character-motion editing. The preview shows the secondary-hand target and residual error.
+- Motion export adaptively bakes the constrained arm rotations into ordinary `rotationDeg` tracks, preserving compatibility with playback systems that do not run editor-side IK.
+- Added `cragbreaker_slam_v5` as the default local preview so the constraint can be checked against the 760 ms / 31-keyframe reference clip.
+- New weapon configuration example:
+
+```json
+{
+  "grip": {
+    "mode": "perpendicular_to_attachment_edge",
+    "point": { "x": 0, "y": 150 },
+    "handAnchor": { "x": 0, "y": 12 },
+    "axisStart": { "x": 0, "y": 160 },
+    "axisEnd": { "x": 0, "y": -210 },
+    "secondary": {
+      "boneId": "hand_l",
+      "point": { "x": 0, "y": 340 },
+      "slideRangePx": [-40, 180],
+      "stopBoneId": "shoulder_l"
+    }
+  }
+}
+```
