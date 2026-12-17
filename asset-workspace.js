@@ -444,7 +444,7 @@ function renderInspector(){
 }
 function renderKeyframes(){
  const motion=getSelectedMotion();els.keyframes.replaceChildren();if(!motion)return;
- const times=new Set([0,Number(motion.durationMs)||0]);for(const track of motion.tracks||[])for(const key of track.keyframes||[])times.add(Number(key.timeMs));
+ const times=new Set([0,Number(motion.durationMs)||0]);for(const track of motion.tracks||[])for(const key of track.keyframes||[])times.add(Number(key.timeMs));for(const key of motion.haftSlidePx||[])times.add(Number(key.timeMs));for(const key of motion.secondaryGripSlidePx||[])times.add(Number(key.timeMs));
  for(const ms of [...times].filter(Number.isFinite).sort((a,b)=>a-b)){
   const button=document.createElement('button');button.className='asset-keyframe'+(Math.round(currentTime)===Math.round(ms)?' current':'');button.textContent=ms+' ms';button.addEventListener('click',()=>{playing=false;setTime(ms)});els.keyframes.appendChild(button)
  }
@@ -569,12 +569,13 @@ function addCurrentKey(){
  const motion=ensureEditableMotion();if(!motion||!selectedBoneId)return;pushHistory();
  for(const track of motion.tracks||[])upsertTrack(motion,track.boneId,track.channel,currentTime,trackValue(motion,track.boneId,track.channel,currentTime));
  if(!motion.tracks.some(t=>t.boneId===selectedBoneId&&t.channel==='rotationDeg'))upsertTrack(motion,selectedBoneId,'rotationDeg',currentTime,trackValue(motion,selectedBoneId,'rotationDeg',currentTime));
+ const gripApi=window.EDITOR_WEAPON_GRIP;if(gripApi){if(Array.isArray(motion.haftSlidePx))motion.haftSlidePx=gripApi.upsertScalar(motion.haftSlidePx,currentTime,gripApi.slideAt(motion,currentTime));if(Array.isArray(motion.secondaryGripSlidePx))motion.secondaryGripSlidePx=gripApi.upsertScalar(motion.secondaryGripSlidePx,currentTime,gripApi.secondarySlideAt(motion,currentTime))}
  markChanged();renderAll();toast('已在 '+Math.round(currentTime)+' ms 创建姿态关键帧')
 }
 function removeCurrentKey(){
  const motion=ensureEditableMotion();if(!motion)return;pushHistory();const ms=Math.round(currentTime);
  for(const track of motion.tracks||[])track.keyframes=(track.keyframes||[]).filter(k=>Math.round(k.timeMs)!==ms);
- motion.tracks=motion.tracks.filter(t=>t.keyframes.length);markChanged();renderAll();toast('已移除 '+ms+' ms 的本地姿态关键帧')
+ motion.tracks=motion.tracks.filter(t=>t.keyframes.length);for(const keyName of ['haftSlidePx','secondaryGripSlidePx'])if(Array.isArray(motion[keyName]))motion[keyName]=motion[keyName].filter(k=>Math.round(k.timeMs)!==ms);markChanged();renderAll();toast('已移除 '+ms+' ms 的本地姿态关键帧')
 }
 function removeSelectedBoneKeys(){
  const motion=ensureEditableMotion();if(!motion||!selectedBoneId)return;pushHistory();const ms=Math.round(currentTime);
@@ -582,7 +583,7 @@ function removeSelectedBoneKeys(){
  motion.tracks=motion.tracks.filter(t=>t.keyframes.length);markChanged();renderAll()
 }
 function navigateKeyframe(direction){
- const motion=getSelectedMotion();if(!motion)return;const times=new Set([0,Number(motion.durationMs)||0]);for(const track of motion.tracks||[])for(const key of track.keyframes||[])times.add(Number(key.timeMs));
+ const motion=getSelectedMotion();if(!motion)return;const times=new Set([0,Number(motion.durationMs)||0]);for(const track of motion.tracks||[])for(const key of track.keyframes||[])times.add(Number(key.timeMs));for(const key of motion.haftSlidePx||[])times.add(Number(key.timeMs));for(const key of motion.secondaryGripSlidePx||[])times.add(Number(key.timeMs));
  const sorted=[...times].filter(Number.isFinite).sort((a,b)=>a-b),next=direction<0?[...sorted].reverse().find(t=>t<currentTime):sorted.find(t=>t>currentTime);
  playing=false;setTime(next??(direction<0?0:motion.durationMs||0))
 }
