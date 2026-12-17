@@ -166,5 +166,5 @@
       error: result.error, chain: result.chain, slide: frame.slide, axisWorld: frame.axisWorld, binding
     };
   }
-  return { rotate, sampleScalar, upsertScalar, resolveBinding, slideRange, secondarySlideRange, slideAt, secondarySlideAt, setSlide, setSecondarySlide, secondaryPointAt, setSlideFromWorldTarget, setSecondarySlideFromWorldTarget, buildChain, solveCCD, applyPose };
+  return { rotate, sampleScalar, upsertScalar, resolveBinding, slideRange, secondarySlideRange, slideAt, secondarySlideAt, setSlide, setSecondarySlide, secondaryPointAt, setSecondarySlideFromWorldTarget, buildChain, solveCCD, applyPose };
 });
