@@ -40,8 +40,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 14.83
+        },
+        {
+          "timeMs": 30,
+          "value": 27.2
+        },
+        {
           "timeMs": 50,
           "value": 39.89
+        },
+        {
+          "timeMs": 75,
+          "value": 49.74
         },
         {
           "timeMs": 100,
@@ -58,6 +70,10 @@ const unarmedJumpSlam = {
         {
           "timeMs": 172,
           "value": 24.73
+        },
+        {
+          "timeMs": 183,
+          "value": 14.46
         },
         {
           "timeMs": 190,
@@ -144,8 +160,20 @@ const unarmedJumpSlam = {
           "value": 21
         },
         {
+          "timeMs": 1020,
+          "value": 13.75
+        },
+        {
           "timeMs": 1040,
           "value": 7.43
+        },
+        {
+          "timeMs": 1060,
+          "value": 2.64
+        },
+        {
+          "timeMs": 1075,
+          "value": 0.42
         },
         {
           "timeMs": 1080,
@@ -163,7 +191,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 0
+        },
+        {
+          "timeMs": 30,
+          "value": 0
+        },
+        {
           "timeMs": 50,
+          "value": 0
+        },
+        {
+          "timeMs": 75,
           "value": 0
         },
         {
@@ -180,6 +220,10 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
+          "value": 0
+        },
+        {
+          "timeMs": 183,
           "value": 0
         },
         {
@@ -267,7 +311,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 1020,
+          "value": 0
+        },
+        {
           "timeMs": 1040,
+          "value": 0
+        },
+        {
+          "timeMs": 1060,
+          "value": 0
+        },
+        {
+          "timeMs": 1075,
           "value": 0
         },
         {
@@ -286,8 +342,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 3.05
+        },
+        {
+          "timeMs": 30,
+          "value": 5.93
+        },
+        {
           "timeMs": 50,
           "value": 9.49
+        },
+        {
+          "timeMs": 75,
+          "value": 13.49
         },
         {
           "timeMs": 100,
@@ -304,6 +372,10 @@ const unarmedJumpSlam = {
         {
           "timeMs": 172,
           "value": 21.98
+        },
+        {
+          "timeMs": 183,
+          "value": 20.75
         },
         {
           "timeMs": 190,
@@ -390,8 +462,20 @@ const unarmedJumpSlam = {
           "value": 9
         },
         {
+          "timeMs": 1020,
+          "value": 6.41
+        },
+        {
           "timeMs": 1040,
           "value": 4.03
+        },
+        {
+          "timeMs": 1060,
+          "value": 1.88
+        },
+        {
+          "timeMs": 1075,
+          "value": 0.44
         },
         {
           "timeMs": 1080,
@@ -409,8 +493,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 3.71
+        },
+        {
+          "timeMs": 30,
+          "value": 7.04
+        },
+        {
           "timeMs": 50,
           "value": 10.73
+        },
+        {
+          "timeMs": 75,
+          "value": 13.87
         },
         {
           "timeMs": 100,
@@ -427,6 +523,10 @@ const unarmedJumpSlam = {
         {
           "timeMs": 172,
           "value": 11.85
+        },
+        {
+          "timeMs": 183,
+          "value": 9.9
         },
         {
           "timeMs": 190,
@@ -513,8 +613,20 @@ const unarmedJumpSlam = {
           "value": 6
         },
         {
+          "timeMs": 1020,
+          "value": 5.82
+        },
+        {
           "timeMs": 1040,
           "value": 5.02
+        },
+        {
+          "timeMs": 1060,
+          "value": 3.21
+        },
+        {
+          "timeMs": 1075,
+          "value": 0.95
         },
         {
           "timeMs": 1080,
@@ -532,8 +644,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": -2.43
+        },
+        {
+          "timeMs": 30,
+          "value": -4.69
+        },
+        {
           "timeMs": 50,
           "value": -7.45
+        },
+        {
+          "timeMs": 75,
+          "value": -10.47
         },
         {
           "timeMs": 100,
@@ -550,6 +674,10 @@ const unarmedJumpSlam = {
         {
           "timeMs": 172,
           "value": -16.33
+        },
+        {
+          "timeMs": 183,
+          "value": -15.51
         },
         {
           "timeMs": 190,
@@ -636,8 +764,20 @@ const unarmedJumpSlam = {
           "value": -9
         },
         {
+          "timeMs": 1020,
+          "value": -8.35
+        },
+        {
           "timeMs": 1040,
           "value": -6.53
+        },
+        {
+          "timeMs": 1060,
+          "value": -3.68
+        },
+        {
+          "timeMs": 1075,
+          "value": -0.99
         },
         {
           "timeMs": 1080,
@@ -655,7 +795,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 0
+        },
+        {
+          "timeMs": 30,
+          "value": 0
+        },
+        {
           "timeMs": 50,
+          "value": 0
+        },
+        {
+          "timeMs": 75,
           "value": 0
         },
         {
@@ -672,6 +824,10 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
+          "value": 0
+        },
+        {
+          "timeMs": 183,
           "value": 0
         },
         {
@@ -759,7 +915,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 1020,
+          "value": 0
+        },
+        {
           "timeMs": 1040,
+          "value": 0
+        },
+        {
+          "timeMs": 1060,
+          "value": 0
+        },
+        {
+          "timeMs": 1075,
           "value": 0
         },
         {
@@ -778,8 +946,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 7.33
+        },
+        {
+          "timeMs": 30,
+          "value": 12.48
+        },
+        {
           "timeMs": 50,
           "value": 16.62
+        },
+        {
+          "timeMs": 75,
+          "value": 18.7
         },
         {
           "timeMs": 100,
@@ -796,6 +976,10 @@ const unarmedJumpSlam = {
         {
           "timeMs": 172,
           "value": -42.43
+        },
+        {
+          "timeMs": 183,
+          "value": -57.05
         },
         {
           "timeMs": 190,
@@ -882,8 +1066,20 @@ const unarmedJumpSlam = {
           "value": -12
         },
         {
+          "timeMs": 1020,
+          "value": -9.62
+        },
+        {
           "timeMs": 1040,
           "value": -6.76
+        },
+        {
+          "timeMs": 1060,
+          "value": -3.52
+        },
+        {
+          "timeMs": 1075,
+          "value": -0.9
         },
         {
           "timeMs": 1080,
@@ -901,8 +1097,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": -7.12
+        },
+        {
+          "timeMs": 30,
+          "value": -13.8
+        },
+        {
           "timeMs": 50,
           "value": -22.02
+        },
+        {
+          "timeMs": 75,
+          "value": -31.16
         },
         {
           "timeMs": 100,
@@ -919,6 +1127,10 @@ const unarmedJumpSlam = {
         {
           "timeMs": 172,
           "value": -52.51
+        },
+        {
+          "timeMs": 183,
+          "value": -52.75
         },
         {
           "timeMs": 190,
@@ -1005,8 +1217,20 @@ const unarmedJumpSlam = {
           "value": -14
         },
         {
+          "timeMs": 1020,
+          "value": -10.27
+        },
+        {
           "timeMs": 1040,
           "value": -6.69
+        },
+        {
+          "timeMs": 1060,
+          "value": -3.27
+        },
+        {
+          "timeMs": 1075,
+          "value": -0.8
         },
         {
           "timeMs": 1080,
@@ -1024,7 +1248,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 0
+        },
+        {
+          "timeMs": 30,
+          "value": 0
+        },
+        {
           "timeMs": 50,
+          "value": 0
+        },
+        {
+          "timeMs": 75,
           "value": 0
         },
         {
@@ -1041,6 +1277,10 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
+          "value": 0
+        },
+        {
+          "timeMs": 183,
           "value": 0
         },
         {
@@ -1128,7 +1368,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 1020,
+          "value": 0
+        },
+        {
           "timeMs": 1040,
+          "value": 0
+        },
+        {
+          "timeMs": 1060,
+          "value": 0
+        },
+        {
+          "timeMs": 1075,
           "value": 0
         },
         {
@@ -1147,7 +1399,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 0
+        },
+        {
+          "timeMs": 30,
+          "value": 0
+        },
+        {
           "timeMs": 50,
+          "value": 0
+        },
+        {
+          "timeMs": 75,
           "value": 0
         },
         {
@@ -1164,6 +1428,10 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
+          "value": 0
+        },
+        {
+          "timeMs": 183,
           "value": 0
         },
         {
@@ -1251,7 +1519,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 1020,
+          "value": 0
+        },
+        {
           "timeMs": 1040,
+          "value": 0
+        },
+        {
+          "timeMs": 1060,
+          "value": 0
+        },
+        {
+          "timeMs": 1075,
           "value": 0
         },
         {
@@ -1270,8 +1550,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": -0.21
+        },
+        {
+          "timeMs": 30,
+          "value": -0.85
+        },
+        {
           "timeMs": 50,
           "value": -2.33
+        },
+        {
+          "timeMs": 75,
+          "value": -5.15
         },
         {
           "timeMs": 100,
@@ -1288,6 +1580,10 @@ const unarmedJumpSlam = {
         {
           "timeMs": 172,
           "value": -68.71
+        },
+        {
+          "timeMs": 183,
+          "value": -81
         },
         {
           "timeMs": 190,
@@ -1374,8 +1670,20 @@ const unarmedJumpSlam = {
           "value": -24
         },
         {
+          "timeMs": 1020,
+          "value": -18
+        },
+        {
           "timeMs": 1040,
           "value": -12
+        },
+        {
+          "timeMs": 1060,
+          "value": -6
+        },
+        {
+          "timeMs": 1075,
+          "value": -1.5
         },
         {
           "timeMs": 1080,
@@ -1393,8 +1701,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": -6.65
+        },
+        {
+          "timeMs": 30,
+          "value": -12.84
+        },
+        {
           "timeMs": 50,
           "value": -20.33
+        },
+        {
+          "timeMs": 75,
+          "value": -28.42
         },
         {
           "timeMs": 100,
@@ -1411,6 +1731,10 @@ const unarmedJumpSlam = {
         {
           "timeMs": 172,
           "value": -46.02
+        },
+        {
+          "timeMs": 183,
+          "value": -46.55
         },
         {
           "timeMs": 190,
@@ -1497,8 +1821,20 @@ const unarmedJumpSlam = {
           "value": -10
         },
         {
+          "timeMs": 1020,
+          "value": -9.13
+        },
+        {
           "timeMs": 1040,
           "value": -6.85
+        },
+        {
+          "timeMs": 1060,
+          "value": -3.64
+        },
+        {
+          "timeMs": 1075,
+          "value": -0.93
         },
         {
           "timeMs": 1080,
@@ -1516,7 +1852,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 0
+        },
+        {
+          "timeMs": 30,
+          "value": 0
+        },
+        {
           "timeMs": 50,
+          "value": 0
+        },
+        {
+          "timeMs": 75,
           "value": 0
         },
         {
@@ -1533,6 +1881,10 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
+          "value": 0
+        },
+        {
+          "timeMs": 183,
           "value": 0
         },
         {
@@ -1620,7 +1972,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 1020,
+          "value": 0
+        },
+        {
           "timeMs": 1040,
+          "value": 0
+        },
+        {
+          "timeMs": 1060,
+          "value": 0
+        },
+        {
+          "timeMs": 1075,
           "value": 0
         },
         {
@@ -1639,8 +2003,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": -18.8
+        },
+        {
+          "timeMs": 30,
+          "value": -28.2
+        },
+        {
           "timeMs": 50,
-          "value": -33.49
+          "value": -36.23
+        },
+        {
+          "timeMs": 75,
+          "value": -41.71
         },
         {
           "timeMs": 100,
@@ -1648,7 +2024,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 130,
-          "value": -35.96
+          "value": -35.67
         },
         {
           "timeMs": 155,
@@ -1656,7 +2032,11 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
-          "value": -7.93
+          "value": -13.48
+        },
+        {
+          "timeMs": 183,
+          "value": -4.09
         },
         {
           "timeMs": 190,
@@ -1712,7 +2092,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 690,
-          "value": -72.82
+          "value": -72.72
         },
         {
           "timeMs": 725,
@@ -1720,7 +2100,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 765,
-          "value": -90.73
+          "value": -91.51
         },
         {
           "timeMs": 810,
@@ -1728,7 +2108,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 855,
-          "value": -78.41
+          "value": -76.42
         },
         {
           "timeMs": 900,
@@ -1736,15 +2116,27 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 950,
-          "value": -40.19
+          "value": -40.49
         },
         {
           "timeMs": 1000,
           "value": -22.68
         },
         {
+          "timeMs": 1020,
+          "value": -17.22
+        },
+        {
           "timeMs": 1040,
-          "value": -10.68
+          "value": -11.38
+        },
+        {
+          "timeMs": 1060,
+          "value": -5.34
+        },
+        {
+          "timeMs": 1075,
+          "value": -1.11
         },
         {
           "timeMs": 1080,
@@ -1762,8 +2154,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 33.34
+        },
+        {
+          "timeMs": 30,
+          "value": 48.56
+        },
+        {
           "timeMs": 50,
-          "value": 53.2
+          "value": 61.13
+        },
+        {
+          "timeMs": 75,
+          "value": 69.75
         },
         {
           "timeMs": 100,
@@ -1771,7 +2175,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 130,
-          "value": 67.84
+          "value": 68.56
         },
         {
           "timeMs": 155,
@@ -1779,7 +2183,11 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
-          "value": 35.5
+          "value": 45.24
+        },
+        {
+          "timeMs": 183,
+          "value": 30.06
         },
         {
           "timeMs": 190,
@@ -1835,7 +2243,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 690,
-          "value": 130.52
+          "value": 132.46
         },
         {
           "timeMs": 725,
@@ -1843,7 +2251,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 765,
-          "value": 136.25
+          "value": 136
         },
         {
           "timeMs": 810,
@@ -1851,7 +2259,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 855,
-          "value": 122.48
+          "value": 122.75
         },
         {
           "timeMs": 900,
@@ -1859,15 +2267,27 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 950,
-          "value": 72.72
+          "value": 72.87
         },
         {
           "timeMs": 1000,
           "value": 41.84
         },
         {
+          "timeMs": 1020,
+          "value": 32.01
+        },
+        {
           "timeMs": 1040,
-          "value": 20.29
+          "value": 21.27
+        },
+        {
+          "timeMs": 1060,
+          "value": 9.99
+        },
+        {
+          "timeMs": 1075,
+          "value": 2.06
         },
         {
           "timeMs": 1080,
@@ -1885,8 +2305,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": -14.54
+        },
+        {
+          "timeMs": 30,
+          "value": -20.37
+        },
+        {
           "timeMs": 50,
-          "value": -17.87
+          "value": -24.9
+        },
+        {
+          "timeMs": 75,
+          "value": -28.04
         },
         {
           "timeMs": 100,
@@ -1894,7 +2326,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 130,
-          "value": -33.27
+          "value": -32.88
         },
         {
           "timeMs": 155,
@@ -1902,7 +2334,11 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
-          "value": -27.56
+          "value": -31.75
+        },
+        {
+          "timeMs": 183,
+          "value": -25.97
         },
         {
           "timeMs": 190,
@@ -1958,7 +2394,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 690,
-          "value": -57.57
+          "value": -59.74
         },
         {
           "timeMs": 725,
@@ -1966,7 +2402,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 765,
-          "value": -44.94
+          "value": -44.49
         },
         {
           "timeMs": 810,
@@ -1974,7 +2410,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 855,
-          "value": -43.54
+          "value": -46.32
         },
         {
           "timeMs": 900,
@@ -1982,15 +2418,27 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 950,
-          "value": -33.28
+          "value": -32.37
         },
         {
           "timeMs": 1000,
           "value": -19.16
         },
         {
+          "timeMs": 1020,
+          "value": -14.79
+        },
+        {
           "timeMs": 1040,
-          "value": -9.64
+          "value": -9.89
+        },
+        {
+          "timeMs": 1060,
+          "value": -4.66
+        },
+        {
+          "timeMs": 1075,
+          "value": -0.95
         },
         {
           "timeMs": 1080,
@@ -2008,7 +2456,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 0
+        },
+        {
+          "timeMs": 30,
+          "value": 0
+        },
+        {
           "timeMs": 50,
+          "value": 0
+        },
+        {
+          "timeMs": 75,
           "value": 0
         },
         {
@@ -2025,6 +2485,10 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
+          "value": 0
+        },
+        {
+          "timeMs": 183,
           "value": 0
         },
         {
@@ -2112,7 +2576,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 1020,
+          "value": 0
+        },
+        {
           "timeMs": 1040,
+          "value": 0
+        },
+        {
+          "timeMs": 1060,
+          "value": 0
+        },
+        {
+          "timeMs": 1075,
           "value": 0
         },
         {
@@ -2128,11 +2604,23 @@ const unarmedJumpSlam = {
       "keyframes": [
         {
           "timeMs": 0,
-          "value": -5.17
+          "value": 0
+        },
+        {
+          "timeMs": 15,
+          "value": -27.07
+        },
+        {
+          "timeMs": 30,
+          "value": -36.44
         },
         {
           "timeMs": 50,
-          "value": -40.48
+          "value": -44.21
+        },
+        {
+          "timeMs": 75,
+          "value": -49.35
         },
         {
           "timeMs": 100,
@@ -2140,7 +2628,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 130,
-          "value": -43.3
+          "value": -42.56
         },
         {
           "timeMs": 155,
@@ -2148,7 +2636,11 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
-          "value": -8.81
+          "value": -18.99
+        },
+        {
+          "timeMs": 183,
+          "value": -8
         },
         {
           "timeMs": 190,
@@ -2204,7 +2696,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 690,
-          "value": -70.51
+          "value": -69.19
         },
         {
           "timeMs": 725,
@@ -2212,7 +2704,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 765,
-          "value": -85.54
+          "value": -86.07
         },
         {
           "timeMs": 810,
@@ -2220,7 +2712,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 855,
-          "value": -77.76
+          "value": -76.84
         },
         {
           "timeMs": 900,
@@ -2235,12 +2727,24 @@ const unarmedJumpSlam = {
           "value": -30.66
         },
         {
+          "timeMs": 1020,
+          "value": -25.24
+        },
+        {
           "timeMs": 1040,
-          "value": -17.84
+          "value": -19.28
+        },
+        {
+          "timeMs": 1060,
+          "value": -12.75
+        },
+        {
+          "timeMs": 1075,
+          "value": -7.29
         },
         {
           "timeMs": 1080,
-          "value": -5.17
+          "value": 0
         }
       ]
     },
@@ -2251,11 +2755,23 @@ const unarmedJumpSlam = {
       "keyframes": [
         {
           "timeMs": 0,
-          "value": 10.04
+          "value": 0
+        },
+        {
+          "timeMs": 15,
+          "value": 49.57
+        },
+        {
+          "timeMs": 30,
+          "value": 65.33
         },
         {
           "timeMs": 50,
-          "value": 68.95
+          "value": 78.19
+        },
+        {
+          "timeMs": 75,
+          "value": 86.9
         },
         {
           "timeMs": 100,
@@ -2263,7 +2779,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 130,
-          "value": 83.44
+          "value": 83.64
         },
         {
           "timeMs": 155,
@@ -2271,7 +2787,11 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
-          "value": 36.54
+          "value": 55.15
+        },
+        {
+          "timeMs": 183,
+          "value": 36.34
         },
         {
           "timeMs": 190,
@@ -2327,7 +2847,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 690,
-          "value": 145.56
+          "value": 146.1
         },
         {
           "timeMs": 725,
@@ -2335,7 +2855,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 765,
-          "value": 153.56
+          "value": 153.58
         },
         {
           "timeMs": 810,
@@ -2343,7 +2863,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 855,
-          "value": 139.62
+          "value": 139.46
         },
         {
           "timeMs": 900,
@@ -2351,19 +2871,31 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 950,
-          "value": 89.04
+          "value": 88.83
         },
         {
           "timeMs": 1000,
           "value": 57.67
         },
         {
+          "timeMs": 1020,
+          "value": 47.65
+        },
+        {
           "timeMs": 1040,
-          "value": 33.85
+          "value": 36.53
+        },
+        {
+          "timeMs": 1060,
+          "value": 24.29
+        },
+        {
+          "timeMs": 1075,
+          "value": 14.04
         },
         {
           "timeMs": 1080,
-          "value": 10.04
+          "value": 0
         }
       ]
     },
@@ -2374,11 +2906,23 @@ const unarmedJumpSlam = {
       "keyframes": [
         {
           "timeMs": 0,
-          "value": -4.87
+          "value": 0
+        },
+        {
+          "timeMs": 15,
+          "value": -22.5
+        },
+        {
+          "timeMs": 30,
+          "value": -28.89
         },
         {
           "timeMs": 50,
-          "value": -27.67
+          "value": -33.98
+        },
+        {
+          "timeMs": 75,
+          "value": -37.55
         },
         {
           "timeMs": 100,
@@ -2386,7 +2930,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 130,
-          "value": -40.37
+          "value": -41.07
         },
         {
           "timeMs": 155,
@@ -2394,7 +2938,11 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
-          "value": -27.84
+          "value": -36.16
+        },
+        {
+          "timeMs": 183,
+          "value": -28.35
         },
         {
           "timeMs": 190,
@@ -2450,7 +2998,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 690,
-          "value": -73.54
+          "value": -76.91
         },
         {
           "timeMs": 725,
@@ -2458,7 +3006,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 765,
-          "value": -67.85
+          "value": -67.51
         },
         {
           "timeMs": 810,
@@ -2466,7 +3014,7 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 855,
-          "value": -61.67
+          "value": -62.61
         },
         {
           "timeMs": 900,
@@ -2474,19 +3022,31 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 950,
-          "value": -41.57
+          "value": -41.33
         },
         {
           "timeMs": 1000,
           "value": -27.01
         },
         {
+          "timeMs": 1020,
+          "value": -22.41
+        },
+        {
           "timeMs": 1040,
-          "value": -16.01
+          "value": -17.25
+        },
+        {
+          "timeMs": 1060,
+          "value": -11.54
+        },
+        {
+          "timeMs": 1075,
+          "value": -6.75
         },
         {
           "timeMs": 1080,
-          "value": -4.87
+          "value": 0
         }
       ]
     },
@@ -2500,7 +3060,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": 0
+        },
+        {
+          "timeMs": 30,
+          "value": 0
+        },
+        {
           "timeMs": 50,
+          "value": 0
+        },
+        {
+          "timeMs": 75,
           "value": 0
         },
         {
@@ -2517,6 +3089,10 @@ const unarmedJumpSlam = {
         },
         {
           "timeMs": 172,
+          "value": 0
+        },
+        {
+          "timeMs": 183,
           "value": 0
         },
         {
@@ -2604,7 +3180,19 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 1020,
+          "value": 0
+        },
+        {
           "timeMs": 1040,
+          "value": 0
+        },
+        {
+          "timeMs": 1060,
+          "value": 0
+        },
+        {
+          "timeMs": 1075,
           "value": 0
         },
         {
@@ -2623,8 +3211,20 @@ const unarmedJumpSlam = {
           "value": 0
         },
         {
+          "timeMs": 15,
+          "value": -6.56
+        },
+        {
+          "timeMs": 30,
+          "value": -11.17
+        },
+        {
           "timeMs": 50,
           "value": -14.88
+        },
+        {
+          "timeMs": 75,
+          "value": -16.73
         },
         {
           "timeMs": 100,
@@ -2641,6 +3241,10 @@ const unarmedJumpSlam = {
         {
           "timeMs": 172,
           "value": 28.72
+        },
+        {
+          "timeMs": 183,
+          "value": 36.05
         },
         {
           "timeMs": 190,
@@ -2727,8 +3331,20 @@ const unarmedJumpSlam = {
           "value": -5
         },
         {
+          "timeMs": 1020,
+          "value": -3.64
+        },
+        {
           "timeMs": 1040,
           "value": -2.35
+        },
+        {
+          "timeMs": 1060,
+          "value": -1.13
+        },
+        {
+          "timeMs": 1075,
+          "value": -0.28
         },
         {
           "timeMs": 1080,
