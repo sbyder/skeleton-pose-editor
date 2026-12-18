@@ -1,5 +1,9 @@
 # Instructions for AI coding agents
 
+## Weapon selection before authoring motions
+
+For every equipped idle, attack, skill or new character loadout, read [AI weapon authoring](docs/weapon-authoring.md) first. Preserve explicitly requested and already bound equipment. For new gear, **use a repository template first**. Run `node tools/weapon.cjs list`, select by handling and silhouette, adjust its parameters in code, and bind the resulting ID before authoring the matching idle. Do not ask the user to configure the UI. Only author new SVGs when no template fits or the user requests a custom design. Extend the reusable catalog for missing common types. Never duplicate a weapon per motion.
+
 Before creating, editing, or reviewing any skeletal character, motion clip, or motion editor behavior in this repository, read:
 
 - [Rig hand-node convention](docs/rig-hand-node-convention.md)

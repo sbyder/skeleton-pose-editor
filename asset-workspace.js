@@ -381,7 +381,9 @@ function fitPose(rig,character,canvas,weaponId){
     const sx=weapon?(Number.isFinite(Number(o.scaleX))?Number(o.scaleX):1):(Number.isFinite(Number(partOverride.scaleX))?Number(partOverride.scaleX):(Number.isFinite(Number(override.partScaleX))?Number(override.partScaleX):1));
     const sy=weapon?(Number.isFinite(Number(o.scaleY))?Number(o.scaleY):1):(Number.isFinite(Number(partOverride.scaleY))?Number(partOverride.scaleY):(Number.isFinite(Number(override.partScaleY))?Number(override.partScaleY):1));
     const baseAngle=(pose.r[part.boneId]||0)*Math.PI/180,c0=Math.cos(baseAngle),s0=Math.sin(baseAngle),offX=(Number(o.x)||0)+(Number(partOverride.offsetX)||0),offY=(Number(o.y)||0)+(Number(partOverride.offsetY)||0),px=pivot.x+offX*c0-offY*s0,py=pivot.y+offX*s0+offY*c0,angle=baseAngle+(Number(partOverride.rotationDeg)||0)*Math.PI/180+(Number(o.rotationDeg)||0)*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
+    const frame=weapon?.template&&window.RPGCharacterRenderer?.getWeaponGripFrame(pose,character,motion,weaponId,part);
     for(const x of [local.x,local.x+local.width])for(const y of [local.y,local.y+local.height]){
+     if(frame){const q=frame.pointToWorld({x,y});include(q.x,q.y);continue}
      const lx=x*sx,ly=y*sy;
      include(px+lx*c-ly*s,py+lx*s+ly*c);
     }
@@ -496,10 +498,10 @@ panel.innerHTML=`<style>
 #armory label{display:grid;grid-template-columns:90px 1fr 50px;align-items:center;margin:12px 0}
 #armory input{width:100%;accent-color:#46cbb7}
 #armory output{text-align:right}
-#armory img{width:100%;height:165px;object-fit:contain;background:#10192a;border-radius:9px;margin-top:14px}
+#armory img{min-width:0;flex:1;width:100%;height:165px;object-fit:contain;background:#10192a;border-radius:9px;margin-top:14px}
 #armory p{font-size:13px;color:#bccddd}
 #armory footer{display:flex;gap:10px;justify-content:flex-end}
-</style><strong>武器模板　</strong><select aria-label="模板款式"></select><img alt="武器外观">
+</style><strong>武器模板　</strong><select aria-label="模板款式"></select><section style="display:flex"><img alt="主手装备"><img alt="副手装备" hidden></section>
 <div></div><p></p><footer><button>恢复默认</button><button>取消</button><button class="primary">装备</button></footer>`;
 const library=window.WeaponTemplates, picker=panel.querySelector('select');
 for(const [key,[name]] of Object.entries(library.designs))picker.add(new Option(name,key));
@@ -512,21 +514,25 @@ function refreshGear(){
   input.nextElementSibling.value=input.type==='color'?'':input.value;
  }
  draftGear=library.build(picker.value,params);
- panel.querySelector('img').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(draftGear.svg);
+ const [primary,secondary]=panel.querySelectorAll('img');
+ const url=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ primary.src=url(draftGear.preview||draftGear.svg);
+ secondary.hidden=!draftGear.offhand;
+ if(draftGear.offhand)secondary.src=url(draftGear.offhand.svg);
 }
 function editGear(reset=false){
- const key=picker.value, dual=library.two(key);
+ const key=picker.value;
  const existing=getWeapons(getCharacter()).find(w=>w.id==='template_'+key);
  const params=reset?library.defaults(key):existing?.template||library.defaults(key);
  const controls=panel.querySelector('div');
  controls.replaceChildren();
- for(const [name,title,min,max] of [['length','握柄长度',dual?120:50,dual?720:220],['thickness','握柄粗细',8,30],['size','头部比例 %',60,160],['position','主手位置 %',dual?12:25,dual?60:75],...(dual?[['support','副手位置 %',10,90]]:[]),['tone','镶嵌色']]){
+ for(const [name,title,min,max] of library.fields(key)){
   const row=document.createElement('label'), input=document.createElement('input');
   input.type=min?'range':'color';input.name=name;
   if(min){input.min=min;input.max=max}
   input.value=params[name];row.append(title,input,document.createElement('output'));controls.append(row);
  }
- panel.querySelector('p').textContent=(dual?'双手 · 握点从头端向柄尾计算，适配通用动作时默认开启辅手约束。':'单手 · 主手位置从护手向柄尾计算。')+'同款更新，导出角色包保存。';
+ panel.querySelector('p').textContent=library.description(key)+'同款更新，导出角色包保存。';
  applyGear.textContent=existing?'更新并装备':'添加并装备';
  refreshGear();
 }
@@ -542,12 +548,10 @@ picker.onchange=()=>editGear();
 resetGear.onclick=()=>editGear(true);
 cancelGear.onclick=()=>panel.close();
 applyGear.onclick=()=>{
- const bundle=getCharacter(),data=bundle.data,{weapon,part,svg}=draftGear;
+ const bundle=getCharacter();
  pushHistory();
- data.weapons=[...getWeapons(bundle).filter(w=>w.id!==weapon.id),weapon];
- data.parts=[...data.parts.filter(p=>p.id!==part.id),part];
- bundle.files={...bundle.files,[part.asset]:svg};
- selectedWeaponId=weapon.id;
+ try{selectedWeaponId=library.install(bundle,draftGear)}
+ catch(error){undoStack.pop();updateHistoryButtons();return toast(error.message)}
  selectedMotionId=preferredMotion(getCharacterMotions(bundle).filter(matchesSelectedWeapon))?.id||null;
  currentTime=0;panel.close();markChanged();renderAll();
 };

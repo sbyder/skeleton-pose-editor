@@ -67,6 +67,9 @@ function makeDrawSteps(bundle,motionOrId,weaponId){
   return[{items:[...parts,...weapons],weaponAfter:false}];
  }
  const layers=motionLayers(motionOrId,bundle),steps=[];
+ const equipped=data.weapons?.find(w=>w.id===weaponId);
+ // Show short weapons in front of the torso unless the motion specifies its own layering.
+ if(weaponId&&equipped?.template&&!equipped.twoHandedRender&&!resolveMotion(motionOrId,bundle)?.renderOrder?.rightArm?.forearmWeapon)layers.forearmWeapon="front";
  const add=items=>{if(items.length)steps.push({items,weaponAfter:false})};
  const twoHanded=weapons.some(part=>(data.weapons||[]).find(w=>w.id===part.weaponId)?.twoHandedRender===true);
  if(twoHanded){
@@ -86,7 +89,8 @@ function makeDrawSteps(bundle,motionOrId,weaponId){
   if(layers.upperArm==='front')add(upper);
   return steps;
  }
- const rightArm=()=>[...forearm,...hand,...weapons];
+ const leftGear=weapons.filter(p=>p.boneId==='hand_l');
+ const rightArm=()=>[...forearm,...hand,...weapons.filter(p=>p.boneId!=='hand_l')];
  if(layers.upperArm==='rear')add(upper);
  if(layers.forearmWeapon==='rear')add(rightArm());
  add(legs);
@@ -95,16 +99,17 @@ function makeDrawSteps(bundle,motionOrId,weaponId){
  add(extras);
  add(torso);
  add(leftArm);
+ add(leftGear);
  if(layers.upperArm==='front')add(upper);
  if(layers.forearmWeapon==='front')add(rightArm());
  return steps;
 }
 function rotateVector(point,degrees){const a=degrees*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return{x:point.x*c-point.y*s,y:point.x*s+point.y*c}}
 function sampleLinear(keys,time){if(!Array.isArray(keys)||!keys.length)return 0;const list=keys.slice().sort((a,b)=>a.timeMs-b.timeMs);if(time<=list[0].timeMs)return Number(list[0].value)||0;for(let i=0;i<list.length-1;i++){const a=list[i],b=list[i+1];if(time<=b.timeMs){const f=(time-a.timeMs)/Math.max(1,b.timeMs-a.timeMs);return Number(a.value)+(Number(b.value)-Number(a.value))*f}}return Number(list[list.length-1].value)||0}
-function getWeaponGripFrame(pose,bundle,motionOrId,weaponId){
- const data=bundle?.data||{},part=(data.parts||[]).find(p=>p.weaponId===weaponId),weapon=(data.weapons||[]).find(w=>w.id===weaponId);
+function getWeaponGripFrame(pose,bundle,motionOrId,weaponId,requestedPart){
+ const data=bundle?.data||{},part=requestedPart||(data.parts||[]).find(p=>p.weaponId===weaponId),weapon=(data.weapons||[]).find(w=>w.id===weaponId);
  if(!part||!weapon?.grip)return null;
- const grip=weapon.grip,o=weapon.offset||{},partOverride=data.partOverrides?.[part.id]||{},spec=window.EDITOR_DATA?.weapon||{};
+ const grip=part.grip||weapon.grip,o=weapon.offset||{},partOverride=data.partOverrides?.[part.id]||{},spec=window.EDITOR_DATA?.weapon||{};
  const edge=grip.attachmentEdge||spec.attachmentEdge||['wrist_r',part.boneId],edgeA=pose.p[edge[0]],edgeB=pose.p[edge[1]],axisA=grip.axisStart,axisB=grip.axisEnd,pivot=pose.p[part.boneId];
  if(grip.mode!=='perpendicular_to_attachment_edge'||!edgeA||!edgeB||!axisA||!axisB||!pivot)return null;
  const edgeAngle=Math.atan2(edgeB.y-edgeA.y,edgeB.x-edgeA.x)*180/Math.PI;
@@ -133,6 +138,18 @@ function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,w
    if(!img.complete||!img.naturalWidth)continue;
    const pivot=pose.p[part.boneId];if(!pivot)continue;
    const bounds=partBounds(part,svg),screen=worldToScreen(pivot,canvas);
+   if(part.bowString){
+    const frame=getWeaponGripFrame(pose,bundle,motionOrId,weaponId,part);
+    if(frame){
+     const [a,b]=part.bowString.tips.map(frame.pointToWorld);
+     const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},pull=pose.p.hand_r||mid;
+     const f=part.bowString.follow;
+     const points=[a,{x:mid.x+(pull.x-mid.x)*f,y:mid.y+(pull.y-mid.y)*f},b].map(p=>worldToScreen(p,canvas));
+     ctx.save();ctx.beginPath();ctx.strokeStyle='#d6b97f';ctx.lineWidth=Math.max(1.5,3*scale);
+     points.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));
+     ctx.stroke();ctx.restore();
+    }
+   }
    ctx.save();
    ctx.translate(screen.x,screen.y);
    ctx.rotate((pose.r[part.boneId]||0)*Math.PI/180);
@@ -144,7 +161,7 @@ function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,w
    const partScaleX=Number.isFinite(Number(partOverride.scaleX))?Number(partOverride.scaleX):(!weapon&&Number.isFinite(Number(legacyOverride.partScaleX))?Number(legacyOverride.partScaleX):1);
    const partScaleY=Number.isFinite(Number(partOverride.scaleY))?Number(partOverride.scaleY):(!weapon&&Number.isFinite(Number(legacyOverride.partScaleY))?Number(legacyOverride.partScaleY):1);
    if(weapon){
-    const o=weapon.offset||{},grip=weapon.grip,spec=window.EDITOR_DATA.weapon||{};
+    const o=weapon.offset||{},grip=part.grip||weapon.grip,spec=window.EDITOR_DATA.weapon||{};
     const edge=grip?.attachmentEdge||spec.attachmentEdge||['wrist_r',part.boneId];
     const edgeA=pose.p[edge[0]],edgeB=pose.p[edge[1]],axisA=grip?.axisStart,axisB=grip?.axisEnd;
     ctx.translate((Number(o.x)||0)*scale,(Number(o.y)||0)*scale);
