@@ -1,9 +1,12 @@
 # Instructions for AI coding agents
 
-Before creating, editing, or reviewing any skeletal character asset in this repository, read:
+Before creating, editing, or reviewing any skeletal character, motion clip, or motion editor behavior in this repository, read:
 
 - [Rig hand-node convention](docs/rig-hand-node-convention.md)
-- [Local visual-review checklist](docs/rig-visual-review.md) (when present)
+- [Motion authoring and reuse](docs/rig-motion.md) for idle, attacks, retargeting, equipment, IK, and motion UI work
+- [Local visual-review checklist](docs/rig-visual-review.md) before delivery
+
+For motion work, identify the character, equipment and matching combat idle first. Preserve user-edited poses and gameplay events. Validate the transition into and out of the action on the rendered character, including interpolated frames. For editor changes, test both empty hands and equipped weapons.
 
 These rules are part of the asset format, not optional stylistic advice.
 
