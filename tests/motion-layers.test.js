@@ -44,3 +44,22 @@ test('migrate old template bows once, preserving their individual settings',()=>
  assert.equal(part.bowString.follow,0.7);
  assert.deepEqual(weapon.grip.attachmentEdge,['wrist_r','hand_r']);
 });
+
+test('Cragbreaker keeps only the v5 slam and uses its grip for generic idle',async()=>{
+ global.window={};
+ require('../character-assets-extra.js');
+ require('../cragbreaker-v5-motion.js');
+ await window.EDITOR_EXTRA_CHARACTER_BUNDLES_READY;
+ const c=window.EDITOR_CHARACTER_BUNDLES.find(b=>b.data.id==='giant_goblin_cragbreaker');
+ const clips=[...c.weaponMotions,...window.EDITOR_LOCAL_CHARACTER_MOTIONS[c.data.id]];
+ assert.deepEqual(clips.map(m=>m.id),['cragbreaker_slam_v5']);
+ const source={id:'human_combat_idle_v1',tracks:[{...track('upper_arm_r',0,0),keyframes:[{timeMs:0,value:-16.74},{timeMs:500,value:-18.1}]}]};
+ const ref=layers.retargetUpper(source,c.data,c.data.weapons[0]);
+ const keys=ref.tracks[0].keyframes;
+ const start=clips[0].tracks.find(t=>t.boneId==='upper_arm_r'&&t.channel==='rotationDeg').keyframes[0].value;
+ assert.ok(Math.abs(keys[0].value-start)<1e-6);
+ assert.ok(Math.abs(keys[1].value-keys[0].value+1.36)<1e-6);
+ assert.equal(ref.secondaryGripSlidePx[0].value,clips[0].secondaryGripSlidePx[0].value);
+ assert.equal(source.tracks[0].keyframes[0].value,-16.74);
+ delete global.window;
+});

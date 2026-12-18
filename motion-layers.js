@@ -36,7 +36,25 @@ const MotionLayers=(()=>{
   else {delete out.haftSlidePx;delete out.secondaryGripSlidePx}
   return out;
  }
- return {choose,compose,equip};
+ // Anchor only the reference frame. Preserve the breathing and sway deltas.
+ function retargetUpper(clip,skin,weapon){
+  const upperId=clip.bodyLayers?.upperId||clip.id;
+  const ref=skin?.upperBodyReferences?.[upperId];
+  if(!ref)return clip;
+  const specific=ref.byWeapon?.[weapon?.id];
+  const targets={...ref.rotationDeg,...specific?.rotationDeg};
+  const out=structuredClone(clip);
+  for(const track of out.tracks){
+   const target=targets[track.boneId];
+   if(track.channel!=='rotationDeg'||!Number.isFinite(target)||!track.keyframes.length)continue;
+   const offset=target-track.keyframes[0].value;
+   for(const k of track.keyframes)k.value+=offset;
+  }
+  if(Number.isFinite(specific?.secondarySlide)&&!out.secondaryGripSlidePx?.length)
+   out.secondaryGripSlidePx=[{timeMs:0,value:specific.secondarySlide}];
+  return out;
+ }
+ return {choose,compose,equip,retargetUpper};
 })();
 if(typeof window!=='undefined')window.MotionLayers=MotionLayers;
 if(typeof module!=='undefined')module.exports=MotionLayers;
