@@ -106,6 +106,11 @@ function makeDrawSteps(bundle,motionOrId,weaponId){
 }
 function rotateVector(point,degrees){const a=degrees*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return{x:point.x*c-point.y*s,y:point.x*s+point.y*c}}
 function sampleLinear(keys,time){if(!Array.isArray(keys)||!keys.length)return 0;const list=keys.slice().sort((a,b)=>a.timeMs-b.timeMs);if(time<=list[0].timeMs)return Number(list[0].value)||0;for(let i=0;i<list.length-1;i++){const a=list[i],b=list[i+1];if(time<=b.timeMs){const f=(time-a.timeMs)/Math.max(1,b.timeMs-a.timeMs);return Number(a.value)+(Number(b.value)-Number(a.value))*f}}return Number(list[list.length-1].value)||0}
+function primarySlide(grip,motion,time){
+ const slide=sampleLinear(motion?.haftSlidePx,Number.isFinite(time)?time:0);
+ const range=grip.primarySlideRangePx;
+ return Array.isArray(range)?Math.max(range[0],Math.min(range[1],slide)):slide;
+}
 function getWeaponGripFrame(pose,bundle,motionOrId,weaponId,requestedPart){
  const data=bundle?.data||{},part=requestedPart||(data.parts||[]).find(p=>p.weaponId===weaponId),weapon=(data.weapons||[]).find(w=>w.id===weaponId);
  if(!part||!weapon?.grip)return null;
@@ -127,7 +132,7 @@ function getWeaponGripFrame(pose,bundle,motionOrId,weaponId,requestedPart){
  const originOffset=rotateVector(originLocal,boneAngle),origin={x:pivot.x+originOffset.x,y:pivot.y+originOffset.y};
  const axisLength=Math.hypot(axisB.x-axisA.x,axisB.y-axisA.y)||1;
  const axisLocal={x:(axisB.x-axisA.x)/axisLength,y:(axisB.y-axisA.y)/axisLength};
- const axisWorld=rotateVector(axisLocal,angleDeg),slide=sampleLinear(motion?.haftSlidePx,Number.isFinite(pose.timeMs)?pose.timeMs:0);
+ const axisWorld=rotateVector(axisLocal,angleDeg),slide=primarySlide(grip,motion,pose.timeMs);
  return{origin,primaryWorld:origin,angleDeg,scaleX:sx,scaleY:sy,axisWorld,slide,pointToWorld(q){const local={x:((Number(q?.x)||0)-(Number(point.x)||0))*sx,y:((Number(q?.y)||0)-(Number(point.y)||0))*sy},rotated=rotateVector(local,angleDeg);return{x:origin.x+rotated.x+axisWorld.x*slide,y:origin.y+rotated.y+axisWorld.y*slide}}}
 }
 function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,weaponId){
@@ -142,7 +147,7 @@ function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,w
     const frame=getWeaponGripFrame(pose,bundle,motionOrId,weaponId,part);
     if(frame){
      const [a,b]=part.bowString.tips.map(frame.pointToWorld);
-     const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},pull=pose.p.hand_r||mid;
+     const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},pull=pose.p[part.bowString.pullBoneId||(part.boneId==='hand_r'?'hand_l':'hand_r')]||mid;
      const f=part.bowString.follow;
      const points=[a,{x:mid.x+(pull.x-mid.x)*f,y:mid.y+(pull.y-mid.y)*f},b].map(p=>worldToScreen(p,canvas));
      ctx.save();ctx.beginPath();ctx.strokeStyle='#d6b97f';ctx.lineWidth=Math.max(1.5,3*scale);
@@ -180,14 +185,8 @@ function draw(ctx,pose,canvas,bundle,motionOrId,scale,worldToScreen,drawWeapon,w
      ctx.translate((Number(anchor.x)||0)*scale,(Number(anchor.y)||0)*scale);
      ctx.rotate(((Number(o.rotationDeg)||0)*Math.PI/180)+correction);
      ctx.scale(sx,sy);
-     const slide=resolveMotion(motionOrId,bundle)?.haftSlidePx;
-     if(Array.isArray(slide)&&slide.length && Number.isFinite(pose.timeMs)){
-      const t=pose.timeMs,i=slide.findIndex(k=>k.timeMs>=t);
-      const end=slide[i<0?slide.length-1:i],start=i<=0?end:slide[i-1];
-      const f=end===start?0:(t-start.timeMs)/(end.timeMs-start.timeMs);
-      const distance=start.value+(end.value-start.value)*f;
-      if(Number.isFinite(distance))ctx.translate(Math.cos(localAxisAngle*Math.PI/180)*distance*scale/sx,Math.sin(localAxisAngle*Math.PI/180)*distance*scale/sy);
-     }
+     const distance=primarySlide(grip,resolveMotion(motionOrId,bundle),pose.timeMs);
+     if(distance)ctx.translate(Math.cos(localAxisAngle*Math.PI/180)*distance*scale/sx,Math.sin(localAxisAngle*Math.PI/180)*distance*scale/sy);
      ctx.translate(-(Number(point.x)||0)*scale,-(Number(point.y)||0)*scale);
     }else{
      ctx.rotate((Number(o.rotationDeg)||0)*Math.PI/180);

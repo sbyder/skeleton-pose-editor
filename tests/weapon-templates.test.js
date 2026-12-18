@@ -33,7 +33,8 @@ for(const key of Object.keys(lib.designs)){
     assert.deepEqual(item.offhand.part.grip.attachmentEdge,['wrist_l','hand_l']);
    }
    if(key==='bow'){
-    assert.equal(item.part.boneId,'hand_l');
+    assert.equal(item.part.boneId,'hand_r');
+    assert.deepEqual(item.weapon.grip.attachmentEdge,['wrist_r','hand_r']);
     assert.equal(item.part.bowString.follow,values.draw/100);
     assert.equal(item.part.bowString.tips[1].x,values.span/2);
    }
@@ -67,8 +68,8 @@ test('bowstring interpolates from rest to drawing hand',()=>{
    const ctx=new Proxy({lineTo(x,y){line.push({x,y})}},{get:(obj,k)=>obj[k]||(()=>{})});
    renderer.draw(ctx,pose,{},bundle,{},1,p=>p,null,weapon.id);
    const t=draw/100;
-   assert.ok(Math.abs(line[0].x-(-85+193*t))<1e-6);
-   assert.ok(Math.abs(line[0].y-18*(1-t))<1e-6);
+   assert.ok(Math.abs(line[0].x-108*(1-t))<1e-6);
+   assert.ok(Math.abs(line[0].y-(85-67*t))<1e-6);
   }
  }finally{delete global.Image}
 });

@@ -41,7 +41,7 @@ const WeaponTemplates = (() => {
       ...(dual?[['support','副手位置 %',10,90]]:[]),...(paired(key)?[['offSize','副手比例 %',60,170]]:[]),color];
   }
   function description(key){
-    if(key==='bow')return '左手持弓。跟随为 0 时弦静止，100% 时弦中点跟随右手，需配合拉弓姿势。';
+    if(key==='bow')return '右手持弓。跟随为 0 时弦静止，100% 时弦中点跟随左手，需配合拉弓姿势。';
     if(paired(key))return '右手为主手，左手为副手。两件装备分别跟随各自手腕。';
     return two(key)?'双手 · 握点从头端向柄尾计算，适配通用动作时默认开启辅手约束。':'单手 · 右手持用。';
   }
@@ -52,7 +52,7 @@ const WeaponTemplates = (() => {
     if(key==='bow'){
       const a=v.span/2,d=v.depth,l=v.length/2;
       box=[-a-18,-32,2*a+36,d+55];
-      string={tips:[{x:-a,y:d},{x:a,y:d}],follow:v.draw/100};
+      string={tips:[{x:-a,y:d},{x:a,y:d}],pullBoneId:"hand_l",follow:v.draw/100};
       shape=[1,-1].map(sign=>`<g transform="scale(${sign} 1)">
         <path d="M0 0H${l} C${a*.86} -12 ${a*.7} ${d+12} ${a} ${d}" fill="none" stroke="#29374b" stroke-width="${v.thickness+5}"/>
         <path d="M0 0H${l} C${a*.86} -12 ${a*.7} ${d+12} ${a} ${d}" fill="none" stroke="#c38a4c" stroke-width="${v.thickness}"/>
@@ -89,7 +89,7 @@ const WeaponTemplates = (() => {
     const id='template_'+key;
     const handGrip=side=>({mode:'perpendicular_to_attachment_edge',attachmentEdge:['wrist_'+side,'hand_'+side],point:{x:0,y:0},axisStart:{x:0,y:1},axisEnd:{x:0,y:0}});
     const custom=['bow','crossbow','fan','fists','claws'].includes(key);
-    const side=key==='bow'?'l':'r';
+    const side='r';
     const result=custom?{weapon:{id,name:designs[key][0],template:{key,...v},grip:handGrip(side)},part:{id,weaponId:id,boneId:'hand_'+side,slot:'weapon',asset:'parts/'+id+'.svg'}}:shaft(key,v);
     if(custom){
       const {svg,bounds,string}=special(key,v,false);
@@ -174,13 +174,21 @@ const WeaponTemplates = (() => {
     }
     return install(bundle,item);
   }
+  function migrateBow(data){
+    const bow=data.weapons?.find(w=>w.id==='template_bow'&&w.template?.key==='bow');
+    const part=bow&&data.parts?.find(p=>p.weaponId===bow.id&&p.bowString);
+    if(!part||part.bowString.pullBoneId||part.boneId!=='hand_l')return;
+    part.boneId='hand_r';
+    part.bowString.pullBoneId='hand_l';
+    bow.grip.attachmentEdge=['wrist_r','hand_r'];
+  }
   function catalog(){
     return Object.entries(designs).map(([key,[name]])=>({
       key,name,weaponId:'template_'+key,mode:paired(key)?'paired':two(key)?'two_hand':key==='bow'?'bow':'single',
       fields:fields(key).map(([id,label,min,max])=>({id,label,min,max,default:defaults(key)[id]}))
     }));
   }
-  return {designs,defaults,build,two,paired,fields,description,install,equip,catalog};
+  return {designs,defaults,build,two,paired,fields,description,install,equip,catalog,migrateBow};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=WeaponTemplates;
 if(typeof window!=='undefined')window.WeaponTemplates=WeaponTemplates;

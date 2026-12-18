@@ -49,3 +49,10 @@
 4. 用[渲染器](../character-renderer.js)的 `getWeaponGripFrame` 与[握持求解器](../weapon-grip-constraints.js)核对目标和实际掌心。保留可编辑约束源。单动作导出可能烘焙副手轨道，角色包可保留实时约束，两种结果要分别复查，避免重复求解。
 
 实现入口见[工作台](../asset-workspace.js)的 `matchesWeapon`、`preferredMotion`、`createCharacterMotion`、`resolvePose` 和 `exportMotionWithGrip`。
+
+## 6. 通用动作分层和换装
+
+- 进入「通用动作」，左侧当前动作提供下身、时长、循环、地面规则和事件。预览栏的「上身」可选自动、原动作或指定通用动作。自动模式下，共握长柄的双手武器在步行、奔跑时选战斗待机上身。其他动作保留自身上身并求解握持。手动混合不同招式时应另行检查命中事件和首尾衔接。
+- AI 使用 `require('./motion-layers.js')`。依次调用 `choose(base, clips, weapon, 'auto')`、`compose(rig, base, upper)`、按体型适配、`equip(clip, weapon)`。先组合，再适配一次，最后绑定角色武器。root、pelvis 和腿脚取自下身，其余轨道及持械方向、滑柄曲线取自按时长重映射的上身。通用源不写入角色武器 ID。需要保存专属滑柄关键帧时，先适配为角色动作。
+- 双手同握一件武器使用 grip.secondary。先解副手，够不到时两臂协同调整，保留腰腿姿势。导出单个角色动作时同时烘焙两条手臂链。检查滑柄时须用当帧的武器坐标重新计算握点。不要为修复脱手直接修改原始骨长或移动掌心定位点。
+- 双刀、剑盾等独立装备分别跟随两腕。弓用右手持弓、左手拉弦。切换至空手、双持或弓时不能沿用旧长柄约束。

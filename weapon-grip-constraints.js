@@ -44,7 +44,7 @@
     if (!weapon || !secondary) return null;
     return {
       weaponId, weapon, grip: weapon.grip, secondary,
-      enabled: typeof explicit?.enabled === 'boolean' ? explicit.enabled : motion.weaponId === weaponId && Array.isArray(motion.secondaryGripSlidePx)
+      enabled: typeof explicit?.enabled === 'boolean' ? explicit.enabled : motion.weaponId === weaponId && (weapon.twoHandedRender === true || Array.isArray(motion.secondaryGripSlidePx))
     };
   }
   function rangeFrom(value, fallback = [-80, 180]) {
@@ -75,7 +75,7 @@
     if (!start || !end) return { x: finite(point.x), y: finite(point.y) };
     const dx = finite(end.x) - finite(start.x), dy = finite(end.y) - finite(start.y), length = Math.hypot(dx, dy) || 1;
     const sign = binding.secondary.slideDirection === 'toward_axis_end' ? 1 : -1;
-    const distance = secondarySlideAt(motion, time);
+    const distance = clamp(secondarySlideAt(motion, time), ...secondarySlideRange(binding));
     return { x: finite(point.x) + sign * dx / length * distance, y: finite(point.y) + sign * dy / length * distance };
   }
   function setSecondarySlideFromWorldTarget(motion, time, frame, currentHand, desiredHand, binding) {
@@ -158,14 +158,75 @@
     const actual = pose.p[endId];
     return { error: actual ? Math.hypot(actual.x - target.x, actual.y - target.y) : Infinity, chain, runtimeDelta };
   }
+  // Rotate the complete subtree rigidly. The grip on the shaft rotates
+  // with the right wrist, acting as a virtual end effector for that arm.
+  function closeGrip(rig,pose,binding,target,endId,character,motion,time,deps){
+    const primary=binding.grip.attachmentEdge?.[1]||'hand_r';
+    const right=buildChain(rig,primary),left=buildChain(rig,endId,binding.secondary.stopBoneId);
+    const joints=[...right,...left];
+    const byId=new Map(rig.bones.map(b=>[b.id,b]));
+    const children=new Map(joints.map(id=>[id,rig.bones.filter(b=>{
+      let node=b;
+      while(node?.parentId){
+        if(node.parentId===id)return true;
+        node=byId.get(node.parentId);
+      }
+      return false;
+    })]));
+    const error=()=>Math.hypot(target.x-pose.p[endId].x,target.y-pose.p[endId].y);
+    for(let pass=0;pass<32&&error()>0.75;pass++){
+      for(const id of joints){
+        const center=pose.p[id],hand=pose.p[endId],isRight=right.includes(id);
+        const angle=p=>Math.atan2(p.y-center.y,p.x-center.x);
+        const diff=(angle(hand)-angle(target))*(isRight?1:-1);
+        const bone=byId.get(id),parent=pose.r[bone.parentId]||0;
+        const current=pose.r[id]-parent-localRotation(bone,character,motion,time,deps,false);
+        const delta=deps.allowedAngle(rig,id,current+0.72*((diff*180/Math.PI+540)%360-180))-current;
+        if(Math.abs(delta)<0.0001)continue;
+        const turn=p=>{
+          const v=rotate({x:p.x-center.x,y:p.y-center.y},delta);
+          p.x=center.x+v.x;p.y=center.y+v.y;
+        };
+        pose.r[id]+=delta;
+        for(const child of children.get(id)){turn(pose.p[child.id]);pose.r[child.id]+=delta}
+        if(isRight)turn(target);
+      }
+    }
+    return error();
+  }
   function applyPose(rig, pose, motion, time, character, selectedWeaponId, renderer, deps) {
     const binding = resolveBinding(character, motion, selectedWeaponId);
     if (!binding?.enabled || motion?.gripBaked === true || typeof renderer?.getWeaponGripFrame !== 'function') return null;
-    const frame = renderer.getWeaponGripFrame(pose, character, motion, binding.weaponId);
+    let frame = renderer.getWeaponGripFrame(pose, character, motion, binding.weaponId);
     const endId = binding.secondary.boneId || 'hand_l';
     if (!frame || !pose.p[endId]) return null;
-    const target = frame.pointToWorld(secondaryPointAt(binding, motion, time));
+    let target = frame.pointToWorld(secondaryPointAt(binding, motion, time));
     const result = solveCCD(rig, pose, endId, target, character, motion, time, deps, binding.secondary.stopBoneId);
+    if(result.error>1 && Number.isFinite(result.error) && binding.weapon.twoHandedRender){
+      result.error=closeGrip(rig,pose,binding,target,endId,character,motion,time,deps);
+    }
+    // At a joint limit CCD can settle on the wrong elbow branch. Retry
+    // from progressively less extreme arm angles, retaining torso and legs.
+    if(binding.weapon.twoHandedRender && pose.p.chest && Number.isFinite(result.error)){
+      for(const weight of [0.75,0.5,0.25,0]){
+        if(result.error<=1)break;
+        const trial={...pose,p:{...pose.p},r:{...pose.r}};
+        const seed={...deps,trackValue:(m,id,channel,t)=>deps.trackValue(m,id,channel,t)*
+          (channel==='rotationDeg' && /^(shoulder|upper_arm|forearm|wrist)_[lr]$/.test(id)?weight:1)};
+        rebuildSubtree(rig,trial,'chest',character,motion,time,{},seed);
+        const next=renderer.getWeaponGripFrame(trial,character,motion,binding.weaponId);
+        const goal=next.pointToWorld(secondaryPointAt(binding,motion,time));
+        const attempt=solveCCD(rig,trial,endId,goal,character,motion,time,seed,binding.secondary.stopBoneId);
+        if(attempt.error>1)attempt.error=closeGrip(rig,trial,binding,goal,endId,character,motion,time,seed);
+        if(attempt.error<result.error){
+          Object.assign(pose.p,trial.p);Object.assign(pose.r,trial.r);
+          result.error=attempt.error;target=goal;
+        }
+      }
+      frame=renderer.getWeaponGripFrame(pose,character,motion,binding.weaponId);
+      target=frame.pointToWorld(secondaryPointAt(binding,motion,time));
+      result.error=Math.hypot(target.x-pose.p[endId].x,target.y-pose.p[endId].y);
+    }
     const actual = pose.p[endId];
     return {
       weaponId: binding.weaponId, boneId: endId,

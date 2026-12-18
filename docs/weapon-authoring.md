@@ -30,6 +30,6 @@ const weaponId = weapons.equip(bundle, 'bow', {span: 440, draw: 0});
 | single | 右手单持，检查短兵器是否被身体挡住 |
 | paired | 两件共用一个 weaponId，左右腕独立旋转。遍历所有关联 parts，副手用 part.grip，不启用长柄 IK |
 | two_hand | 右手主握，左手沿柄。持续握持时设置 gripConstraint 为 {weaponId, enabled:true}，采样检查副手误差 |
-| bow | 左手持弓，右手拉弦。draw 是整件装备的跟随百分比。100 时右手必须在静止弦中点起始，放弦时回到中点。不要为了单个动作改动共用弓的参数 |
+| bow | 右手持弓，左手拉弦。draw 是整件装备的跟随百分比。100 时左手必须在静止弦中点起始，放弦时回到中点。不要为了单个动作改动共用弓的参数 |
 
 握点百分比从头端向柄尾计算。检查握距与角色臂长、手掌宽度是否匹配。修改柄长后复查旧滑动关键帧。导出时保留 data.weapons、所有关联 parts、files 和动作。按[本地验收](rig-visual-review.md)检查待机、关键帧、插值和收势，并说明模板 key、覆盖参数和复用的动作。
