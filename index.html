@@ -120,7 +120,7 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
     <nav id="assetCharacterSubtabs" class="asset-character-subtabs" hidden><button data-character-subtab="profile" class="active">角色信息</button><button data-character-subtab="motions">角色动作</button></nav>
     <div id="assetCharacterMotionBar" class="asset-character-motion-bar" hidden>
      <div id="assetCharacterMotionList" class="asset-character-motion-list"></div>
-     <div class="asset-motion-picker-tools"><label>从通用动作派生<select id="assetDeriveMotionSelect"></select></label><button id="assetCreateCharacterMotion" class="primary sm">＋ 派生角色动作</button><button id="assetExportCharacterBundle" class="sm">导出角色包</button></div>
+     <div class="asset-motion-picker-tools"><label>复用通用动作<select id="assetDeriveMotionSelect"></select></label><button id="assetPreviewGeneric" class="sm">预览通用动作</button><button id="assetCreateCharacterMotion" class="primary sm">适配并编辑</button><button id="assetExportCharacterBundle" class="sm">导出角色包</button></div>
     </div>
     <div class="asset-preview-heading"><div><strong id="assetPreviewName">骨架预览</strong><div id="assetPreviewBadge" class="asset-preview-badge"></div></div><div class="asset-preview-toggles"><label id="assetWeaponControl" class="asset-weapon-control" hidden>当前武器 <select id="assetWeaponSelect" aria-label="选择角色武器"></select></label><label><input id="assetShowBones" type="checkbox" checked> 骨架连线</label><label><input id="assetShowLabels" type="checkbox"> 关节名称</label></div></div>
     <div id="assetProfileGestureRow" class="asset-profile-gesture-row"><span>只影响预览 · Ctrl Z 撤销</span><label class="asset-part-drag">画布手势 <select id="assetPartDragModeProfile"><option value="none">关闭 SVG 拖拽</option><option value="move">拖动平移 SVG 图片</option><option value="rotate">拖动旋转 SVG 图片</option></select></label></div>
@@ -161,9 +161,9 @@ kbd{font-family:ui-monospace,monospace;background:#f2f4f8;border:1px solid #dfe6
 <script src="./character-assets.js"></script>
 <script src="./character-assets-extra.js?v=two-hand-grip-v1"></script>
 <script src="./cragbreaker-v5-motion.js?v=two-hand-grip-v1"></script>
-<script src="./cragbreaker-unarmed-jump-slam.js?v=unarmed-jump-slam-v2"></script>
+<script src="./cragbreaker-unarmed-jump-slam.js?v=unarmed-idle-v3"></script>
 <script src="./character-renderer.js?v=two-hand-grip-v1"></script>
 <script src="./weapon-grip-constraints.js?v=two-hand-grip-v1"></script>
-<script src="./asset-workspace.js?v=two-hand-grip-v1"></script>
+<script src="./asset-workspace.js?v=idle-reuse-v3"></script>
 </body>
 </html>

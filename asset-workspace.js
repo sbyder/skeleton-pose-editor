@@ -93,13 +93,22 @@ function getCharacterMotions(character){
  const drafts=localDrafts.filter(m=>m._meta?.scope==='character'&&m._meta?.characterId===character.data.id);
  const map=new Map();for(const m of [...approved,...previews,...drafts])map.set(m.id,m);return Array.from(map.values())
 }
-function matchesSelectedWeapon(m){if(selectedWeaponId===null||selectedWeaponId===undefined)return true;if(selectedWeaponId==='')return !m.weaponId;return !m.weaponId||m.weaponId===selectedWeaponId}
+function matchesWeapon(m,weaponId){
+ const required=m.attackMethod==='unarmed'?'':m.weaponId||'';
+ return required===(weaponId||'');
+}
+function matchesSelectedWeapon(m){return matchesWeapon(m,selectedWeaponId)}
+function weaponLabel(){return getWeapons(getCharacter()).find(w=>w.id===selectedWeaponId)?.name||'空手'}
+function preferredMotion(list){
+ return list.slice().reverse().find(m=>isIdleClip(m)&&meta(m).state==='local_draft')||list.find(isIdleClip)||list[0];
+}
+function isIdleClip(m){return m.motionRole==='idle'||m.id==='human_combat_idle_v1'||m.name==='战斗待机'}
 function meta(m){return m?m._meta||{state:'local_preview',scope:'rig'}:{}}
 function stateLabel(m){const s=meta(m).state;return s==='approved'?'已批准':s==='local_draft'?'本地草稿':'本地预览'}
 function isCharacterMotionMode(){return activeTab==='characters'&&characterSubtab==='motions'}
 function isMotionMode(){return activeTab==='rigMotions'||isCharacterMotionMode()}
 function getSelectedMotion(){const list=isCharacterMotionMode()?getCharacterMotions(getCharacter()).filter(matchesSelectedWeapon):getRigMotions(getRig());return list.find(m=>m.id===selectedMotionId)||list[0]||null}
-function previewMotion(){if(isCharacterMotionMode())return getSelectedMotion();if(activeTab==='characters'){const list=getCharacterMotions(getCharacter()).filter(matchesSelectedWeapon);return list.find(m=>m.motionRole==='idle')||list[0]||null}const list=getRigMotions(getRig());return list.find(m=>m.id===selectedMotionId)||list[0]||null}
+function previewMotion(){if(isCharacterMotionMode())return getSelectedMotion();if(activeTab==='characters'){const list=getCharacterMotions(getCharacter()).filter(matchesSelectedWeapon);return preferredMotion(list)||null}const list=getRigMotions(getRig());return list.find(m=>m.id===selectedMotionId)||list[0]||null}
 function addRow(parent,title,detail,badge,active,onClick){
  const b=document.createElement('button');b.type='button';b.className='asset-row'+(active?' active':'');
  const main=document.createElement('span');main.className='asset-row-main';const name=document.createElement('strong');name.textContent=title;
@@ -124,7 +133,7 @@ function selectRig(id){
  if(!rigMap.has(id))return;activeRigId=id;const rig=getRig(),chars=getCharacters(id);
  selectedCharacterId=chars.find(c=>c.data.id==='hunched_goblin_bentback')?.data.id||chars[0]?.data.id||null;
  selectedWeaponId=getWeapons(getCharacter())[0]?.id||null;selectedBoneId=rig.bones.find(b=>b.id!=='root')?.id||'root';
- selectedRigMotionId=getRigMotions(rig)[0]?.id||null;selectedMotionId=selectedRigMotionId;activeTab='rig';characterSubtab='profile';currentTime=0;playing=false;undoStack.length=0;redoStack.length=0;renderAll()
+ selectedRigMotionId=preferredMotion(getRigMotions(rig))?.id||null;selectedMotionId=selectedRigMotionId;activeTab='rig';characterSubtab='profile';currentTime=0;playing=false;undoStack.length=0;redoStack.length=0;renderAll()
 }
 function setTab(tab){
  if(!['rig','rigMotions','characters'].includes(tab))return;
@@ -137,19 +146,19 @@ function setTab(tab){
 function setCharacterSubtab(tab){
  if(!['profile','motions'].includes(tab)||!getCharacter())return;
  characterSubtab=tab;playing=false;currentTime=0;
- if(tab==='motions'){const list=getCharacterMotions(getCharacter()).filter(matchesSelectedWeapon),idle=list.find(m=>m.motionRole==='idle')||list[0];selectedMotionId=idle?.id||null;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root'}
+ if(tab==='motions'){const list=getCharacterMotions(getCharacter()).filter(matchesSelectedWeapon),idle=preferredMotion(list);selectedMotionId=idle?.id||null;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root'}
  renderAll()
 }
 function syncLegacyCharacter(){}
 function selectCharacter(id){
  if(!getCharacters(activeRigId).some(c=>c.data.id===id))return;
  selectedCharacterId=id;selectedWeaponId=getWeapons(getCharacter())[0]?.id||null;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';
- characterSubtab='profile';const list=getCharacterMotions(getCharacter());selectedMotionId=list.find(m=>m.weaponId===selectedWeaponId&&m.motionRole==='idle')?.id||list[0]?.id||null;
+ characterSubtab='profile';const list=getCharacterMotions(getCharacter()).filter(matchesSelectedWeapon);selectedMotionId=list.find(m=>m.motionRole==='idle')?.id||list[0]?.id||null;
  undoStack.length=0;redoStack.length=0;renderAll()
 }
 function selectMotion(id){
- const list=isCharacterMotionMode()?getCharacterMotions(getCharacter()):getRigMotions(getRig()),m=list.find(x=>x.id===id);if(!m)return;
- if(Object.prototype.hasOwnProperty.call(m,'weaponId'))selectedWeaponId=m.weaponId;selectedMotionId=id;if(!isCharacterMotionMode())selectedRigMotionId=id;
+ const m=getCurrentList().find(x=>x.id===id);if(!m)return;
+ selectedMotionId=id;if(!isCharacterMotionMode())selectedRigMotionId=id;
  currentTime=0;playing=false;renderAll()
 }
 function renderTabs(){for(const b of els.tabs)b.classList.toggle('active',b.dataset.assetTab===activeTab)}
@@ -169,8 +178,10 @@ function renderCharacterMotionPicker(){
   const metaLine=document.createElement('small');metaLine.textContent=motion.id+' · '+stateLabel(motion)+' · '+((motion.durationMs||0)/1000).toFixed(2)+' s';
   b.append(name,metaLine);b.addEventListener('click',()=>selectMotion(motion.id));els.characterMotionList.appendChild(b)
  }
- if(!list.length){const empty=document.createElement('span');empty.className='asset-empty-note';empty.textContent='当前角色暂无动作，请从通用动作派生。';els.characterMotionList.appendChild(empty)}
- const generic=getRigMotions(getRig());els.deriveMotionSelect.replaceChildren();
+ if(!list.length){const empty=document.createElement('span');empty.className='asset-empty-note';empty.textContent='当前武器暂无动作，可在下方复用通用动作。';els.characterMotionList.appendChild(empty)}
+ const generic=getRigMotions(getRig()).slice().sort((a,b)=>Number(isIdleClip(b))-Number(isIdleClip(a)));els.deriveMotionSelect.replaceChildren();
+ els.createCharacterMotion.textContent='适配到'+weaponLabel()+'并编辑';
+ $('assetPreviewGeneric').disabled=!generic.length;
  for(const motion of generic){const option=document.createElement('option');option.value=motion.id;option.textContent=motion.name+' · '+stateLabel(motion);els.deriveMotionSelect.appendChild(option)}
  if(!generic.some(m=>m.id===selectedRigMotionId))selectedRigMotionId=generic[0]?.id||null;
  if(selectedRigMotionId)els.deriveMotionSelect.value=selectedRigMotionId;
@@ -288,15 +299,15 @@ variantButton.onclick=()=>{
 };
 fitButton.textContent='适配为角色动作';
 fitButton.title='按当前体型调整摆幅并创建可撤销的角色动作副本';
-fitButton.onclick=()=>{
- const skin=getCharacter()?.data,m=getSelectedMotion();if(!skin||!m)return;
- const copy=adaptClip(stripMeta(m),getRig(),getRig(),skin);
- pushHistory();playing=false;copy.id=m.id.slice(0,85)+'_fit_'+Date.now();
- copy.name=m.name+' · '+skin.name;copy.rig=clone(skin.rig);copy.target={type:'character',id:skin.id};
- copy._meta={state:'local_draft',scope:'character',source:'derived',sourceMotionId:m.id,rigId:activeRigId,characterId:skin.id};
- localDrafts.push(copy);activeTab='characters';characterSubtab='motions';markChanged();selectMotion(copy.id);
- toast('已生成角色动作副本，请检查落脚和关节穿插');
-};
+fitButton.onclick=()=>createCharacterMotion(getSelectedMotion());
+
+
+
+
+
+
+
+
 poseBar.append(poseChoice,capture,variantButton,fitButton,hint);els.motionTools.before(poseBar);
 function currentPoseMotion(){
  if(!isMotionMode()&&poseChoice.value!=='idle'){
@@ -349,7 +360,7 @@ function fitPose(rig,character,canvas,weaponId){
  const neutral=resolvePose(rig,{id:'__rest__',durationMs:0,loop:false,tracks:[]},0,character);
  const contactIds=(rig.floor?.contactBones||['foot_l','toe_l','foot_r','toe_r']).filter(id=>neutral.p[id]);
  const groundY=contactIds.length?Math.max(...contactIds.map(id=>neutral.p[id].y)):Math.max(...Object.values(neutral.p).map(p=>p.y));
- const motions=[...getRigMotions(rig),...getCharacterMotions(character).filter(m=>!m.weaponId||m.weaponId===weaponId)];
+ const motions=[...getRigMotions(rig),...getCharacterMotions(character).filter(m=>matchesWeapon(m,weaponId))];
  const samples=motions.length?motions:[{id:'__rest__',durationMs:0,tracks:[]}];
  for(const motion of samples){
   const duration=Math.max(0,Number(motion.durationMs)||0),times=new Set([0,duration]);
@@ -476,6 +487,7 @@ function renderActions(){els.export.textContent=activeTab==='rig'?'导出 Rig JS
 function renderAll(){
  variantButton.hidden=activeTab!=='characters'||isMotionMode()||!getCharacter();
  fitButton.hidden=activeTab!=='rigMotions'||!getCharacter()||!getSelectedMotion();
+ if(!fitButton.hidden)fitButton.textContent='适配到'+getCharacter().data.name+' · '+weaponLabel();
  const animating=isMotionMode();
  poseChoice.hidden=animating;capture.hidden=!animating;capture.disabled=!getSelectedMotion();
  hint.textContent=animating?'空格 播放 / 暂停 · ← → 跳关键帧':poseChoice.value==='display'&&!displayFor(getRig())?'未设置展示姿态，使用绑定姿态':'只影响预览 · Ctrl Z 撤销';
@@ -500,15 +512,18 @@ function createBlankMotion(scope,character){
  localDrafts.push(m);markChanged();return m
 }
 function createRigMotion(){const m=createBlankMotion('rig',null);activeTab='rigMotions';selectedRigMotionId=m.id;selectedMotionId=m.id;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';currentTime=0;playing=false;renderAll();toast('已创建通用动作本地草稿')}
-function createCharacterMotion(){
+function createCharacterMotion(base){
  const character=getCharacter();if(!character)return toast('请先选择一个角色');
- const base=getRigMotions(getRig()).find(m=>m.id===(els.deriveMotionSelect.value||selectedRigMotionId))||getRigMotions(getRig())[0];let motion;
- if(base){
-  motion=clone(base);delete motion._meta;motion.id=character.data.id+'_'+base.id+'_char_'+Date.now();motion.name=character.data.name+' · '+base.name+'（角色专属）';
+ if(!base)return toast('请选择通用动作');
+ const motion=adaptClip(stripMeta(base),getRig(),getRig(),character.data);
+  delete motion.serverAsset;
+  motion.id=character.data.id+'_'+base.id+'_char_'+Date.now();
+  motion.name=character.data.name+' · '+weaponLabel()+' · '+base.name;
+  motion.weaponId=selectedWeaponId||'';
+  if(isIdleClip(base))motion.motionRole='idle';
   motion.target={type:'character',id:character.data.id};motion.character_id=character.serverAsset?.character_id||null;motion.rig={id:activeRigId,version:getRigVersion(getRig())};
   motion._meta={state:'local_draft',scope:'character',source:'derived',sourceMotionId:base.id,rigId:activeRigId,characterId:character.data.id};pushHistory();localDrafts.push(motion);markChanged()
- }else motion=createBlankMotion('character',character);
- activeTab='characters';characterSubtab='motions';selectedMotionId=motion.id;currentTime=0;playing=false;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';renderAll();toast('已派生角色专属动作草稿')
+ activeTab='characters';characterSubtab='motions';selectedMotionId=motion.id;currentTime=0;playing=false;selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';renderAll();toast('已按角色体型生成独立草稿，通用动作保持原样')
 }
 function upsertTrack(motion,boneId,channel,time,value){
  let track=motion.tracks.find(t=>t.boneId===boneId&&t.channel===channel);if(!track){track={boneId,channel,interpolation:'easeInOut',keyframes:[]};motion.tracks.push(track)}
@@ -744,7 +759,7 @@ function exportMotionWithGrip(motion,rig,character){
 }
 function exportCharacterBundle(){
  const character=getCharacter();if(!character)return toast('没有选中的角色');const rig=getRig();
- downloadJSON(character.data.id+'_character_bundle.json',{format:'rpg-character-bundle-v1',serverAsset:character.serverAsset,rig,data:character.data,files:character.files,weaponMotions:character.weaponMotions||[]})
+ downloadJSON(character.data.id+'_character_bundle.json',{format:'rpg-character-bundle-v1',serverAsset:character.serverAsset,rig,data:character.data,files:character.files,weaponMotions:getCharacterMotions(character).map(stripMeta)})
 }
 function exportCurrent(){
  const rig=getRig(),character=getCharacter();
@@ -773,9 +788,14 @@ function updateFromInspector(){
 els.tabs.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.assetTab)));
 els.characterSubtabButtons.forEach(b=>b.addEventListener('click',()=>setCharacterSubtab(b.dataset.characterSubtab)));
 els.deriveMotionSelect.addEventListener('change',()=>{selectedRigMotionId=els.deriveMotionSelect.value||null});
-els.createCharacterMotion.addEventListener('click',createCharacterMotion);
+function chosenGeneric(){return getRigMotions(getRig()).find(m=>m.id===els.deriveMotionSelect.value)}
+$('assetPreviewGeneric').addEventListener('click',()=>{
+ const base=chosenGeneric();if(!base)return;
+ selectedRigMotionId=base.id;setTab('rigMotions');
+});
+els.createCharacterMotion.addEventListener('click',()=>createCharacterMotion(chosenGeneric()));
 els.exportCharacterBundle.addEventListener('click',exportCharacterBundle);
-els.weaponSelect?.addEventListener('change',()=>{selectedWeaponId=els.weaponSelect.value;if(isCharacterMotionMode()){const list=getCharacterMotions(getCharacter()).filter(matchesSelectedWeapon),idle=list.find(m=>m.motionRole==='idle')||list[0];selectedMotionId=idle?.id||null}currentTime=0;playing=false;renderAll()});
+els.weaponSelect?.addEventListener('change',()=>{selectedWeaponId=els.weaponSelect.value;if(isCharacterMotionMode()){const list=getCharacterMotions(getCharacter()).filter(matchesSelectedWeapon),idle=preferredMotion(list);selectedMotionId=idle?.id||null}currentTime=0;playing=false;renderAll()});
 els.boneSelect.addEventListener('change',()=>{selectedBoneId=els.boneSelect.value;renderInspector();drawPreview()});
 els.parentSelect.addEventListener('change',()=>{els.applyParent.disabled=els.parentSelect.disabled||!els.parentSelect.value});
 els.applyParent.addEventListener('click',()=>{if(selectedBoneId&&els.parentSelect.value)reparentBone(selectedBoneId,els.parentSelect.value)});
@@ -861,7 +881,7 @@ const cragbreaker=getCharacters(activeRigId).find(c=>c.data.id==='giant_goblin_c
 selectedCharacterId=cragbreaker?.data.id||getCharacters(activeRigId).find(c=>c.data.id==='hunched_goblin_bentback')?.data.id||getCharacters(activeRigId)[0]?.data.id||null;
 selectedWeaponId=cragbreaker?(getWeapons(cragbreaker).find(w=>w.id==='giant_goblin_stone_maul')||getWeapons(cragbreaker)[0])?.id||null:getWeapons(getCharacter())[0]?.id||null;
 selectedBoneId=getRig().bones.find(b=>b.id!=='root')?.id||'root';
-selectedRigMotionId=getRigMotions(getRig())[0]?.id||null;
+selectedRigMotionId=preferredMotion(getRigMotions(getRig()))?.id||null;
 if(cragbreaker){
  activeTab='characters';characterSubtab='motions';
  const motions=getCharacterMotions(cragbreaker);
