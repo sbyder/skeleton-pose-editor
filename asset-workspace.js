@@ -484,7 +484,76 @@ function renderTimeline(){
  renderKeyframes();updateHistoryButtons()
 }
 function renderActions(){els.export.textContent=activeTab==='rig'?'导出 Rig JSON':isCharacterMotionMode()||activeTab==='rigMotions'?'导出 Motion JSON':'导出角色包 JSON'}
+const armory=document.createElement('button'), panel=document.createElement('dialog');
+armory.className='sm';
+armory.textContent='武器模板';
+els.weaponControl.after(armory);
+document.body.append(panel);
+panel.id='armory';
+panel.innerHTML=`<style>
+#armory{width:min(450px,88vw);background:#192437;color:#ebf2ff;border:1px solid #526780;border-radius:16px;padding:20px}
+#armory::backdrop{background:#071121aa}
+#armory label{display:grid;grid-template-columns:90px 1fr 50px;align-items:center;margin:12px 0}
+#armory input{width:100%;accent-color:#46cbb7}
+#armory output{text-align:right}
+#armory img{width:100%;height:165px;object-fit:contain;background:#10192a;border-radius:9px;margin-top:14px}
+#armory p{font-size:13px;color:#bccddd}
+#armory footer{display:flex;gap:10px;justify-content:flex-end}
+</style><strong>武器模板　</strong><select aria-label="模板款式"></select><img alt="武器外观">
+<div></div><p></p><footer><button>恢复默认</button><button>取消</button><button class="primary">装备</button></footer>`;
+const library=window.WeaponTemplates, picker=panel.querySelector('select');
+for(const [key,[name]] of Object.entries(library.designs))picker.add(new Option(name,key));
+const [resetGear,cancelGear,applyGear]=panel.querySelectorAll('button');
+let draftGear;
+function refreshGear(){
+ const params={};
+ for(const input of panel.querySelectorAll('input')){
+  params[input.name]=input.type==='color'?input.value:input.valueAsNumber;
+  input.nextElementSibling.value=input.type==='color'?'':input.value;
+ }
+ draftGear=library.build(picker.value,params);
+ panel.querySelector('img').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(draftGear.svg);
+}
+function editGear(reset=false){
+ const key=picker.value, dual=library.two(key);
+ const existing=getWeapons(getCharacter()).find(w=>w.id==='template_'+key);
+ const params=reset?library.defaults(key):existing?.template||library.defaults(key);
+ const controls=panel.querySelector('div');
+ controls.replaceChildren();
+ for(const [name,title,min,max] of [['length','握柄长度',dual?120:50,dual?720:220],['thickness','握柄粗细',8,30],['size','头部比例 %',60,160],['position','主手位置 %',dual?12:25,dual?60:75],...(dual?[['support','副手位置 %',10,90]]:[]),['tone','镶嵌色']]){
+  const row=document.createElement('label'), input=document.createElement('input');
+  input.type=min?'range':'color';input.name=name;
+  if(min){input.min=min;input.max=max}
+  input.value=params[name];row.append(title,input,document.createElement('output'));controls.append(row);
+ }
+ panel.querySelector('p').textContent=(dual?'双手 · 握点从头端向柄尾计算，适配通用动作时默认开启辅手约束。':'单手 · 主手位置从护手向柄尾计算。')+'同款更新，导出角色包保存。';
+ applyGear.textContent=existing?'更新并装备':'添加并装备';
+ refreshGear();
+}
+armory.onclick=()=>{
+ playing=false;
+ const key=getWeapons(getCharacter()).find(w=>w.id===selectedWeaponId)?.template?.key;
+ if(Object.hasOwn(library.designs,key))picker.value=key;
+ editGear();panel.showModal();
+};
+panel.oninput=e=>{if(e.target.tagName==='INPUT')refreshGear()};
+panel.onkeydown=e=>e.stopPropagation();
+picker.onchange=()=>editGear();
+resetGear.onclick=()=>editGear(true);
+cancelGear.onclick=()=>panel.close();
+applyGear.onclick=()=>{
+ const bundle=getCharacter(),data=bundle.data,{weapon,part,svg}=draftGear;
+ pushHistory();
+ data.weapons=[...getWeapons(bundle).filter(w=>w.id!==weapon.id),weapon];
+ data.parts=[...data.parts.filter(p=>p.id!==part.id),part];
+ bundle.files={...bundle.files,[part.asset]:svg};
+ selectedWeaponId=weapon.id;
+ selectedMotionId=preferredMotion(getCharacterMotions(bundle).filter(matchesSelectedWeapon))?.id||null;
+ currentTime=0;panel.close();markChanged();renderAll();
+};
 function renderAll(){
+ armory.hidden=!getCharacter()||!['characters','rigMotions'].includes(activeTab)||!['wrist_r','hand_r','hand_l'].every(id=>getRig().bones.some(b=>b.id===id));
+
  variantButton.hidden=activeTab!=='characters'||isMotionMode()||!getCharacter();
  fitButton.hidden=activeTab!=='rigMotions'||!getCharacter()||!getSelectedMotion();
  if(!fitButton.hidden)fitButton.textContent='适配到'+getCharacter().data.name+' · '+weaponLabel();
@@ -520,6 +589,9 @@ function createCharacterMotion(base){
   motion.id=character.data.id+'_'+base.id+'_char_'+Date.now();
   motion.name=character.data.name+' · '+weaponLabel()+' · '+base.name;
   motion.weaponId=selectedWeaponId||'';
+  if(motion.weaponId&&motion.attackMethod==='unarmed')delete motion.attackMethod;
+  const gear=getWeapons(character).find(w=>w.id===motion.weaponId);
+  if(gear?.template&&gear.grip?.secondary)motion.gripConstraint={weaponId:gear.id,enabled:true};
   if(isIdleClip(base))motion.motionRole='idle';
   motion.target={type:'character',id:character.data.id};motion.character_id=character.serverAsset?.character_id||null;motion.rig={id:activeRigId,version:getRigVersion(getRig())};
   motion._meta={state:'local_draft',scope:'character',source:'derived',sourceMotionId:base.id,rigId:activeRigId,characterId:character.data.id};pushHistory();localDrafts.push(motion);markChanged()
@@ -612,13 +684,13 @@ function resetCurrentMotion(){
  }else toast('当前动作尚未创建本地副本，无需重置')
 }
 function captureEditorState(){
- return{localDrafts:clone(localDrafts),characters:allCharacters().map(b=>({id:b.data.id,boneOverrides:clone(b.data.boneOverrides||{}),partOverrides:clone(b.data.partOverrides||{}),bindPose:clone(b.data.bindPose||{})})),rigEdits:clone(rigEdits),selectedMotionId,selectedCharacterId,selectedRigMotionId,selectedBoneId,currentTime,characterSubtab}
+ return{selectedWeaponId,localDrafts:clone(localDrafts),characters:allCharacters().map(b=>({id:b.data.id,weapons:b.data.weapons,parts:b.data.parts,files:b.files,boneOverrides:clone(b.data.boneOverrides||{}),partOverrides:clone(b.data.partOverrides||{}),bindPose:clone(b.data.bindPose||{})})),rigEdits:clone(rigEdits),selectedMotionId,selectedCharacterId,selectedRigMotionId,selectedBoneId,currentTime,characterSubtab}
 }
 function restoreEditorState(state){
  localDrafts=clone(state.localDrafts||[]);
- for(const item of state.characters||[]){const bundle=allCharacters().find(b=>b.data.id===item.id);if(bundle){bundle.data.boneOverrides=clone(item.boneOverrides||{});bundle.data.partOverrides=clone(item.partOverrides||{});bundle.data.bindPose=clone(item.bindPose||{})}}
+ for(const item of state.characters||[]){const bundle=allCharacters().find(b=>b.data.id===item.id);if(bundle){bundle.data.weapons=item.weapons;bundle.data.parts=item.parts;bundle.files=item.files;bundle.data.boneOverrides=clone(item.boneOverrides||{});bundle.data.partOverrides=clone(item.partOverrides||{});bundle.data.bindPose=clone(item.bindPose||{})}}
  for(const key of Object.keys(rigEdits))delete rigEdits[key];Object.assign(rigEdits,clone(state.rigEdits||{}));
- selectedMotionId=state.selectedMotionId;selectedCharacterId=state.selectedCharacterId;selectedRigMotionId=state.selectedRigMotionId;selectedBoneId=state.selectedBoneId;currentTime=state.currentTime||0;characterSubtab=state.characterSubtab||'profile';
+ selectedWeaponId=state.selectedWeaponId;selectedMotionId=state.selectedMotionId;selectedCharacterId=state.selectedCharacterId;selectedRigMotionId=state.selectedRigMotionId;selectedBoneId=state.selectedBoneId;currentTime=state.currentTime||0;characterSubtab=state.characterSubtab||'profile';
  markChanged();renderAll()
 }
 function pushHistory(){undoStack.push(captureEditorState());if(undoStack.length>80)undoStack.shift();redoStack.length=0;updateHistoryButtons()}

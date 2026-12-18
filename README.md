@@ -188,3 +188,9 @@ node --test tests/weapon-grip-constraints.test.js
 - Exportable clip data: `motions/cragbreaker_unarmed_jump_slam_v1.json`.
 
 To preview it, open the Cragbreaker character's **角色动作** tab and select **巨人哥布林 · 空手跃起砸地**. The weapon selector switches to **空手** for this clip.
+
+### 武器模板
+
+在「关联角色」或「通用动作」预览区打开「武器模板」。调整柄长、粗细、头部比例、握点和镶嵌色后装备。同一角色每款保留一件，更新沿用原 ID。握点按距头端的柄长百分比计算。双手款适配通用动作时默认开启辅手约束，若手臂够不到，请缩短握距或调整手臂姿势。改柄长后请检查已有滑动关键帧，编辑器不会改写旧动作。
+
+导出当前角色包保存本次调整。模板参数在 weapons[].template，部件和 SVG 随包导出。新增款式见 weapon-templates.js，柄沿局部 +Y，头部朝 -Y。
